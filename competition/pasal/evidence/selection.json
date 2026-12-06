@@ -1,0 +1,131 @@
+{
+  "selected": "mixed",
+  "date": "2026-12-06T02:36:54.298174+00:00",
+  "reason": "68/70 legal and 32/32 disjoint development tools; the public original tool regression check returned 20/20. No fresh Gemma predictions inspected.",
+  "weight_sha256": "12a3140b62ba096dff32885a965cee93ad43b2b311085cd0cedadad897146b84",
+  "training_sha256": "ee7d6c8ae151e77806f717447534bd6fdf65b4b6a2e2a9974c4d942b24e7133d",
+  "development": {
+    "v1/base": {
+      "scores": {
+        "legal": 53,
+        "invalid": 0,
+        "tools": 32
+      },
+      "legal_total": 70,
+      "tools_total": 32,
+      "tool_errors": []
+    },
+    "v1/adapter": {
+      "scores": {
+        "legal": 69,
+        "invalid": 0,
+        "tools": 32
+      },
+      "legal_total": 70,
+      "tools_total": 32,
+      "tool_errors": []
+    },
+    "control/base": {
+      "scores": {
+        "legal": 53,
+        "invalid": 0,
+        "tools": 32
+      },
+      "legal_total": 70,
+      "tools_total": 32,
+      "tool_errors": []
+    },
+    "control/adapter": {
+      "scores": {
+        "legal": 69,
+        "invalid": 0,
+        "tools": 32
+      },
+      "legal_total": 70,
+      "tools_total": 32,
+      "tool_errors": []
+    },
+    "mixed/base": {
+      "scores": {
+        "legal": 53,
+        "invalid": 0,
+        "tools": 32
+      },
+      "legal_total": 70,
+      "tools_total": 32,
+      "tool_errors": []
+    },
+    "mixed/adapter": {
+      "scores": {
+        "legal": 68,
+        "invalid": 0,
+        "tools": 32
+      },
+      "legal_total": 70,
+      "tools_total": 32,
+      "tool_errors": []
+    }
+  },
+  "exposed_general_controls": {
+    "base": {
+      "instructions": {
+        "42": {
+          "correct": 17,
+          "total": 20,
+          "missing": []
+        }
+      },
+      "knowledge": {
+        "42": {
+          "correct": 18,
+          "total": 20,
+          "missing": []
+        }
+      },
+      "math": {
+        "42": {
+          "correct": 14,
+          "total": 20,
+          "missing": []
+        }
+      },
+      "tools": {
+        "42": {
+          "correct": 20,
+          "total": 20,
+          "missing": []
+        }
+      }
+    },
+    "adapter": {
+      "instructions": {
+        "42": {
+          "correct": 17,
+          "total": 20,
+          "missing": []
+        }
+      },
+      "knowledge": {
+        "42": {
+          "correct": 17,
+          "total": 20,
+          "missing": []
+        }
+      },
+      "math": {
+        "42": {
+          "correct": 14,
+          "total": 20,
+          "missing": []
+        }
+      },
+      "tools": {
+        "42": {
+          "correct": 20,
+          "total": 20,
+          "missing": []
+        }
+      }
+    }
+  }
+}

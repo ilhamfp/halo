@@ -1,0 +1,10 @@
+{
+  "training_sha256": "ee7d6c8ae151e77806f717447534bd6fdf65b4b6a2e2a9974c4d942b24e7133d",
+  "rows": 1714,
+  "longest": 868,
+  "shortest": 83,
+  "longest_index": 1292,
+  "input_tokens": 913307,
+  "supervised_tokens": 26340,
+  "all_prefixes_and_loss_masks_verified": true
+}
