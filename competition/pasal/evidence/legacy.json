@@ -1,0 +1,47 @@
+{
+  "scores": {
+    "base": [
+      163,
+      162,
+      166
+    ],
+    "v1": [
+      210,
+      206,
+      211
+    ],
+    "adapter": [
+      209,
+      206,
+      210
+    ]
+  },
+  "total_per_seed": 220,
+  "families": 110,
+  "comparisons": {
+    "base to v1": {
+      "cohort": "published",
+      "court": "all",
+      "families": 110,
+      "delta_pp": 20.60606060606061,
+      "lower_pp": 15.606060606060607,
+      "upper_pp": 25.757575757575754
+    },
+    "base to adapter": {
+      "cohort": "published",
+      "court": "all",
+      "families": 110,
+      "delta_pp": 20.3030303030303,
+      "lower_pp": 15.303030303030303,
+      "upper_pp": 25.60606060606061
+    },
+    "v1 to adapter": {
+      "cohort": "published",
+      "court": "all",
+      "families": 110,
+      "delta_pp": -0.30303030303030304,
+      "lower_pp": -2.424242424242424,
+      "upper_pp": 1.8181818181818181
+    }
+  }
+}

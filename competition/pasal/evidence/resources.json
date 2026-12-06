@@ -1,0 +1,246 @@
+{
+  "initial_hf_replay_attempts": [
+    {
+      "seed": 42,
+      "id": "6b14cf465f905d98005e4d6b",
+      "reason": "Public input download was cached as symlinks. Stopped before generation; rerun used materialized files."
+    },
+    {
+      "seed": 43,
+      "id": "6b14cf465f905d98005e4d6c",
+      "reason": "Public input download was cached as symlinks. Stopped before generation; rerun used materialized files."
+    },
+    {
+      "seed": 44,
+      "id": "6b14cf46dccc34da9456a08f",
+      "reason": "Public input download was cached as symlinks. Stopped before generation; rerun used materialized files."
+    }
+  ],
+  "observed_utc": "2026-12-06T09:56:12.811289+00:00",
+  "modal_posted_competition_total_usd": 27.9869,
+  "modal_new_allocations": [
+    {
+      "stage": "blind-reader-deep",
+      "id": "sb-V24yK6B6BDIrMgV2xnSpT8",
+      "provider": "Modal",
+      "seconds": 325.7,
+      "hard_allocation_cap_usd": 2.996,
+      "image": "public.ecr.aws/whitecircle/halo@sha256:d52223b873a9e58f281591b1fb1f149d8fd5a75da2ed44ddb6cf18c729f930db"
+    },
+    {
+      "stage": "blind-reader-edited",
+      "id": "sb-PMXqjvBiLeEkWgOdrwlAI9",
+      "provider": "Modal",
+      "seconds": 321.7,
+      "hard_allocation_cap_usd": 2.996,
+      "image": "public.ecr.aws/whitecircle/halo@sha256:d52223b873a9e58f281591b1fb1f149d8fd5a75da2ed44ddb6cf18c729f930db"
+    },
+    {
+      "stage": "blind-reader-first",
+      "id": "sb-itE3XU4CkbZjAjuK1gyj5t",
+      "provider": "Modal",
+      "seconds": 188.8,
+      "hard_allocation_cap_usd": 2.996,
+      "image": "public.ecr.aws/whitecircle/halo@sha256:d52223b873a9e58f281591b1fb1f149d8fd5a75da2ed44ddb6cf18c729f930db"
+    },
+    {
+      "stage": "blind-reader-focus",
+      "id": "sb-ji0Gq4IMQDU2V486Z3U4V2",
+      "provider": "Modal",
+      "seconds": 148.9,
+      "hard_allocation_cap_usd": 2.996,
+      "image": "public.ecr.aws/whitecircle/halo@sha256:d52223b873a9e58f281591b1fb1f149d8fd5a75da2ed44ddb6cf18c729f930db"
+    },
+    {
+      "stage": "blind-reader-lexical",
+      "id": "sb-rPVym63WjSkfip1eqjrte2",
+      "provider": "Modal",
+      "seconds": 134.3,
+      "hard_allocation_cap_usd": 2.996,
+      "image": "public.ecr.aws/whitecircle/halo@sha256:d52223b873a9e58f281591b1fb1f149d8fd5a75da2ed44ddb6cf18c729f930db"
+    },
+    {
+      "stage": "blind-reader-masked",
+      "id": "sb-pnefb6g2PYNzbXRwaKfPim",
+      "provider": "Modal",
+      "seconds": 259.3,
+      "hard_allocation_cap_usd": 2.996,
+      "image": "public.ecr.aws/whitecircle/halo@sha256:d52223b873a9e58f281591b1fb1f149d8fd5a75da2ed44ddb6cf18c729f930db"
+    },
+    {
+      "stage": "blind-reader-repair",
+      "id": "sb-s5a7cUsyIpgJEOz36JItXS",
+      "provider": "Modal",
+      "seconds": 137.5,
+      "hard_allocation_cap_usd": 2.996,
+      "image": "public.ecr.aws/whitecircle/halo@sha256:d52223b873a9e58f281591b1fb1f149d8fd5a75da2ed44ddb6cf18c729f930db"
+    },
+    {
+      "stage": "blind-reader-repairfocus",
+      "id": "sb-uTXRbPUoDpVbBRy7VSKS5c",
+      "provider": "Modal",
+      "seconds": 151.0,
+      "hard_allocation_cap_usd": 2.996,
+      "image": "public.ecr.aws/whitecircle/halo@sha256:d52223b873a9e58f281591b1fb1f149d8fd5a75da2ed44ddb6cf18c729f930db"
+    },
+    {
+      "stage": "clean-retrain",
+      "id": "sb-OVhLjVeOVgUn7FKS7RFRBB",
+      "provider": "Modal",
+      "seconds": 397.6,
+      "hard_allocation_cap_usd": 2.996,
+      "image": "public.ecr.aws/whitecircle/halo@sha256:aaeab65bf047504335f83964f88e41575e0d7d4b7e3562392b68f297701425c5"
+    },
+    {
+      "stage": "dev-control",
+      "id": "sb-amsqI8qhuiczEjn6Oaz3aj",
+      "provider": "Modal",
+      "seconds": 468.4,
+      "hard_allocation_cap_usd": 2.996,
+      "image": "public.ecr.aws/whitecircle/halo@sha256:aaeab65bf047504335f83964f88e41575e0d7d4b7e3562392b68f297701425c5"
+    },
+    {
+      "stage": "dev-mixed",
+      "id": "sb-bfItcZGQ0XNCli2OOCLEpg",
+      "provider": "Modal",
+      "seconds": 263.2,
+      "hard_allocation_cap_usd": 2.996,
+      "image": "public.ecr.aws/whitecircle/halo@sha256:aaeab65bf047504335f83964f88e41575e0d7d4b7e3562392b68f297701425c5"
+    },
+    {
+      "stage": "dev-v1",
+      "id": "sb-SUokXGHKKwQdH9WdjuNz2k",
+      "provider": "Modal",
+      "seconds": 335.0,
+      "hard_allocation_cap_usd": 2.996,
+      "image": "public.ecr.aws/whitecircle/halo@sha256:aaeab65bf047504335f83964f88e41575e0d7d4b7e3562392b68f297701425c5"
+    },
+    {
+      "stage": "fit-control",
+      "id": "sb-1Mb7j6FZb4y5LQwXm4GWYt",
+      "provider": "Modal",
+      "seconds": 468.2,
+      "hard_allocation_cap_usd": 2.996,
+      "image": "public.ecr.aws/whitecircle/halo@sha256:aaeab65bf047504335f83964f88e41575e0d7d4b7e3562392b68f297701425c5"
+    },
+    {
+      "stage": "fit-mixed",
+      "id": "sb-L55XVbgvhaYLaKmqZAkAmK",
+      "provider": "Modal",
+      "seconds": 462.1,
+      "hard_allocation_cap_usd": 2.996,
+      "image": "public.ecr.aws/whitecircle/halo@sha256:aaeab65bf047504335f83964f88e41575e0d7d4b7e3562392b68f297701425c5"
+    },
+    {
+      "stage": "formal-42",
+      "id": "sb-7diz1KdMp5YC2Iw5mS5X8F",
+      "provider": "Modal",
+      "seconds": 1785.7,
+      "hard_allocation_cap_usd": 2.996,
+      "image": "public.ecr.aws/whitecircle/halo@sha256:aaeab65bf047504335f83964f88e41575e0d7d4b7e3562392b68f297701425c5"
+    },
+    {
+      "stage": "formal-43",
+      "id": "sb-YS2ei0lkPYWuapoV8fRXhk",
+      "provider": "Modal",
+      "seconds": 1785.1,
+      "hard_allocation_cap_usd": 2.996,
+      "image": "public.ecr.aws/whitecircle/halo@sha256:aaeab65bf047504335f83964f88e41575e0d7d4b7e3562392b68f297701425c5"
+    },
+    {
+      "stage": "formal-44",
+      "id": "sb-EAsaM24cRrenUA8TQUWZ06",
+      "provider": "Modal",
+      "seconds": 1783.4,
+      "hard_allocation_cap_usd": 2.996,
+      "image": "public.ecr.aws/whitecircle/halo@sha256:aaeab65bf047504335f83964f88e41575e0d7d4b7e3562392b68f297701425c5"
+    },
+    {
+      "stage": "legacy-mixed",
+      "id": "sb-pYoj44Wf5KYYTLCbVJoBhC",
+      "provider": "Modal",
+      "seconds": 310.2,
+      "hard_allocation_cap_usd": 2.996,
+      "image": "public.ecr.aws/whitecircle/halo@sha256:aaeab65bf047504335f83964f88e41575e0d7d4b7e3562392b68f297701425c5"
+    },
+    {
+      "stage": "public-legal-42",
+      "id": "sb-hVIO5y63a6fD5lu3oH4cIQ",
+      "provider": "Modal",
+      "seconds": 593.2,
+      "hard_allocation_cap_usd": 2.996,
+      "image": "public.ecr.aws/whitecircle/halo@sha256:aaeab65bf047504335f83964f88e41575e0d7d4b7e3562392b68f297701425c5"
+    },
+    {
+      "stage": "public-legal-43",
+      "id": "sb-5bsEE2ALVK3UxGlGiF2oT7",
+      "provider": "Modal",
+      "seconds": 585.1,
+      "hard_allocation_cap_usd": 2.996,
+      "image": "public.ecr.aws/whitecircle/halo@sha256:aaeab65bf047504335f83964f88e41575e0d7d4b7e3562392b68f297701425c5"
+    },
+    {
+      "stage": "public-legal-44",
+      "id": "sb-mxgto9KqZ5a2xCjeTHxCZF",
+      "provider": "Modal",
+      "seconds": 580.9,
+      "hard_allocation_cap_usd": 2.996,
+      "image": "public.ecr.aws/whitecircle/halo@sha256:aaeab65bf047504335f83964f88e41575e0d7d4b7e3562392b68f297701425c5"
+    },
+    {
+      "stage": "question-author-deep",
+      "id": "sb-MaMx3Mszra2VBhfAk8JTSS",
+      "provider": "Modal",
+      "seconds": 298.4,
+      "hard_allocation_cap_usd": 2.996,
+      "image": "public.ecr.aws/whitecircle/halo@sha256:d52223b873a9e58f281591b1fb1f149d8fd5a75da2ed44ddb6cf18c729f930db"
+    },
+    {
+      "stage": "question-author-first",
+      "id": "sb-xTDfOLREQK5Bf4hmzh7YOM",
+      "provider": "Modal",
+      "seconds": 323.5,
+      "hard_allocation_cap_usd": 2.996,
+      "image": "public.ecr.aws/whitecircle/halo@sha256:d52223b873a9e58f281591b1fb1f149d8fd5a75da2ed44ddb6cf18c729f930db"
+    },
+    {
+      "stage": "question-author-focus",
+      "id": "sb-bCpAQRjpBPQs8qiVE2p4CB",
+      "provider": "Modal",
+      "seconds": 435.1,
+      "hard_allocation_cap_usd": 2.996,
+      "image": "public.ecr.aws/whitecircle/halo@sha256:d52223b873a9e58f281591b1fb1f149d8fd5a75da2ed44ddb6cf18c729f930db"
+    }
+  ],
+  "hf_final_replays": [
+    {
+      "seed": 42,
+      "id": "6b14cfb05f905d98005e4fbc",
+      "url": "https://huggingface.co/jobs/ilhamfp/6b14cfb05f905d98005e4fbc",
+      "seconds": 592.6,
+      "estimated_from_worker_minutes_usd": 0.83,
+      "hard_allocation_cap_usd": 5
+    },
+    {
+      "seed": 43,
+      "id": "6b14cfb0dccc34da9456a2ec",
+      "url": "https://huggingface.co/jobs/ilhamfp/6b14cfb0dccc34da9456a2ec",
+      "seconds": 567.5,
+      "estimated_from_worker_minutes_usd": 0.83,
+      "hard_allocation_cap_usd": 5
+    },
+    {
+      "seed": 44,
+      "id": "6b14cfb05f905d98005e4fbd",
+      "url": "https://huggingface.co/jobs/ilhamfp/6b14cfb05f905d98005e4fbd",
+      "seconds": 553.5,
+      "estimated_from_worker_minutes_usd": 0.83,
+      "hard_allocation_cap_usd": 5
+    }
+  ],
+  "hf_new_h200_billed_minutes": 33,
+  "hf_new_h200_prepaid_debit_usd": 2.75,
+  "hf_all_project_h200_debit_usd": 4.25,
+  "settlement": "Hugging Face billed 33 additional H200 minutes including startup retries. Per-job amounts are estimates from worker time. Modal posted totals can lag; Modal applied included Starter credits first as authorized. The organizer grant remained available at the last balance check.",
+  "hf_h200_usd_per_hour": 5
+}

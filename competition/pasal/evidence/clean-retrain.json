@@ -1,0 +1,13 @@
+{
+  "job_id": "sb-OVhLjVeOVgUn7FKS7RFRBB",
+  "provider": "Modal",
+  "image": "public.ecr.aws/whitecircle/halo@sha256:aaeab65bf047504335f83964f88e41575e0d7d4b7e3562392b68f297701425c5",
+  "data_revision": "dbee5d1ee862e4b6e7e35612664a9a457034739a",
+  "training_sha256": "ee7d6c8ae151e77806f717447534bd6fdf65b4b6a2e2a9974c4d942b24e7133d",
+  "checkpoint_rebuild": {
+    "adapter": "12a3140b62ba096dff32885a965cee93ad43b2b311085cd0cedadad897146b84",
+    "trainable": 9076736,
+    "updates": 215
+  },
+  "exact_weight_match": true
+}

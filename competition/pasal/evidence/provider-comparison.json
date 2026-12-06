@@ -1,0 +1,20 @@
+{
+  "base": {
+    "strict_score_flips": 1,
+    "generations": 672,
+    "matching_raw": 642,
+    "matching_tokens": 642
+  },
+  "v1": {
+    "strict_score_flips": 3,
+    "generations": 672,
+    "matching_raw": 664,
+    "matching_tokens": 664
+  },
+  "adapter": {
+    "strict_score_flips": 1,
+    "generations": 672,
+    "matching_raw": 668,
+    "matching_tokens": 668
+  }
+}

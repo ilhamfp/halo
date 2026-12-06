@@ -1,0 +1,65 @@
+{
+  "utc": "2026-12-06T02:58:09.239473+00:00",
+  "families": 62,
+  "cohorts": {
+    "supplement": 26,
+    "primary": 30,
+    "reserve": 6
+  },
+  "courts": {
+    "MA": 24,
+    "MK": 38
+  },
+  "two_passage": 21,
+  "lexical_traps": 9,
+  "proposals": {
+    "first": {
+      "considered": 67,
+      "passed_blinded_review": 7
+    },
+    "deep": {
+      "considered": 97,
+      "passed_blinded_review": 10
+    },
+    "repair": {
+      "considered": 47,
+      "passed_blinded_review": 37
+    },
+    "focus": {
+      "considered": 77,
+      "passed_blinded_review": 7
+    },
+    "repairfocus": {
+      "considered": 36,
+      "passed_blinded_review": 30
+    },
+    "edited": {
+      "considered": 43,
+      "passed_blinded_review": 41
+    },
+    "masked": {
+      "considered": 15,
+      "passed_blinded_review": 14
+    },
+    "lexical": {
+      "considered": 11,
+      "passed_blinded_review": 9
+    }
+  },
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "selected_weights": "12a3140b62ba096dff32885a965cee93ad43b2b311085cd0cedadad897146b84",
+  "files": {
+    "questions.jsonl": "2fe30f20f5b0ef7ef63b6a6bfd9c91cc8b6d0eeed6b07a259145b31a59fc77d8",
+    "control-answers.jsonl": "acc6be80b5adfa7d5ed4ff27941afd50c8a875cf57b8333ac20ed0b165a8c092",
+    "prompts.jsonl": "b8a0308afb417029f96b13768217201a2278160ee5e4f761d75096ac96d17fe6",
+    "cases.jsonl": "a5cb4477bfbec282929619f705c69ba1b1cc0af7895e4029c5f3a2dd61174a3e",
+    "score.py": "37bcd1bc28ac19e3ebfc400fe38d6a0b71f0ec9de3d8e70785b42f01e95db8a8",
+    "scoring/score_pairs.py": "310933354ddf1bb6f091784c47db1c5282b88cd31f40cc17440bd8ad957fcb06",
+    "scoring/grade_general.py": "a0a7160b35c17bd01471604b8416203e3305c26f62829eb3b18ef5f40d2a7bd9",
+    "scoring/generate.py": "7344a5c0c80ae02614b855183c9538a4479d6c407784f1d844db6bf7969a7f4d"
+  }
+}

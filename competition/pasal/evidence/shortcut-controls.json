@@ -1,0 +1,29 @@
+{
+  "description": "Always abstaining receives one correct removed answer per family and zero complete pairs. Other rules pick exactly one citation on answerable packets, ignoring verdict. Jaccard-overlap ties retain the first displayed passage.",
+  "scores": {
+    "supplement": {
+      "packets": 52,
+      "answerable": 26,
+      "first_exact_evidence": 6,
+      "longest_exact_evidence": 11,
+      "word_overlap_exact_evidence": 10,
+      "always_abstain_grounded": 26
+    },
+    "primary": {
+      "packets": 60,
+      "always_abstain_grounded": 30,
+      "answerable": 30,
+      "first_exact_evidence": 9,
+      "longest_exact_evidence": 9,
+      "word_overlap_exact_evidence": 19
+    },
+    "reserve": {
+      "packets": 12,
+      "always_abstain_grounded": 6,
+      "answerable": 6,
+      "first_exact_evidence": 2,
+      "longest_exact_evidence": 3,
+      "word_overlap_exact_evidence": 4
+    }
+  }
+}

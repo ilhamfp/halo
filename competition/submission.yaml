@@ -1,24 +1,76 @@
 schema: 1
 track: ft-gemma
-partner_tracks: []
-title: PasalBench Evidence ID
-description: Gemma reads Indonesian court excerpts and cites the smallest set that justifies a claim.
+partner_tracks:
+- modal
+title: 'PasalBench Evidence ID: teaching Gemma when a court record is insufficient'
+description: A Halo LoRA adapter for Indonesian court evidence with strict citations and raw JSON tool selection.
 base_commit: b33183caa566f75af85d7d9d71b53f28ac91bd47
 run:
-  command: ''
-  config: ''
+  command: bash competition/pasal/evaluate.sh
+  config: competition/pasal/training/recipe.yaml
   gpus: 1
-  hardware: ''
-  minutes: null
+  hardware: H100
+  minutes: 16
 result:
-  metric: ''
-  unit: ''
-  baseline: null
-  value: null
-  repeats: null
-  seed: null
-  conditions: ''
-  points: []
+  metric: Family-averaged grounded accuracy on fresh July-onward primary judgments
+  unit: percent
+  baseline: 86.6667
+  value: 92.7778
+  repeats: 3
+  seed: 42
+  conditions: One NVIDIA H100, batch 1, BF16 eager, per-request seeds 42/43/44, temperature 0.2, top-p .95, top-k 64, 512 new tokens, exact raw JSON with an accepted minimal citation set.
+  points:
+  - label: Modal H100 supplement strict grounded accuracy (%)
+    baseline: 69.2308
+    value: 71.7949
+  - label: Modal H100 primary strict grounded accuracy (%)
+    baseline: 86.6667
+    value: 92.7778
+  - label: Modal H100 reserve strict grounded accuracy (%)
+    baseline: 83.3333
+    value: 91.6667
+  - label: Modal H100 general/instructions accuracy (%)
+    baseline: 85.0
+    value: 85.0
+  - label: Modal H100 general/knowledge accuracy (%)
+    baseline: 86.6667
+    value: 85.0
+  - label: Modal H100 general/math accuracy (%)
+    baseline: 70.0
+    value: 70.0
+  - label: Modal H100 general/tools accuracy (%)
+    baseline: 100.0
+    value: 100.0
+  - label: Modal H100 fresh/tools accuracy (%)
+    baseline: 100.0
+    value: 100.0
+  - label: HF H200 supplement strict grounded accuracy (%)
+    baseline: 69.2308
+    value: 72.4359
+  - label: HF H200 primary strict grounded accuracy (%)
+    baseline: 86.1111
+    value: 92.7778
+  - label: HF H200 reserve strict grounded accuracy (%)
+    baseline: 83.3333
+    value: 91.6667
+  - label: HF H200 general/instructions accuracy (%)
+    baseline: 85.0
+    value: 85.0
+  - label: HF H200 general/knowledge accuracy (%)
+    baseline: 86.6667
+    value: 85.0
+  - label: HF H200 general/math accuracy (%)
+    baseline: 70.0
+    value: 70.0
+  - label: HF H200 general/tools accuracy (%)
+    baseline: 100.0
+    value: 100.0
+  - label: HF H200 fresh/tools accuracy (%)
+    baseline: 100.0
+    value: 100.0
+  - label: Previously published 110 families, three H100 seeds (%)
+    baseline: 74.3939
+    value: 94.697
 optimization:
   category: ''
   dataset: ''
@@ -31,21 +83,37 @@ finetune:
   command: python competition/pasal/training/fit.py --dataset ilhamfp/Pasal-Evidence-Tool-Training-ID --revision dbee5d1ee862e4b6e7e35612664a9a457034739a --out fitted
   dataset: https://huggingface.co/datasets/ilhamfp/Pasal-Evidence-Tool-Training-ID
   dataset_code: competition/pasal/training/make_training_mix.py
-  generated_with: []
-  eval_command: ''
-  eval_data: ''
+  generated_with:
+  - 'local: Qwen/Qwen3-30B-A3B-Instruct-2507'
+  - 'local: mistralai/Mistral-Small-3.2-24B-Instruct-2506'
+  - 'Codex: GPT-6 (source editing and adversarial review)'
+  eval_command: bash competition/pasal/evaluate.sh
+  eval_data: https://huggingface.co/datasets/ilhamfp/PasalBench-Evidence-ID-Fresh
   post: ''
 partner:
-  used: ''
-  url: ''
+  used: Modal ran private-source question authoring, blind reading, controlled Halo fine-tuning and matched H100 inference. Hugging Face Jobs independently replayed the public releases on H200.
+  url: https://huggingface.co/spaces/ilhamfp/PasalBench
   video: ''
 final_review: false
 trajectories:
 - competition/pasal/trajectories.tar.gz
-builds_on: []
+builds_on:
+- https://github.com/whitecircle/halo
+- https://huggingface.co/google/gemma-4-E4B-it
+- https://huggingface.co/Qwen/Qwen3-30B-A3B-Instruct-2507
+- https://huggingface.co/mistralai/Mistral-Small-3.2-24B-Instruct-2506
+- https://huggingface.co/datasets/ilhamfp/PasalBench-Evidence-ID
 writeup: https://huggingface.co/spaces/ilhamfp/PasalBench
-artifacts: []
-agents: []
-notes: Private progress record. The exposed legal study is complete. Fresh-case scoring is pending.
-limitations: ''
-extra: {}
+artifacts:
+- competition/pasal/evidence
+- competition/pasal/registration.md
+agents:
+- name: Codex
+  model: GPT-6 (coding and blind review)
+- name: Antigravity
+  model: Gemini 4 Neon
+notes: Paired 95% case-bootstrap confidence interval 1.11 to 12.78 percentage points. Run minutes are estimated from the three matched H100 allocations and include load times. Historical and supplementary scores are labeled separately. The replay accepts positional model and seed arguments or MODEL_ID and SEEDS. It prints and saves strict scores. Set OUT_DIR for a custom output directory.
+limitations: The primary test includes 30 case families. The July-onward target of 100 was missed. MA/MK decisions frequently share procedural wording. Labels were AI-reviewed. The evaluation measures reading supplied passages.
+extra:
+  model: google/gemma-4-E4B-it
+  image: public.ecr.aws/whitecircle/halo@sha256:aaeab65bf047504335f83964f88e41575e0d7d4b7e3562392b68f297701425c5

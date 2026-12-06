@@ -1,0 +1,67 @@
+{
+  "modal": {
+    "passed": true,
+    "checks": {
+      "positive_primary_lower_confidence_limit": true,
+      "fewer_unsupported_definite_answers": true,
+      "within_two_legal_points_of_v1": true,
+      "general_controls_within_limits_at_every_seed": true
+    },
+    "primary_diff_vs_v1_pp": -1.1111111111111112,
+    "control_point_changes": {
+      "fresh/tools seed 42": 0,
+      "fresh/tools seed 43": 0,
+      "fresh/tools seed 44": 0,
+      "general/instructions seed 42": 0,
+      "general/instructions seed 43": 0,
+      "general/instructions seed 44": 0,
+      "general/knowledge seed 42": -1,
+      "general/knowledge seed 43": 0,
+      "general/knowledge seed 44": 0,
+      "general/math seed 42": 0,
+      "general/math seed 43": 0,
+      "general/math seed 44": 0,
+      "general/tools seed 42": 0,
+      "general/tools seed 43": 0,
+      "general/tools seed 44": 0
+    },
+    "per_seed_control_failures": [],
+    "positive_gain_ci": [
+      1.111111111111111,
+      12.777777777777779
+    ]
+  },
+  "hf": {
+    "passed": true,
+    "checks": {
+      "positive_primary_lower_confidence_limit": true,
+      "fewer_unsupported_definite_answers": true,
+      "within_two_legal_points_of_v1": true,
+      "general_controls_within_limits_at_every_seed": true
+    },
+    "primary_diff_vs_v1_pp": -1.1111111111111112,
+    "control_point_changes": {
+      "fresh/tools seed 42": 0,
+      "fresh/tools seed 43": 0,
+      "fresh/tools seed 44": 0,
+      "general/instructions seed 42": 0,
+      "general/instructions seed 43": 0,
+      "general/instructions seed 44": 0,
+      "general/knowledge seed 42": -1,
+      "general/knowledge seed 43": 0,
+      "general/knowledge seed 44": 0,
+      "general/math seed 42": 0,
+      "general/math seed 43": 0,
+      "general/math seed 44": 0,
+      "general/tools seed 42": 0,
+      "general/tools seed 43": 0,
+      "general/tools seed 44": 0
+    },
+    "per_seed_control_failures": [],
+    "positive_gain_ci": [
+      1.6666666666666667,
+      13.333333333333334
+    ]
+  },
+  "narrative": "The primary H100 comparison met all registered thresholds. The H200 replay met all registered thresholds."
+}
