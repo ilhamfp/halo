@@ -1,0 +1,87 @@
+{
+  "adapter": {
+    "adapter_config.json": "6c542b5ff771561140bcfb8ffe0d07f448a0e69b9b8ea48555c2a8c59a0f3197",
+    "adapter_model.safetensors": "6ade4ca4c9044ef8cebab741729a8223fa975e91a283ca8e6a1e16910c1d5496"
+  },
+  "base_repository": "mistralai/Ministral-3-14B-Instruct-2512-BF16",
+  "base_revision": "e4cc03482199411cf0051723b3303e2c6a93c8b6",
+  "changed_tensors": 560,
+  "dtypes": {
+    "torch.bfloat16": 560
+  },
+  "final_sha256": "d61f59ec56d14434cee0ed27a53047279971172683f16a7cdb7d4a8868adaad4",
+  "gpu": "NVIDIA H200",
+  "gradient_norms": [
+    1.0032570362091064,
+    0.9968067407608032,
+    0.9994322061538696,
+    1.0020593404769897,
+    1.0023962259292603,
+    0.9948035478591919,
+    0.639155924320221,
+    0.6598571538925171,
+    0.6052561402320862
+  ],
+  "initial_sha256": "3577c8089839a412270f506e906c452bd642559f096dcda3b642346b26bacc6c",
+  "losses": [
+    {
+      "loss": 0.8426251411437988,
+      "step": 1
+    },
+    {
+      "loss": 0.6927947402000427,
+      "step": 2
+    },
+    {
+      "loss": 0.5744543075561523,
+      "step": 3
+    },
+    {
+      "loss": 0.5319464802742004,
+      "step": 4
+    },
+    {
+      "loss": 0.536993682384491,
+      "step": 5
+    },
+    {
+      "loss": 0.5181268453598022,
+      "step": 6
+    },
+    {
+      "loss": 0.4847339391708374,
+      "step": 7
+    },
+    {
+      "loss": 0.49518251419067383,
+      "step": 8
+    },
+    {
+      "loss": 0.4664769172668457,
+      "step": 9
+    }
+  ],
+  "mask": {
+    "family": "mistral",
+    "input_tokens": 48980,
+    "longest": 958,
+    "marker": "[/INST]",
+    "rendered_sha256": "5678fc14cfe28c9ff75450edd5d808f0bc47596ed0a44e6101ecadb50b984561",
+    "rows": 72,
+    "supervised_tokens": 1158,
+    "template_sha256": "17fc5d68ccf26cfaabcd1de8c00d57b2ab3a232c13c6b4db628a5a9e700a2f3c",
+    "training_sha256": "89b85d23a89d6bb1930734d1da093fade2379e326eed7519f4aac0158b6df8a4"
+  },
+  "optimizer_steps": 9,
+  "recipe_sha256": "f3e4bcb368fabb214f0249a5c0afaa24228b2ca853700a0579721d5e787d7da0",
+  "restored_sha256": "d61f59ec56d14434cee0ed27a53047279971172683f16a7cdb7d4a8868adaad4",
+  "separate_process_gpu_reload": true,
+  "tensors": 560,
+  "trainable_parameters": 60948480,
+  "training_sha256": "89b85d23a89d6bb1930734d1da093fade2379e326eed7519f4aac0158b6df8a4",
+  "versions": {
+    "peft": "0.22.0",
+    "torch": "2.11.0+cu130",
+    "transformers": "5.24.1"
+  }
+}

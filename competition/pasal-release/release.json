@@ -1,0 +1,49 @@
+{
+  "adapters": {
+    "format": {
+      "adapter_config.json": "6c542b5ff771561140bcfb8ffe0d07f448a0e69b9b8ea48555c2a8c59a0f3197",
+      "adapter_model.safetensors": "7d21e439a652dd67e4f735f995d7859b239bbeafc5d4764fe6f1c699ff65a8ad"
+    },
+    "tuned": {
+      "adapter_config.json": "6c542b5ff771561140bcfb8ffe0d07f448a0e69b9b8ea48555c2a8c59a0f3197",
+      "adapter_model.safetensors": "6ade4ca4c9044ef8cebab741729a8223fa975e91a283ca8e6a1e16910c1d5496"
+    }
+  },
+  "base_revision": "e4cc03482199411cf0051723b3303e2c6a93c8b6",
+  "dataset": "ilhamfp/PasalBench-Ministral-3-14B-Dev",
+  "family": "mistral",
+  "files": {
+    "evaluation/base.json": "187188e8a9f2aca4c5f42c7c2eb2b8d0f56483c38bf851aad4bb470868117b86",
+    "evaluation/controls.jsonl": "74a1f344aeae5569acd628daafc985ed76e828ed59f71a9e7735cc9cb26dcdde",
+    "evaluation/families.jsonl": "e733f22e051da7b261404e3229db816420424c6426e62709d25453c83ec37794",
+    "evaluation/format.json": "7c9653d866e6c587a07a5815c7340b5d1f6ff2b4736622f630def04a397ff600",
+    "evaluation/legal.jsonl": "81973478af8fe884d141aeb677b080b844eabf926e43acac665932939dd6d39d",
+    "evaluation/pack.jsonl": "5e9dda2cd5d8c8d33904fbca8de407e13dcde9f0396006252d86f27cd2040a88",
+    "evaluation/tuned.json": "e6ec1abb03370ce6697b1d974f9cf3258767cb0243d0fe9b950e21f4fde8fc39",
+    "outputs/base.jsonl": "a160da842033219a436c08c0d32846d1fd292f8f54948bf182da91fa6235161d",
+    "outputs/format.jsonl": "1bb71f85b37f54ec7f51109bdfdbb6388edc94b15164bb00f88e5ba983bb185d",
+    "outputs/tuned.jsonl": "ca8e95b9489afe3d465fce22af5b20c847fecf891fd7af3569716d4b494826a4",
+    "training/format-buffer-sources.jsonl": "1a1622c11a6bc6d0e6ac012862fc5c8afec7d34ef04ba63b0cffd5a971966e9e",
+    "training/format-mask.json": "71151d7140d967692eda22f653b6acd7589683ef63398669901c77c0b0232e9a",
+    "training/format.jsonl": "b0fc36ed21f725e93c72b125f1bf55487a37202c8f611f46905ed7c6d8f61ce6",
+    "training/provenance.jsonl": "8d08f3d1e7bc68c900d7349c2e0b0cec15ad8a92655a877828caf75a39133b5c",
+    "training/tuned-mask.json": "c819d4a4d38ee7c9994c43e4c39e892068596f7f82fc71b2d555c66d2c6d7bb6",
+    "training/tuned.jsonl": "89b85d23a89d6bb1930734d1da093fade2379e326eed7519f4aac0158b6df8a4"
+  },
+  "image": "public.ecr.aws/whitecircle/halo@sha256:aaeab65bf047504335f83964f88e41575e0d7d4b7e3562392b68f297701425c5",
+  "image_wheels": {
+    "aiohappyeyeballs-2.6.2-py3-none-any.whl": "4708045e2d7a6c6bdf8aafa8ed39649eaf926a4543b54560659129e3365953c4",
+    "aiohttp-3.14.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl": "20f085697d7e911f1f73c43ed03fafbed1e7121797e2eb5428efa80398060584"
+  },
+  "models": {
+    "base": "mistralai/Ministral-3-14B-Instruct-2512-BF16",
+    "format": "ilhamfp/Pasal-Ministral-3-14B-Evidence-Format",
+    "tuned": "ilhamfp/Pasal-Ministral-3-14B-Evidence"
+  },
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "split": "development"
+}

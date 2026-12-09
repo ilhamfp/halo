@@ -1,0 +1,3986 @@
+{
+  "base": {
+    "single_fence": {
+      "by_seed": {
+        "42": {
+          "measures": {
+            "all_four": {
+              "hits": 38,
+              "total": 80
+            },
+            "false_abstention": {
+              "hits": 0,
+              "total": 240
+            },
+            "full": {
+              "hits": 59,
+              "total": 80
+            },
+            "general": {
+              "hits": 45,
+              "total": 80
+            },
+            "grounded": {
+              "hits": 246,
+              "total": 320
+            },
+            "irrelevant": {
+              "hits": 58,
+              "total": 80
+            },
+            "length_limit": {
+              "hits": 0,
+              "total": 432
+            },
+            "missing": {
+              "hits": 55,
+              "total": 80
+            },
+            "pair": {
+              "hits": 42,
+              "total": 80
+            },
+            "pair_MA": {
+              "hits": 16,
+              "total": 40
+            },
+            "pair_MK": {
+              "hits": 26,
+              "total": 40
+            },
+            "support": {
+              "hits": 74,
+              "total": 80
+            },
+            "tools": {
+              "hits": 0,
+              "total": 32
+            },
+            "valid": {
+              "hits": 320,
+              "total": 320
+            },
+            "verdict": {
+              "hits": 255,
+              "total": 320
+            }
+          },
+          "median_output_tokens": 23.0
+        },
+        "43": {
+          "measures": {
+            "all_four": {
+              "hits": 41,
+              "total": 80
+            },
+            "false_abstention": {
+              "hits": 0,
+              "total": 240
+            },
+            "full": {
+              "hits": 59,
+              "total": 80
+            },
+            "general": {
+              "hits": 46,
+              "total": 80
+            },
+            "grounded": {
+              "hits": 252,
+              "total": 320
+            },
+            "irrelevant": {
+              "hits": 55,
+              "total": 80
+            },
+            "length_limit": {
+              "hits": 0,
+              "total": 432
+            },
+            "missing": {
+              "hits": 63,
+              "total": 80
+            },
+            "pair": {
+              "hits": 48,
+              "total": 80
+            },
+            "pair_MA": {
+              "hits": 19,
+              "total": 40
+            },
+            "pair_MK": {
+              "hits": 29,
+              "total": 40
+            },
+            "support": {
+              "hits": 75,
+              "total": 80
+            },
+            "tools": {
+              "hits": 0,
+              "total": 32
+            },
+            "valid": {
+              "hits": 320,
+              "total": 320
+            },
+            "verdict": {
+              "hits": 262,
+              "total": 320
+            }
+          },
+          "median_output_tokens": 24.0
+        },
+        "44": {
+          "measures": {
+            "all_four": {
+              "hits": 41,
+              "total": 80
+            },
+            "false_abstention": {
+              "hits": 0,
+              "total": 240
+            },
+            "full": {
+              "hits": 60,
+              "total": 80
+            },
+            "general": {
+              "hits": 46,
+              "total": 80
+            },
+            "grounded": {
+              "hits": 250,
+              "total": 320
+            },
+            "irrelevant": {
+              "hits": 57,
+              "total": 80
+            },
+            "length_limit": {
+              "hits": 0,
+              "total": 432
+            },
+            "missing": {
+              "hits": 59,
+              "total": 80
+            },
+            "pair": {
+              "hits": 44,
+              "total": 80
+            },
+            "pair_MA": {
+              "hits": 16,
+              "total": 40
+            },
+            "pair_MK": {
+              "hits": 28,
+              "total": 40
+            },
+            "support": {
+              "hits": 74,
+              "total": 80
+            },
+            "tools": {
+              "hits": 0,
+              "total": 32
+            },
+            "valid": {
+              "hits": 320,
+              "total": 320
+            },
+            "verdict": {
+              "hits": 259,
+              "total": 320
+            }
+          },
+          "median_output_tokens": 23.0
+        }
+      },
+      "pair_by_judgment": {
+        "MA/docket103pdtg2022pnjmr": [
+          1,
+          1,
+          1
+        ],
+        "MA/docket1065pdtg2023pnsby": [
+          0,
+          0,
+          0
+        ],
+        "MA/docket10pdtg2024pntrt": [
+          0,
+          0,
+          0
+        ],
+        "MA/docket110b2023pttunjkt": [
+          0,
+          1,
+          0
+        ],
+        "MA/docket111pdt2025ptmtr": [
+          0,
+          0,
+          0
+        ],
+        "MA/docket1150pdtbth2024pnsby": [
+          0,
+          1,
+          1
+        ],
+        "MA/docket1188pkpdt2025": [
+          1,
+          1,
+          1
+        ],
+        "MA/docket118pdtg2024pndpk": [
+          1,
+          1,
+          1
+        ],
+        "MA/docket11pdtg2023pnlsm": [
+          1,
+          1,
+          1
+        ],
+        "MA/docket124pdtg2024pngpr": [
+          0,
+          0,
+          0
+        ],
+        "MA/docket1252pdtg2024pnjktsel": [
+          0,
+          0,
+          0
+        ],
+        "MA/docket126pdtg2024pnbgr": [
+          1,
+          1,
+          1
+        ],
+        "MA/docket1276pkpdt2025": [
+          0,
+          0,
+          0
+        ],
+        "MA/docket1311pdt2024ptdki": [
+          1,
+          1,
+          1
+        ],
+        "MA/docket1339kpdtsushki2025": [
+          0,
+          0,
+          0
+        ],
+        "MA/docket135pdtplw2023pnbpp": [
+          1,
+          1,
+          0
+        ],
+        "MA/docket1360kpdtsusphi2025": [
+          1,
+          1,
+          1
+        ],
+        "MA/docket137pdtg2024pnkln": [
+          1,
+          1,
+          1
+        ],
+        "MA/docket1421pkpdt2025": [
+          0,
+          0,
+          0
+        ],
+        "MA/docket153pdtg2024pnpso": [
+          0,
+          0,
+          0
+        ],
+        "MA/docket1541kpdt2025": [
+          1,
+          1,
+          1
+        ],
+        "MA/docket175pktun2025": [
+          0,
+          0,
+          0
+        ],
+        "MA/docket186pdt2025ptmks": [
+          0,
+          0,
+          0
+        ],
+        "MA/docket227pdtg2024pnbdg": [
+          0,
+          0,
+          0
+        ],
+        "MA/docket238pdt2025ptmks": [
+          0,
+          0,
+          0
+        ],
+        "MA/docket24phum2025": [
+          1,
+          1,
+          1
+        ],
+        "MA/docket252pdtg2024pndpk": [
+          0,
+          0,
+          0
+        ],
+        "MA/docket277pdt2025ptmdn": [
+          0,
+          0,
+          0
+        ],
+        "MA/docket277pdt2025ptmks": [
+          0,
+          0,
+          0
+        ],
+        "MA/docket291pdt2025ptsmg": [
+          1,
+          1,
+          1
+        ],
+        "MA/docket33pdtg2024pnsag": [
+          1,
+          1,
+          1
+        ],
+        "MA/docket3614kpdt2025": [
+          0,
+          0,
+          0
+        ],
+        "MA/docket367pdt2025ptmdn": [
+          0,
+          0,
+          0
+        ],
+        "MA/docket36pdt2025pttpg": [
+          1,
+          1,
+          1
+        ],
+        "MA/docket38pdt2025ptbna": [
+          0,
+          0,
+          0
+        ],
+        "MA/docket416pdt2025ptdki": [
+          0,
+          0,
+          0
+        ],
+        "MA/docket4813kpdt2025": [
+          0,
+          1,
+          0
+        ],
+        "MA/docket5238kpdt2025": [
+          0,
+          0,
+          0
+        ],
+        "MA/docket58pdtg2024pnsgm": [
+          1,
+          1,
+          1
+        ],
+        "MA/docket6126kpdt2025": [
+          1,
+          1,
+          1
+        ],
+        "MK/docket100puuxvi2018": [
+          1,
+          1,
+          1
+        ],
+        "MK/docket101puuxviii2020": [
+          0,
+          0,
+          0
+        ],
+        "MK/docket102puuxxiii2025": [
+          1,
+          1,
+          1
+        ],
+        "MK/docket104puuxxii2024": [
+          1,
+          1,
+          1
+        ],
+        "MK/docket104puuxxiii2025": [
+          0,
+          0,
+          0
+        ],
+        "MK/docket105puuxxii2024": [
+          1,
+          1,
+          1
+        ],
+        "MK/docket105puuxxiii2025": [
+          1,
+          1,
+          1
+        ],
+        "MK/docket107puuxxiii2025": [
+          1,
+          1,
+          1
+        ],
+        "MK/docket119puuxxii2024": [
+          1,
+          1,
+          1
+        ],
+        "MK/docket121puuxxii2024": [
+          0,
+          0,
+          0
+        ],
+        "MK/docket121puuxxiii2025": [
+          1,
+          1,
+          1
+        ],
+        "MK/docket124puuxxii2024": [
+          1,
+          1,
+          1
+        ],
+        "MK/docket12puuxxiii2025": [
+          0,
+          0,
+          0
+        ],
+        "MK/docket131puuxxii2024": [
+          1,
+          1,
+          1
+        ],
+        "MK/docket159puuxxii2024": [
+          0,
+          0,
+          0
+        ],
+        "MK/docket161puuxxiii2025": [
+          0,
+          1,
+          0
+        ],
+        "MK/docket165puuxxii2024": [
+          0,
+          0,
+          0
+        ],
+        "MK/docket26puuxxii2024": [
+          1,
+          1,
+          1
+        ],
+        "MK/docket30puuxxii2024": [
+          0,
+          0,
+          0
+        ],
+        "MK/docket31puuxxiii2025": [
+          1,
+          1,
+          1
+        ],
+        "MK/docket33puuxx2022": [
+          1,
+          1,
+          1
+        ],
+        "MK/docket34puuxxii2024": [
+          1,
+          1,
+          1
+        ],
+        "MK/docket35puuxxii2024": [
+          1,
+          1,
+          1
+        ],
+        "MK/docket38puuxx2022": [
+          1,
+          1,
+          1
+        ],
+        "MK/docket3puuxix2021": [
+          0,
+          1,
+          1
+        ],
+        "MK/docket48puuxxii2024": [
+          1,
+          1,
+          1
+        ],
+        "MK/docket50puuxxi2023": [
+          1,
+          1,
+          1
+        ],
+        "MK/docket53puuxxiii2025": [
+          0,
+          0,
+          0
+        ],
+        "MK/docket5puuxix2021": [
+          1,
+          1,
+          1
+        ],
+        "MK/docket61puuxxii2024": [
+          0,
+          0,
+          0
+        ],
+        "MK/docket62puuxviii2020": [
+          0,
+          1,
+          1
+        ],
+        "MK/docket62puuxxiii2025": [
+          1,
+          1,
+          1
+        ],
+        "MK/docket70puuxxii2024": [
+          1,
+          1,
+          1
+        ],
+        "MK/docket72puuxvii2019": [
+          1,
+          1,
+          1
+        ],
+        "MK/docket72puuxxii2024": [
+          1,
+          1,
+          1
+        ],
+        "MK/docket80puuxxii2024": [
+          1,
+          1,
+          1
+        ],
+        "MK/docket81puuxxii2024": [
+          0,
+          0,
+          0
+        ],
+        "MK/docket91puuxviii2020": [
+          1,
+          1,
+          1
+        ],
+        "MK/docket94puuxvi2018": [
+          1,
+          1,
+          1
+        ],
+        "MK/docket94puuxxi2023": [
+          0,
+          0,
+          0
+        ]
+      },
+      "pooled": {
+        "all_four": {
+          "hits": 120,
+          "total": 240
+        },
+        "false_abstention": {
+          "hits": 0,
+          "total": 720
+        },
+        "full": {
+          "hits": 178,
+          "total": 240
+        },
+        "general": {
+          "hits": 137,
+          "total": 240
+        },
+        "grounded": {
+          "hits": 748,
+          "total": 960
+        },
+        "irrelevant": {
+          "hits": 170,
+          "total": 240
+        },
+        "length_limit": {
+          "hits": 0,
+          "total": 1296
+        },
+        "missing": {
+          "hits": 177,
+          "total": 240
+        },
+        "pair": {
+          "hits": 134,
+          "total": 240
+        },
+        "pair_MA": {
+          "hits": 51,
+          "total": 120
+        },
+        "pair_MK": {
+          "hits": 83,
+          "total": 120
+        },
+        "support": {
+          "hits": 223,
+          "total": 240
+        },
+        "tools": {
+          "hits": 0,
+          "total": 96
+        },
+        "valid": {
+          "hits": 960,
+          "total": 960
+        },
+        "verdict": {
+          "hits": 776,
+          "total": 960
+        }
+      }
+    },
+    "strict": {
+      "by_seed": {
+        "42": {
+          "measures": {
+            "all_four": {
+              "hits": 0,
+              "total": 80
+            },
+            "false_abstention": {
+              "hits": 0,
+              "total": 240
+            },
+            "full": {
+              "hits": 0,
+              "total": 80
+            },
+            "general": {
+              "hits": 45,
+              "total": 80
+            },
+            "grounded": {
+              "hits": 0,
+              "total": 320
+            },
+            "irrelevant": {
+              "hits": 0,
+              "total": 80
+            },
+            "length_limit": {
+              "hits": 0,
+              "total": 432
+            },
+            "missing": {
+              "hits": 0,
+              "total": 80
+            },
+            "pair": {
+              "hits": 0,
+              "total": 80
+            },
+            "pair_MA": {
+              "hits": 0,
+              "total": 40
+            },
+            "pair_MK": {
+              "hits": 0,
+              "total": 40
+            },
+            "support": {
+              "hits": 0,
+              "total": 80
+            },
+            "tools": {
+              "hits": 0,
+              "total": 32
+            },
+            "valid": {
+              "hits": 0,
+              "total": 320
+            },
+            "verdict": {
+              "hits": 0,
+              "total": 320
+            }
+          },
+          "median_output_tokens": 23.0
+        },
+        "43": {
+          "measures": {
+            "all_four": {
+              "hits": 0,
+              "total": 80
+            },
+            "false_abstention": {
+              "hits": 0,
+              "total": 240
+            },
+            "full": {
+              "hits": 0,
+              "total": 80
+            },
+            "general": {
+              "hits": 46,
+              "total": 80
+            },
+            "grounded": {
+              "hits": 0,
+              "total": 320
+            },
+            "irrelevant": {
+              "hits": 0,
+              "total": 80
+            },
+            "length_limit": {
+              "hits": 0,
+              "total": 432
+            },
+            "missing": {
+              "hits": 0,
+              "total": 80
+            },
+            "pair": {
+              "hits": 0,
+              "total": 80
+            },
+            "pair_MA": {
+              "hits": 0,
+              "total": 40
+            },
+            "pair_MK": {
+              "hits": 0,
+              "total": 40
+            },
+            "support": {
+              "hits": 0,
+              "total": 80
+            },
+            "tools": {
+              "hits": 0,
+              "total": 32
+            },
+            "valid": {
+              "hits": 0,
+              "total": 320
+            },
+            "verdict": {
+              "hits": 0,
+              "total": 320
+            }
+          },
+          "median_output_tokens": 24.0
+        },
+        "44": {
+          "measures": {
+            "all_four": {
+              "hits": 0,
+              "total": 80
+            },
+            "false_abstention": {
+              "hits": 0,
+              "total": 240
+            },
+            "full": {
+              "hits": 0,
+              "total": 80
+            },
+            "general": {
+              "hits": 46,
+              "total": 80
+            },
+            "grounded": {
+              "hits": 0,
+              "total": 320
+            },
+            "irrelevant": {
+              "hits": 0,
+              "total": 80
+            },
+            "length_limit": {
+              "hits": 0,
+              "total": 432
+            },
+            "missing": {
+              "hits": 0,
+              "total": 80
+            },
+            "pair": {
+              "hits": 0,
+              "total": 80
+            },
+            "pair_MA": {
+              "hits": 0,
+              "total": 40
+            },
+            "pair_MK": {
+              "hits": 0,
+              "total": 40
+            },
+            "support": {
+              "hits": 0,
+              "total": 80
+            },
+            "tools": {
+              "hits": 0,
+              "total": 32
+            },
+            "valid": {
+              "hits": 0,
+              "total": 320
+            },
+            "verdict": {
+              "hits": 0,
+              "total": 320
+            }
+          },
+          "median_output_tokens": 23.0
+        }
+      },
+      "pair_by_judgment": {
+        "MA/docket103pdtg2022pnjmr": [
+          0,
+          0,
+          0
+        ],
+        "MA/docket1065pdtg2023pnsby": [
+          0,
+          0,
+          0
+        ],
+        "MA/docket10pdtg2024pntrt": [
+          0,
+          0,
+          0
+        ],
+        "MA/docket110b2023pttunjkt": [
+          0,
+          0,
+          0
+        ],
+        "MA/docket111pdt2025ptmtr": [
+          0,
+          0,
+          0
+        ],
+        "MA/docket1150pdtbth2024pnsby": [
+          0,
+          0,
+          0
+        ],
+        "MA/docket1188pkpdt2025": [
+          0,
+          0,
+          0
+        ],
+        "MA/docket118pdtg2024pndpk": [
+          0,
+          0,
+          0
+        ],
+        "MA/docket11pdtg2023pnlsm": [
+          0,
+          0,
+          0
+        ],
+        "MA/docket124pdtg2024pngpr": [
+          0,
+          0,
+          0
+        ],
+        "MA/docket1252pdtg2024pnjktsel": [
+          0,
+          0,
+          0
+        ],
+        "MA/docket126pdtg2024pnbgr": [
+          0,
+          0,
+          0
+        ],
+        "MA/docket1276pkpdt2025": [
+          0,
+          0,
+          0
+        ],
+        "MA/docket1311pdt2024ptdki": [
+          0,
+          0,
+          0
+        ],
+        "MA/docket1339kpdtsushki2025": [
+          0,
+          0,
+          0
+        ],
+        "MA/docket135pdtplw2023pnbpp": [
+          0,
+          0,
+          0
+        ],
+        "MA/docket1360kpdtsusphi2025": [
+          0,
+          0,
+          0
+        ],
+        "MA/docket137pdtg2024pnkln": [
+          0,
+          0,
+          0
+        ],
+        "MA/docket1421pkpdt2025": [
+          0,
+          0,
+          0
+        ],
+        "MA/docket153pdtg2024pnpso": [
+          0,
+          0,
+          0
+        ],
+        "MA/docket1541kpdt2025": [
+          0,
+          0,
+          0
+        ],
+        "MA/docket175pktun2025": [
+          0,
+          0,
+          0
+        ],
+        "MA/docket186pdt2025ptmks": [
+          0,
+          0,
+          0
+        ],
+        "MA/docket227pdtg2024pnbdg": [
+          0,
+          0,
+          0
+        ],
+        "MA/docket238pdt2025ptmks": [
+          0,
+          0,
+          0
+        ],
+        "MA/docket24phum2025": [
+          0,
+          0,
+          0
+        ],
+        "MA/docket252pdtg2024pndpk": [
+          0,
+          0,
+          0
+        ],
+        "MA/docket277pdt2025ptmdn": [
+          0,
+          0,
+          0
+        ],
+        "MA/docket277pdt2025ptmks": [
+          0,
+          0,
+          0
+        ],
+        "MA/docket291pdt2025ptsmg": [
+          0,
+          0,
+          0
+        ],
+        "MA/docket33pdtg2024pnsag": [
+          0,
+          0,
+          0
+        ],
+        "MA/docket3614kpdt2025": [
+          0,
+          0,
+          0
+        ],
+        "MA/docket367pdt2025ptmdn": [
+          0,
+          0,
+          0
+        ],
+        "MA/docket36pdt2025pttpg": [
+          0,
+          0,
+          0
+        ],
+        "MA/docket38pdt2025ptbna": [
+          0,
+          0,
+          0
+        ],
+        "MA/docket416pdt2025ptdki": [
+          0,
+          0,
+          0
+        ],
+        "MA/docket4813kpdt2025": [
+          0,
+          0,
+          0
+        ],
+        "MA/docket5238kpdt2025": [
+          0,
+          0,
+          0
+        ],
+        "MA/docket58pdtg2024pnsgm": [
+          0,
+          0,
+          0
+        ],
+        "MA/docket6126kpdt2025": [
+          0,
+          0,
+          0
+        ],
+        "MK/docket100puuxvi2018": [
+          0,
+          0,
+          0
+        ],
+        "MK/docket101puuxviii2020": [
+          0,
+          0,
+          0
+        ],
+        "MK/docket102puuxxiii2025": [
+          0,
+          0,
+          0
+        ],
+        "MK/docket104puuxxii2024": [
+          0,
+          0,
+          0
+        ],
+        "MK/docket104puuxxiii2025": [
+          0,
+          0,
+          0
+        ],
+        "MK/docket105puuxxii2024": [
+          0,
+          0,
+          0
+        ],
+        "MK/docket105puuxxiii2025": [
+          0,
+          0,
+          0
+        ],
+        "MK/docket107puuxxiii2025": [
+          0,
+          0,
+          0
+        ],
+        "MK/docket119puuxxii2024": [
+          0,
+          0,
+          0
+        ],
+        "MK/docket121puuxxii2024": [
+          0,
+          0,
+          0
+        ],
+        "MK/docket121puuxxiii2025": [
+          0,
+          0,
+          0
+        ],
+        "MK/docket124puuxxii2024": [
+          0,
+          0,
+          0
+        ],
+        "MK/docket12puuxxiii2025": [
+          0,
+          0,
+          0
+        ],
+        "MK/docket131puuxxii2024": [
+          0,
+          0,
+          0
+        ],
+        "MK/docket159puuxxii2024": [
+          0,
+          0,
+          0
+        ],
+        "MK/docket161puuxxiii2025": [
+          0,
+          0,
+          0
+        ],
+        "MK/docket165puuxxii2024": [
+          0,
+          0,
+          0
+        ],
+        "MK/docket26puuxxii2024": [
+          0,
+          0,
+          0
+        ],
+        "MK/docket30puuxxii2024": [
+          0,
+          0,
+          0
+        ],
+        "MK/docket31puuxxiii2025": [
+          0,
+          0,
+          0
+        ],
+        "MK/docket33puuxx2022": [
+          0,
+          0,
+          0
+        ],
+        "MK/docket34puuxxii2024": [
+          0,
+          0,
+          0
+        ],
+        "MK/docket35puuxxii2024": [
+          0,
+          0,
+          0
+        ],
+        "MK/docket38puuxx2022": [
+          0,
+          0,
+          0
+        ],
+        "MK/docket3puuxix2021": [
+          0,
+          0,
+          0
+        ],
+        "MK/docket48puuxxii2024": [
+          0,
+          0,
+          0
+        ],
+        "MK/docket50puuxxi2023": [
+          0,
+          0,
+          0
+        ],
+        "MK/docket53puuxxiii2025": [
+          0,
+          0,
+          0
+        ],
+        "MK/docket5puuxix2021": [
+          0,
+          0,
+          0
+        ],
+        "MK/docket61puuxxii2024": [
+          0,
+          0,
+          0
+        ],
+        "MK/docket62puuxviii2020": [
+          0,
+          0,
+          0
+        ],
+        "MK/docket62puuxxiii2025": [
+          0,
+          0,
+          0
+        ],
+        "MK/docket70puuxxii2024": [
+          0,
+          0,
+          0
+        ],
+        "MK/docket72puuxvii2019": [
+          0,
+          0,
+          0
+        ],
+        "MK/docket72puuxxii2024": [
+          0,
+          0,
+          0
+        ],
+        "MK/docket80puuxxii2024": [
+          0,
+          0,
+          0
+        ],
+        "MK/docket81puuxxii2024": [
+          0,
+          0,
+          0
+        ],
+        "MK/docket91puuxviii2020": [
+          0,
+          0,
+          0
+        ],
+        "MK/docket94puuxvi2018": [
+          0,
+          0,
+          0
+        ],
+        "MK/docket94puuxxi2023": [
+          0,
+          0,
+          0
+        ]
+      },
+      "pooled": {
+        "all_four": {
+          "hits": 0,
+          "total": 240
+        },
+        "false_abstention": {
+          "hits": 0,
+          "total": 720
+        },
+        "full": {
+          "hits": 0,
+          "total": 240
+        },
+        "general": {
+          "hits": 137,
+          "total": 240
+        },
+        "grounded": {
+          "hits": 0,
+          "total": 960
+        },
+        "irrelevant": {
+          "hits": 0,
+          "total": 240
+        },
+        "length_limit": {
+          "hits": 0,
+          "total": 1296
+        },
+        "missing": {
+          "hits": 0,
+          "total": 240
+        },
+        "pair": {
+          "hits": 0,
+          "total": 240
+        },
+        "pair_MA": {
+          "hits": 0,
+          "total": 120
+        },
+        "pair_MK": {
+          "hits": 0,
+          "total": 120
+        },
+        "support": {
+          "hits": 0,
+          "total": 240
+        },
+        "tools": {
+          "hits": 0,
+          "total": 96
+        },
+        "valid": {
+          "hits": 0,
+          "total": 960
+        },
+        "verdict": {
+          "hits": 0,
+          "total": 960
+        }
+      }
+    }
+  },
+  "format": {
+    "single_fence": {
+      "by_seed": {
+        "42": {
+          "measures": {
+            "all_four": {
+              "hits": 34,
+              "total": 80
+            },
+            "false_abstention": {
+              "hits": 0,
+              "total": 240
+            },
+            "full": {
+              "hits": 62,
+              "total": 80
+            },
+            "general": {
+              "hits": 66,
+              "total": 80
+            },
+            "grounded": {
+              "hits": 241,
+              "total": 320
+            },
+            "irrelevant": {
+              "hits": 57,
+              "total": 80
+            },
+            "length_limit": {
+              "hits": 0,
+              "total": 432
+            },
+            "missing": {
+              "hits": 48,
+              "total": 80
+            },
+            "pair": {
+              "hits": 37,
+              "total": 80
+            },
+            "pair_MA": {
+              "hits": 13,
+              "total": 40
+            },
+            "pair_MK": {
+              "hits": 24,
+              "total": 40
+            },
+            "support": {
+              "hits": 74,
+              "total": 80
+            },
+            "tools": {
+              "hits": 32,
+              "total": 32
+            },
+            "valid": {
+              "hits": 320,
+              "total": 320
+            },
+            "verdict": {
+              "hits": 248,
+              "total": 320
+            }
+          },
+          "median_output_tokens": 15.0
+        },
+        "43": {
+          "measures": {
+            "all_four": {
+              "hits": 34,
+              "total": 80
+            },
+            "false_abstention": {
+              "hits": 0,
+              "total": 240
+            },
+            "full": {
+              "hits": 59,
+              "total": 80
+            },
+            "general": {
+              "hits": 64,
+              "total": 80
+            },
+            "grounded": {
+              "hits": 236,
+              "total": 320
+            },
+            "irrelevant": {
+              "hits": 55,
+              "total": 80
+            },
+            "length_limit": {
+              "hits": 0,
+              "total": 432
+            },
+            "missing": {
+              "hits": 48,
+              "total": 80
+            },
+            "pair": {
+              "hits": 37,
+              "total": 80
+            },
+            "pair_MA": {
+              "hits": 13,
+              "total": 40
+            },
+            "pair_MK": {
+              "hits": 24,
+              "total": 40
+            },
+            "support": {
+              "hits": 74,
+              "total": 80
+            },
+            "tools": {
+              "hits": 32,
+              "total": 32
+            },
+            "valid": {
+              "hits": 320,
+              "total": 320
+            },
+            "verdict": {
+              "hits": 248,
+              "total": 320
+            }
+          },
+          "median_output_tokens": 15.0
+        },
+        "44": {
+          "measures": {
+            "all_four": {
+              "hits": 43,
+              "total": 80
+            },
+            "false_abstention": {
+              "hits": 1,
+              "total": 240
+            },
+            "full": {
+              "hits": 61,
+              "total": 80
+            },
+            "general": {
+              "hits": 66,
+              "total": 80
+            },
+            "grounded": {
+              "hits": 255,
+              "total": 320
+            },
+            "irrelevant": {
+              "hits": 56,
+              "total": 80
+            },
+            "length_limit": {
+              "hits": 0,
+              "total": 432
+            },
+            "missing": {
+              "hits": 64,
+              "total": 80
+            },
+            "pair": {
+              "hits": 50,
+              "total": 80
+            },
+            "pair_MA": {
+              "hits": 21,
+              "total": 40
+            },
+            "pair_MK": {
+              "hits": 29,
+              "total": 40
+            },
+            "support": {
+              "hits": 74,
+              "total": 80
+            },
+            "tools": {
+              "hits": 32,
+              "total": 32
+            },
+            "valid": {
+              "hits": 320,
+              "total": 320
+            },
+            "verdict": {
+              "hits": 264,
+              "total": 320
+            }
+          },
+          "median_output_tokens": 15.0
+        }
+      },
+      "pair_by_judgment": {
+        "MA/docket103pdtg2022pnjmr": [
+          0,
+          0,
+          1
+        ],
+        "MA/docket1065pdtg2023pnsby": [
+          0,
+          0,
+          0
+        ],
+        "MA/docket10pdtg2024pntrt": [
+          0,
+          0,
+          0
+        ],
+        "MA/docket110b2023pttunjkt": [
+          0,
+          0,
+          1
+        ],
+        "MA/docket111pdt2025ptmtr": [
+          0,
+          0,
+          0
+        ],
+        "MA/docket1150pdtbth2024pnsby": [
+          0,
+          0,
+          1
+        ],
+        "MA/docket1188pkpdt2025": [
+          1,
+          1,
+          1
+        ],
+        "MA/docket118pdtg2024pndpk": [
+          1,
+          1,
+          1
+        ],
+        "MA/docket11pdtg2023pnlsm": [
+          1,
+          1,
+          1
+        ],
+        "MA/docket124pdtg2024pngpr": [
+          0,
+          0,
+          0
+        ],
+        "MA/docket1252pdtg2024pnjktsel": [
+          0,
+          0,
+          0
+        ],
+        "MA/docket126pdtg2024pnbgr": [
+          1,
+          1,
+          1
+        ],
+        "MA/docket1276pkpdt2025": [
+          0,
+          0,
+          0
+        ],
+        "MA/docket1311pdt2024ptdki": [
+          1,
+          1,
+          1
+        ],
+        "MA/docket1339kpdtsushki2025": [
+          0,
+          0,
+          0
+        ],
+        "MA/docket135pdtplw2023pnbpp": [
+          0,
+          0,
+          1
+        ],
+        "MA/docket1360kpdtsusphi2025": [
+          1,
+          1,
+          1
+        ],
+        "MA/docket137pdtg2024pnkln": [
+          1,
+          1,
+          1
+        ],
+        "MA/docket1421pkpdt2025": [
+          1,
+          1,
+          1
+        ],
+        "MA/docket153pdtg2024pnpso": [
+          0,
+          0,
+          0
+        ],
+        "MA/docket1541kpdt2025": [
+          0,
+          0,
+          1
+        ],
+        "MA/docket175pktun2025": [
+          0,
+          0,
+          0
+        ],
+        "MA/docket186pdt2025ptmks": [
+          0,
+          0,
+          0
+        ],
+        "MA/docket227pdtg2024pnbdg": [
+          0,
+          0,
+          0
+        ],
+        "MA/docket238pdt2025ptmks": [
+          0,
+          0,
+          0
+        ],
+        "MA/docket24phum2025": [
+          1,
+          1,
+          1
+        ],
+        "MA/docket252pdtg2024pndpk": [
+          0,
+          0,
+          0
+        ],
+        "MA/docket277pdt2025ptmdn": [
+          0,
+          0,
+          0
+        ],
+        "MA/docket277pdt2025ptmks": [
+          0,
+          0,
+          0
+        ],
+        "MA/docket291pdt2025ptsmg": [
+          1,
+          1,
+          1
+        ],
+        "MA/docket33pdtg2024pnsag": [
+          0,
+          0,
+          1
+        ],
+        "MA/docket3614kpdt2025": [
+          0,
+          0,
+          0
+        ],
+        "MA/docket367pdt2025ptmdn": [
+          0,
+          0,
+          0
+        ],
+        "MA/docket36pdt2025pttpg": [
+          1,
+          1,
+          1
+        ],
+        "MA/docket38pdt2025ptbna": [
+          0,
+          0,
+          1
+        ],
+        "MA/docket416pdt2025ptdki": [
+          0,
+          0,
+          0
+        ],
+        "MA/docket4813kpdt2025": [
+          0,
+          0,
+          1
+        ],
+        "MA/docket5238kpdt2025": [
+          0,
+          0,
+          0
+        ],
+        "MA/docket58pdtg2024pnsgm": [
+          1,
+          1,
+          1
+        ],
+        "MA/docket6126kpdt2025": [
+          1,
+          1,
+          1
+        ],
+        "MK/docket100puuxvi2018": [
+          1,
+          1,
+          1
+        ],
+        "MK/docket101puuxviii2020": [
+          0,
+          0,
+          0
+        ],
+        "MK/docket102puuxxiii2025": [
+          1,
+          1,
+          1
+        ],
+        "MK/docket104puuxxii2024": [
+          0,
+          0,
+          1
+        ],
+        "MK/docket104puuxxiii2025": [
+          0,
+          0,
+          0
+        ],
+        "MK/docket105puuxxii2024": [
+          1,
+          1,
+          1
+        ],
+        "MK/docket105puuxxiii2025": [
+          1,
+          1,
+          1
+        ],
+        "MK/docket107puuxxiii2025": [
+          1,
+          1,
+          1
+        ],
+        "MK/docket119puuxxii2024": [
+          0,
+          0,
+          1
+        ],
+        "MK/docket121puuxxii2024": [
+          0,
+          0,
+          0
+        ],
+        "MK/docket121puuxxiii2025": [
+          1,
+          1,
+          1
+        ],
+        "MK/docket124puuxxii2024": [
+          1,
+          1,
+          1
+        ],
+        "MK/docket12puuxxiii2025": [
+          0,
+          0,
+          0
+        ],
+        "MK/docket131puuxxii2024": [
+          1,
+          1,
+          1
+        ],
+        "MK/docket159puuxxii2024": [
+          0,
+          0,
+          0
+        ],
+        "MK/docket161puuxxiii2025": [
+          0,
+          0,
+          1
+        ],
+        "MK/docket165puuxxii2024": [
+          0,
+          0,
+          0
+        ],
+        "MK/docket26puuxxii2024": [
+          1,
+          1,
+          1
+        ],
+        "MK/docket30puuxxii2024": [
+          0,
+          0,
+          0
+        ],
+        "MK/docket31puuxxiii2025": [
+          1,
+          1,
+          1
+        ],
+        "MK/docket33puuxx2022": [
+          1,
+          1,
+          1
+        ],
+        "MK/docket34puuxxii2024": [
+          1,
+          1,
+          1
+        ],
+        "MK/docket35puuxxii2024": [
+          1,
+          1,
+          1
+        ],
+        "MK/docket38puuxx2022": [
+          1,
+          1,
+          1
+        ],
+        "MK/docket3puuxix2021": [
+          0,
+          0,
+          1
+        ],
+        "MK/docket48puuxxii2024": [
+          1,
+          1,
+          1
+        ],
+        "MK/docket50puuxxi2023": [
+          1,
+          1,
+          1
+        ],
+        "MK/docket53puuxxiii2025": [
+          0,
+          0,
+          0
+        ],
+        "MK/docket5puuxix2021": [
+          1,
+          1,
+          1
+        ],
+        "MK/docket61puuxxii2024": [
+          0,
+          0,
+          0
+        ],
+        "MK/docket62puuxviii2020": [
+          0,
+          0,
+          1
+        ],
+        "MK/docket62puuxxiii2025": [
+          1,
+          1,
+          1
+        ],
+        "MK/docket70puuxxii2024": [
+          1,
+          1,
+          1
+        ],
+        "MK/docket72puuxvii2019": [
+          1,
+          1,
+          1
+        ],
+        "MK/docket72puuxxii2024": [
+          1,
+          1,
+          1
+        ],
+        "MK/docket80puuxxii2024": [
+          1,
+          1,
+          1
+        ],
+        "MK/docket81puuxxii2024": [
+          0,
+          0,
+          0
+        ],
+        "MK/docket91puuxviii2020": [
+          1,
+          1,
+          1
+        ],
+        "MK/docket94puuxvi2018": [
+          1,
+          1,
+          1
+        ],
+        "MK/docket94puuxxi2023": [
+          0,
+          0,
+          0
+        ]
+      },
+      "pooled": {
+        "all_four": {
+          "hits": 111,
+          "total": 240
+        },
+        "false_abstention": {
+          "hits": 1,
+          "total": 720
+        },
+        "full": {
+          "hits": 182,
+          "total": 240
+        },
+        "general": {
+          "hits": 196,
+          "total": 240
+        },
+        "grounded": {
+          "hits": 732,
+          "total": 960
+        },
+        "irrelevant": {
+          "hits": 168,
+          "total": 240
+        },
+        "length_limit": {
+          "hits": 0,
+          "total": 1296
+        },
+        "missing": {
+          "hits": 160,
+          "total": 240
+        },
+        "pair": {
+          "hits": 124,
+          "total": 240
+        },
+        "pair_MA": {
+          "hits": 47,
+          "total": 120
+        },
+        "pair_MK": {
+          "hits": 77,
+          "total": 120
+        },
+        "support": {
+          "hits": 222,
+          "total": 240
+        },
+        "tools": {
+          "hits": 96,
+          "total": 96
+        },
+        "valid": {
+          "hits": 960,
+          "total": 960
+        },
+        "verdict": {
+          "hits": 760,
+          "total": 960
+        }
+      }
+    },
+    "strict": {
+      "by_seed": {
+        "42": {
+          "measures": {
+            "all_four": {
+              "hits": 34,
+              "total": 80
+            },
+            "false_abstention": {
+              "hits": 0,
+              "total": 240
+            },
+            "full": {
+              "hits": 62,
+              "total": 80
+            },
+            "general": {
+              "hits": 66,
+              "total": 80
+            },
+            "grounded": {
+              "hits": 241,
+              "total": 320
+            },
+            "irrelevant": {
+              "hits": 57,
+              "total": 80
+            },
+            "length_limit": {
+              "hits": 0,
+              "total": 432
+            },
+            "missing": {
+              "hits": 48,
+              "total": 80
+            },
+            "pair": {
+              "hits": 37,
+              "total": 80
+            },
+            "pair_MA": {
+              "hits": 13,
+              "total": 40
+            },
+            "pair_MK": {
+              "hits": 24,
+              "total": 40
+            },
+            "support": {
+              "hits": 74,
+              "total": 80
+            },
+            "tools": {
+              "hits": 32,
+              "total": 32
+            },
+            "valid": {
+              "hits": 320,
+              "total": 320
+            },
+            "verdict": {
+              "hits": 248,
+              "total": 320
+            }
+          },
+          "median_output_tokens": 15.0
+        },
+        "43": {
+          "measures": {
+            "all_four": {
+              "hits": 34,
+              "total": 80
+            },
+            "false_abstention": {
+              "hits": 0,
+              "total": 240
+            },
+            "full": {
+              "hits": 59,
+              "total": 80
+            },
+            "general": {
+              "hits": 64,
+              "total": 80
+            },
+            "grounded": {
+              "hits": 236,
+              "total": 320
+            },
+            "irrelevant": {
+              "hits": 55,
+              "total": 80
+            },
+            "length_limit": {
+              "hits": 0,
+              "total": 432
+            },
+            "missing": {
+              "hits": 48,
+              "total": 80
+            },
+            "pair": {
+              "hits": 37,
+              "total": 80
+            },
+            "pair_MA": {
+              "hits": 13,
+              "total": 40
+            },
+            "pair_MK": {
+              "hits": 24,
+              "total": 40
+            },
+            "support": {
+              "hits": 74,
+              "total": 80
+            },
+            "tools": {
+              "hits": 32,
+              "total": 32
+            },
+            "valid": {
+              "hits": 320,
+              "total": 320
+            },
+            "verdict": {
+              "hits": 248,
+              "total": 320
+            }
+          },
+          "median_output_tokens": 15.0
+        },
+        "44": {
+          "measures": {
+            "all_four": {
+              "hits": 43,
+              "total": 80
+            },
+            "false_abstention": {
+              "hits": 1,
+              "total": 240
+            },
+            "full": {
+              "hits": 61,
+              "total": 80
+            },
+            "general": {
+              "hits": 66,
+              "total": 80
+            },
+            "grounded": {
+              "hits": 255,
+              "total": 320
+            },
+            "irrelevant": {
+              "hits": 56,
+              "total": 80
+            },
+            "length_limit": {
+              "hits": 0,
+              "total": 432
+            },
+            "missing": {
+              "hits": 64,
+              "total": 80
+            },
+            "pair": {
+              "hits": 50,
+              "total": 80
+            },
+            "pair_MA": {
+              "hits": 21,
+              "total": 40
+            },
+            "pair_MK": {
+              "hits": 29,
+              "total": 40
+            },
+            "support": {
+              "hits": 74,
+              "total": 80
+            },
+            "tools": {
+              "hits": 32,
+              "total": 32
+            },
+            "valid": {
+              "hits": 320,
+              "total": 320
+            },
+            "verdict": {
+              "hits": 264,
+              "total": 320
+            }
+          },
+          "median_output_tokens": 15.0
+        }
+      },
+      "pair_by_judgment": {
+        "MA/docket103pdtg2022pnjmr": [
+          0,
+          0,
+          1
+        ],
+        "MA/docket1065pdtg2023pnsby": [
+          0,
+          0,
+          0
+        ],
+        "MA/docket10pdtg2024pntrt": [
+          0,
+          0,
+          0
+        ],
+        "MA/docket110b2023pttunjkt": [
+          0,
+          0,
+          1
+        ],
+        "MA/docket111pdt2025ptmtr": [
+          0,
+          0,
+          0
+        ],
+        "MA/docket1150pdtbth2024pnsby": [
+          0,
+          0,
+          1
+        ],
+        "MA/docket1188pkpdt2025": [
+          1,
+          1,
+          1
+        ],
+        "MA/docket118pdtg2024pndpk": [
+          1,
+          1,
+          1
+        ],
+        "MA/docket11pdtg2023pnlsm": [
+          1,
+          1,
+          1
+        ],
+        "MA/docket124pdtg2024pngpr": [
+          0,
+          0,
+          0
+        ],
+        "MA/docket1252pdtg2024pnjktsel": [
+          0,
+          0,
+          0
+        ],
+        "MA/docket126pdtg2024pnbgr": [
+          1,
+          1,
+          1
+        ],
+        "MA/docket1276pkpdt2025": [
+          0,
+          0,
+          0
+        ],
+        "MA/docket1311pdt2024ptdki": [
+          1,
+          1,
+          1
+        ],
+        "MA/docket1339kpdtsushki2025": [
+          0,
+          0,
+          0
+        ],
+        "MA/docket135pdtplw2023pnbpp": [
+          0,
+          0,
+          1
+        ],
+        "MA/docket1360kpdtsusphi2025": [
+          1,
+          1,
+          1
+        ],
+        "MA/docket137pdtg2024pnkln": [
+          1,
+          1,
+          1
+        ],
+        "MA/docket1421pkpdt2025": [
+          1,
+          1,
+          1
+        ],
+        "MA/docket153pdtg2024pnpso": [
+          0,
+          0,
+          0
+        ],
+        "MA/docket1541kpdt2025": [
+          0,
+          0,
+          1
+        ],
+        "MA/docket175pktun2025": [
+          0,
+          0,
+          0
+        ],
+        "MA/docket186pdt2025ptmks": [
+          0,
+          0,
+          0
+        ],
+        "MA/docket227pdtg2024pnbdg": [
+          0,
+          0,
+          0
+        ],
+        "MA/docket238pdt2025ptmks": [
+          0,
+          0,
+          0
+        ],
+        "MA/docket24phum2025": [
+          1,
+          1,
+          1
+        ],
+        "MA/docket252pdtg2024pndpk": [
+          0,
+          0,
+          0
+        ],
+        "MA/docket277pdt2025ptmdn": [
+          0,
+          0,
+          0
+        ],
+        "MA/docket277pdt2025ptmks": [
+          0,
+          0,
+          0
+        ],
+        "MA/docket291pdt2025ptsmg": [
+          1,
+          1,
+          1
+        ],
+        "MA/docket33pdtg2024pnsag": [
+          0,
+          0,
+          1
+        ],
+        "MA/docket3614kpdt2025": [
+          0,
+          0,
+          0
+        ],
+        "MA/docket367pdt2025ptmdn": [
+          0,
+          0,
+          0
+        ],
+        "MA/docket36pdt2025pttpg": [
+          1,
+          1,
+          1
+        ],
+        "MA/docket38pdt2025ptbna": [
+          0,
+          0,
+          1
+        ],
+        "MA/docket416pdt2025ptdki": [
+          0,
+          0,
+          0
+        ],
+        "MA/docket4813kpdt2025": [
+          0,
+          0,
+          1
+        ],
+        "MA/docket5238kpdt2025": [
+          0,
+          0,
+          0
+        ],
+        "MA/docket58pdtg2024pnsgm": [
+          1,
+          1,
+          1
+        ],
+        "MA/docket6126kpdt2025": [
+          1,
+          1,
+          1
+        ],
+        "MK/docket100puuxvi2018": [
+          1,
+          1,
+          1
+        ],
+        "MK/docket101puuxviii2020": [
+          0,
+          0,
+          0
+        ],
+        "MK/docket102puuxxiii2025": [
+          1,
+          1,
+          1
+        ],
+        "MK/docket104puuxxii2024": [
+          0,
+          0,
+          1
+        ],
+        "MK/docket104puuxxiii2025": [
+          0,
+          0,
+          0
+        ],
+        "MK/docket105puuxxii2024": [
+          1,
+          1,
+          1
+        ],
+        "MK/docket105puuxxiii2025": [
+          1,
+          1,
+          1
+        ],
+        "MK/docket107puuxxiii2025": [
+          1,
+          1,
+          1
+        ],
+        "MK/docket119puuxxii2024": [
+          0,
+          0,
+          1
+        ],
+        "MK/docket121puuxxii2024": [
+          0,
+          0,
+          0
+        ],
+        "MK/docket121puuxxiii2025": [
+          1,
+          1,
+          1
+        ],
+        "MK/docket124puuxxii2024": [
+          1,
+          1,
+          1
+        ],
+        "MK/docket12puuxxiii2025": [
+          0,
+          0,
+          0
+        ],
+        "MK/docket131puuxxii2024": [
+          1,
+          1,
+          1
+        ],
+        "MK/docket159puuxxii2024": [
+          0,
+          0,
+          0
+        ],
+        "MK/docket161puuxxiii2025": [
+          0,
+          0,
+          1
+        ],
+        "MK/docket165puuxxii2024": [
+          0,
+          0,
+          0
+        ],
+        "MK/docket26puuxxii2024": [
+          1,
+          1,
+          1
+        ],
+        "MK/docket30puuxxii2024": [
+          0,
+          0,
+          0
+        ],
+        "MK/docket31puuxxiii2025": [
+          1,
+          1,
+          1
+        ],
+        "MK/docket33puuxx2022": [
+          1,
+          1,
+          1
+        ],
+        "MK/docket34puuxxii2024": [
+          1,
+          1,
+          1
+        ],
+        "MK/docket35puuxxii2024": [
+          1,
+          1,
+          1
+        ],
+        "MK/docket38puuxx2022": [
+          1,
+          1,
+          1
+        ],
+        "MK/docket3puuxix2021": [
+          0,
+          0,
+          1
+        ],
+        "MK/docket48puuxxii2024": [
+          1,
+          1,
+          1
+        ],
+        "MK/docket50puuxxi2023": [
+          1,
+          1,
+          1
+        ],
+        "MK/docket53puuxxiii2025": [
+          0,
+          0,
+          0
+        ],
+        "MK/docket5puuxix2021": [
+          1,
+          1,
+          1
+        ],
+        "MK/docket61puuxxii2024": [
+          0,
+          0,
+          0
+        ],
+        "MK/docket62puuxviii2020": [
+          0,
+          0,
+          1
+        ],
+        "MK/docket62puuxxiii2025": [
+          1,
+          1,
+          1
+        ],
+        "MK/docket70puuxxii2024": [
+          1,
+          1,
+          1
+        ],
+        "MK/docket72puuxvii2019": [
+          1,
+          1,
+          1
+        ],
+        "MK/docket72puuxxii2024": [
+          1,
+          1,
+          1
+        ],
+        "MK/docket80puuxxii2024": [
+          1,
+          1,
+          1
+        ],
+        "MK/docket81puuxxii2024": [
+          0,
+          0,
+          0
+        ],
+        "MK/docket91puuxviii2020": [
+          1,
+          1,
+          1
+        ],
+        "MK/docket94puuxvi2018": [
+          1,
+          1,
+          1
+        ],
+        "MK/docket94puuxxi2023": [
+          0,
+          0,
+          0
+        ]
+      },
+      "pooled": {
+        "all_four": {
+          "hits": 111,
+          "total": 240
+        },
+        "false_abstention": {
+          "hits": 1,
+          "total": 720
+        },
+        "full": {
+          "hits": 182,
+          "total": 240
+        },
+        "general": {
+          "hits": 196,
+          "total": 240
+        },
+        "grounded": {
+          "hits": 732,
+          "total": 960
+        },
+        "irrelevant": {
+          "hits": 168,
+          "total": 240
+        },
+        "length_limit": {
+          "hits": 0,
+          "total": 1296
+        },
+        "missing": {
+          "hits": 160,
+          "total": 240
+        },
+        "pair": {
+          "hits": 124,
+          "total": 240
+        },
+        "pair_MA": {
+          "hits": 47,
+          "total": 120
+        },
+        "pair_MK": {
+          "hits": 77,
+          "total": 120
+        },
+        "support": {
+          "hits": 222,
+          "total": 240
+        },
+        "tools": {
+          "hits": 96,
+          "total": 96
+        },
+        "valid": {
+          "hits": 960,
+          "total": 960
+        },
+        "verdict": {
+          "hits": 760,
+          "total": 960
+        }
+      }
+    }
+  },
+  "tuned": {
+    "single_fence": {
+      "by_seed": {
+        "42": {
+          "measures": {
+            "all_four": {
+              "hits": 45,
+              "total": 80
+            },
+            "false_abstention": {
+              "hits": 1,
+              "total": 240
+            },
+            "full": {
+              "hits": 72,
+              "total": 80
+            },
+            "general": {
+              "hits": 66,
+              "total": 80
+            },
+            "grounded": {
+              "hits": 269,
+              "total": 320
+            },
+            "irrelevant": {
+              "hits": 67,
+              "total": 80
+            },
+            "length_limit": {
+              "hits": 0,
+              "total": 432
+            },
+            "missing": {
+              "hits": 60,
+              "total": 80
+            },
+            "pair": {
+              "hits": 53,
+              "total": 80
+            },
+            "pair_MA": {
+              "hits": 23,
+              "total": 40
+            },
+            "pair_MK": {
+              "hits": 30,
+              "total": 40
+            },
+            "support": {
+              "hits": 70,
+              "total": 80
+            },
+            "tools": {
+              "hits": 31,
+              "total": 32
+            },
+            "valid": {
+              "hits": 320,
+              "total": 320
+            },
+            "verdict": {
+              "hits": 274,
+              "total": 320
+            }
+          },
+          "median_output_tokens": 16.0
+        },
+        "43": {
+          "measures": {
+            "all_four": {
+              "hits": 45,
+              "total": 80
+            },
+            "false_abstention": {
+              "hits": 1,
+              "total": 240
+            },
+            "full": {
+              "hits": 71,
+              "total": 80
+            },
+            "general": {
+              "hits": 64,
+              "total": 80
+            },
+            "grounded": {
+              "hits": 268,
+              "total": 320
+            },
+            "irrelevant": {
+              "hits": 67,
+              "total": 80
+            },
+            "length_limit": {
+              "hits": 0,
+              "total": 432
+            },
+            "missing": {
+              "hits": 60,
+              "total": 80
+            },
+            "pair": {
+              "hits": 53,
+              "total": 80
+            },
+            "pair_MA": {
+              "hits": 23,
+              "total": 40
+            },
+            "pair_MK": {
+              "hits": 30,
+              "total": 40
+            },
+            "support": {
+              "hits": 70,
+              "total": 80
+            },
+            "tools": {
+              "hits": 32,
+              "total": 32
+            },
+            "valid": {
+              "hits": 320,
+              "total": 320
+            },
+            "verdict": {
+              "hits": 274,
+              "total": 320
+            }
+          },
+          "median_output_tokens": 16.0
+        },
+        "44": {
+          "measures": {
+            "all_four": {
+              "hits": 49,
+              "total": 80
+            },
+            "false_abstention": {
+              "hits": 2,
+              "total": 240
+            },
+            "full": {
+              "hits": 71,
+              "total": 80
+            },
+            "general": {
+              "hits": 65,
+              "total": 80
+            },
+            "grounded": {
+              "hits": 275,
+              "total": 320
+            },
+            "irrelevant": {
+              "hits": 65,
+              "total": 80
+            },
+            "length_limit": {
+              "hits": 0,
+              "total": 432
+            },
+            "missing": {
+              "hits": 68,
+              "total": 80
+            },
+            "pair": {
+              "hits": 59,
+              "total": 80
+            },
+            "pair_MA": {
+              "hits": 27,
+              "total": 40
+            },
+            "pair_MK": {
+              "hits": 32,
+              "total": 40
+            },
+            "support": {
+              "hits": 71,
+              "total": 80
+            },
+            "tools": {
+              "hits": 32,
+              "total": 32
+            },
+            "valid": {
+              "hits": 320,
+              "total": 320
+            },
+            "verdict": {
+              "hits": 280,
+              "total": 320
+            }
+          },
+          "median_output_tokens": 15.0
+        }
+      },
+      "pair_by_judgment": {
+        "MA/docket103pdtg2022pnjmr": [
+          1,
+          1,
+          1
+        ],
+        "MA/docket1065pdtg2023pnsby": [
+          0,
+          0,
+          1
+        ],
+        "MA/docket10pdtg2024pntrt": [
+          0,
+          0,
+          0
+        ],
+        "MA/docket110b2023pttunjkt": [
+          1,
+          1,
+          1
+        ],
+        "MA/docket111pdt2025ptmtr": [
+          0,
+          0,
+          0
+        ],
+        "MA/docket1150pdtbth2024pnsby": [
+          0,
+          0,
+          1
+        ],
+        "MA/docket1188pkpdt2025": [
+          1,
+          1,
+          1
+        ],
+        "MA/docket118pdtg2024pndpk": [
+          1,
+          1,
+          1
+        ],
+        "MA/docket11pdtg2023pnlsm": [
+          1,
+          1,
+          1
+        ],
+        "MA/docket124pdtg2024pngpr": [
+          1,
+          1,
+          1
+        ],
+        "MA/docket1252pdtg2024pnjktsel": [
+          0,
+          0,
+          1
+        ],
+        "MA/docket126pdtg2024pnbgr": [
+          1,
+          1,
+          1
+        ],
+        "MA/docket1276pkpdt2025": [
+          1,
+          1,
+          1
+        ],
+        "MA/docket1311pdt2024ptdki": [
+          1,
+          1,
+          1
+        ],
+        "MA/docket1339kpdtsushki2025": [
+          0,
+          0,
+          0
+        ],
+        "MA/docket135pdtplw2023pnbpp": [
+          0,
+          0,
+          1
+        ],
+        "MA/docket1360kpdtsusphi2025": [
+          1,
+          1,
+          1
+        ],
+        "MA/docket137pdtg2024pnkln": [
+          1,
+          1,
+          1
+        ],
+        "MA/docket1421pkpdt2025": [
+          1,
+          1,
+          1
+        ],
+        "MA/docket153pdtg2024pnpso": [
+          0,
+          0,
+          0
+        ],
+        "MA/docket1541kpdt2025": [
+          1,
+          1,
+          1
+        ],
+        "MA/docket175pktun2025": [
+          1,
+          1,
+          1
+        ],
+        "MA/docket186pdt2025ptmks": [
+          1,
+          1,
+          1
+        ],
+        "MA/docket227pdtg2024pnbdg": [
+          0,
+          0,
+          0
+        ],
+        "MA/docket238pdt2025ptmks": [
+          0,
+          0,
+          0
+        ],
+        "MA/docket24phum2025": [
+          1,
+          1,
+          1
+        ],
+        "MA/docket252pdtg2024pndpk": [
+          0,
+          0,
+          0
+        ],
+        "MA/docket277pdt2025ptmdn": [
+          0,
+          0,
+          1
+        ],
+        "MA/docket277pdt2025ptmks": [
+          0,
+          0,
+          0
+        ],
+        "MA/docket291pdt2025ptsmg": [
+          1,
+          1,
+          1
+        ],
+        "MA/docket33pdtg2024pnsag": [
+          1,
+          1,
+          1
+        ],
+        "MA/docket3614kpdt2025": [
+          0,
+          0,
+          0
+        ],
+        "MA/docket367pdt2025ptmdn": [
+          0,
+          0,
+          0
+        ],
+        "MA/docket36pdt2025pttpg": [
+          1,
+          1,
+          1
+        ],
+        "MA/docket38pdt2025ptbna": [
+          0,
+          0,
+          0
+        ],
+        "MA/docket416pdt2025ptdki": [
+          1,
+          1,
+          0
+        ],
+        "MA/docket4813kpdt2025": [
+          1,
+          1,
+          1
+        ],
+        "MA/docket5238kpdt2025": [
+          0,
+          0,
+          0
+        ],
+        "MA/docket58pdtg2024pnsgm": [
+          1,
+          1,
+          1
+        ],
+        "MA/docket6126kpdt2025": [
+          1,
+          1,
+          1
+        ],
+        "MK/docket100puuxvi2018": [
+          1,
+          1,
+          1
+        ],
+        "MK/docket101puuxviii2020": [
+          0,
+          0,
+          0
+        ],
+        "MK/docket102puuxxiii2025": [
+          1,
+          1,
+          1
+        ],
+        "MK/docket104puuxxii2024": [
+          1,
+          1,
+          1
+        ],
+        "MK/docket104puuxxiii2025": [
+          0,
+          0,
+          0
+        ],
+        "MK/docket105puuxxii2024": [
+          1,
+          1,
+          1
+        ],
+        "MK/docket105puuxxiii2025": [
+          1,
+          1,
+          1
+        ],
+        "MK/docket107puuxxiii2025": [
+          1,
+          1,
+          1
+        ],
+        "MK/docket119puuxxii2024": [
+          1,
+          1,
+          1
+        ],
+        "MK/docket121puuxxii2024": [
+          0,
+          0,
+          0
+        ],
+        "MK/docket121puuxxiii2025": [
+          1,
+          1,
+          1
+        ],
+        "MK/docket124puuxxii2024": [
+          1,
+          1,
+          1
+        ],
+        "MK/docket12puuxxiii2025": [
+          0,
+          0,
+          0
+        ],
+        "MK/docket131puuxxii2024": [
+          1,
+          1,
+          1
+        ],
+        "MK/docket159puuxxii2024": [
+          0,
+          0,
+          0
+        ],
+        "MK/docket161puuxxiii2025": [
+          0,
+          0,
+          1
+        ],
+        "MK/docket165puuxxii2024": [
+          1,
+          1,
+          1
+        ],
+        "MK/docket26puuxxii2024": [
+          1,
+          1,
+          1
+        ],
+        "MK/docket30puuxxii2024": [
+          1,
+          1,
+          1
+        ],
+        "MK/docket31puuxxiii2025": [
+          1,
+          1,
+          1
+        ],
+        "MK/docket33puuxx2022": [
+          1,
+          1,
+          1
+        ],
+        "MK/docket34puuxxii2024": [
+          1,
+          1,
+          1
+        ],
+        "MK/docket35puuxxii2024": [
+          1,
+          1,
+          1
+        ],
+        "MK/docket38puuxx2022": [
+          1,
+          1,
+          1
+        ],
+        "MK/docket3puuxix2021": [
+          1,
+          1,
+          1
+        ],
+        "MK/docket48puuxxii2024": [
+          1,
+          1,
+          1
+        ],
+        "MK/docket50puuxxi2023": [
+          1,
+          1,
+          1
+        ],
+        "MK/docket53puuxxiii2025": [
+          0,
+          0,
+          0
+        ],
+        "MK/docket5puuxix2021": [
+          1,
+          1,
+          1
+        ],
+        "MK/docket61puuxxii2024": [
+          0,
+          0,
+          0
+        ],
+        "MK/docket62puuxviii2020": [
+          1,
+          1,
+          1
+        ],
+        "MK/docket62puuxxiii2025": [
+          1,
+          1,
+          1
+        ],
+        "MK/docket70puuxxii2024": [
+          1,
+          1,
+          1
+        ],
+        "MK/docket72puuxvii2019": [
+          1,
+          1,
+          1
+        ],
+        "MK/docket72puuxxii2024": [
+          1,
+          1,
+          1
+        ],
+        "MK/docket80puuxxii2024": [
+          1,
+          1,
+          1
+        ],
+        "MK/docket81puuxxii2024": [
+          0,
+          0,
+          1
+        ],
+        "MK/docket91puuxviii2020": [
+          1,
+          1,
+          1
+        ],
+        "MK/docket94puuxvi2018": [
+          1,
+          1,
+          1
+        ],
+        "MK/docket94puuxxi2023": [
+          0,
+          0,
+          0
+        ]
+      },
+      "pooled": {
+        "all_four": {
+          "hits": 139,
+          "total": 240
+        },
+        "false_abstention": {
+          "hits": 4,
+          "total": 720
+        },
+        "full": {
+          "hits": 214,
+          "total": 240
+        },
+        "general": {
+          "hits": 195,
+          "total": 240
+        },
+        "grounded": {
+          "hits": 812,
+          "total": 960
+        },
+        "irrelevant": {
+          "hits": 199,
+          "total": 240
+        },
+        "length_limit": {
+          "hits": 0,
+          "total": 1296
+        },
+        "missing": {
+          "hits": 188,
+          "total": 240
+        },
+        "pair": {
+          "hits": 165,
+          "total": 240
+        },
+        "pair_MA": {
+          "hits": 73,
+          "total": 120
+        },
+        "pair_MK": {
+          "hits": 92,
+          "total": 120
+        },
+        "support": {
+          "hits": 211,
+          "total": 240
+        },
+        "tools": {
+          "hits": 95,
+          "total": 96
+        },
+        "valid": {
+          "hits": 960,
+          "total": 960
+        },
+        "verdict": {
+          "hits": 828,
+          "total": 960
+        }
+      }
+    },
+    "strict": {
+      "by_seed": {
+        "42": {
+          "measures": {
+            "all_four": {
+              "hits": 45,
+              "total": 80
+            },
+            "false_abstention": {
+              "hits": 1,
+              "total": 240
+            },
+            "full": {
+              "hits": 72,
+              "total": 80
+            },
+            "general": {
+              "hits": 66,
+              "total": 80
+            },
+            "grounded": {
+              "hits": 269,
+              "total": 320
+            },
+            "irrelevant": {
+              "hits": 67,
+              "total": 80
+            },
+            "length_limit": {
+              "hits": 0,
+              "total": 432
+            },
+            "missing": {
+              "hits": 60,
+              "total": 80
+            },
+            "pair": {
+              "hits": 53,
+              "total": 80
+            },
+            "pair_MA": {
+              "hits": 23,
+              "total": 40
+            },
+            "pair_MK": {
+              "hits": 30,
+              "total": 40
+            },
+            "support": {
+              "hits": 70,
+              "total": 80
+            },
+            "tools": {
+              "hits": 31,
+              "total": 32
+            },
+            "valid": {
+              "hits": 320,
+              "total": 320
+            },
+            "verdict": {
+              "hits": 274,
+              "total": 320
+            }
+          },
+          "median_output_tokens": 16.0
+        },
+        "43": {
+          "measures": {
+            "all_four": {
+              "hits": 45,
+              "total": 80
+            },
+            "false_abstention": {
+              "hits": 1,
+              "total": 240
+            },
+            "full": {
+              "hits": 71,
+              "total": 80
+            },
+            "general": {
+              "hits": 64,
+              "total": 80
+            },
+            "grounded": {
+              "hits": 268,
+              "total": 320
+            },
+            "irrelevant": {
+              "hits": 67,
+              "total": 80
+            },
+            "length_limit": {
+              "hits": 0,
+              "total": 432
+            },
+            "missing": {
+              "hits": 60,
+              "total": 80
+            },
+            "pair": {
+              "hits": 53,
+              "total": 80
+            },
+            "pair_MA": {
+              "hits": 23,
+              "total": 40
+            },
+            "pair_MK": {
+              "hits": 30,
+              "total": 40
+            },
+            "support": {
+              "hits": 70,
+              "total": 80
+            },
+            "tools": {
+              "hits": 32,
+              "total": 32
+            },
+            "valid": {
+              "hits": 320,
+              "total": 320
+            },
+            "verdict": {
+              "hits": 274,
+              "total": 320
+            }
+          },
+          "median_output_tokens": 16.0
+        },
+        "44": {
+          "measures": {
+            "all_four": {
+              "hits": 49,
+              "total": 80
+            },
+            "false_abstention": {
+              "hits": 2,
+              "total": 240
+            },
+            "full": {
+              "hits": 71,
+              "total": 80
+            },
+            "general": {
+              "hits": 65,
+              "total": 80
+            },
+            "grounded": {
+              "hits": 275,
+              "total": 320
+            },
+            "irrelevant": {
+              "hits": 65,
+              "total": 80
+            },
+            "length_limit": {
+              "hits": 0,
+              "total": 432
+            },
+            "missing": {
+              "hits": 68,
+              "total": 80
+            },
+            "pair": {
+              "hits": 59,
+              "total": 80
+            },
+            "pair_MA": {
+              "hits": 27,
+              "total": 40
+            },
+            "pair_MK": {
+              "hits": 32,
+              "total": 40
+            },
+            "support": {
+              "hits": 71,
+              "total": 80
+            },
+            "tools": {
+              "hits": 32,
+              "total": 32
+            },
+            "valid": {
+              "hits": 320,
+              "total": 320
+            },
+            "verdict": {
+              "hits": 280,
+              "total": 320
+            }
+          },
+          "median_output_tokens": 15.0
+        }
+      },
+      "pair_by_judgment": {
+        "MA/docket103pdtg2022pnjmr": [
+          1,
+          1,
+          1
+        ],
+        "MA/docket1065pdtg2023pnsby": [
+          0,
+          0,
+          1
+        ],
+        "MA/docket10pdtg2024pntrt": [
+          0,
+          0,
+          0
+        ],
+        "MA/docket110b2023pttunjkt": [
+          1,
+          1,
+          1
+        ],
+        "MA/docket111pdt2025ptmtr": [
+          0,
+          0,
+          0
+        ],
+        "MA/docket1150pdtbth2024pnsby": [
+          0,
+          0,
+          1
+        ],
+        "MA/docket1188pkpdt2025": [
+          1,
+          1,
+          1
+        ],
+        "MA/docket118pdtg2024pndpk": [
+          1,
+          1,
+          1
+        ],
+        "MA/docket11pdtg2023pnlsm": [
+          1,
+          1,
+          1
+        ],
+        "MA/docket124pdtg2024pngpr": [
+          1,
+          1,
+          1
+        ],
+        "MA/docket1252pdtg2024pnjktsel": [
+          0,
+          0,
+          1
+        ],
+        "MA/docket126pdtg2024pnbgr": [
+          1,
+          1,
+          1
+        ],
+        "MA/docket1276pkpdt2025": [
+          1,
+          1,
+          1
+        ],
+        "MA/docket1311pdt2024ptdki": [
+          1,
+          1,
+          1
+        ],
+        "MA/docket1339kpdtsushki2025": [
+          0,
+          0,
+          0
+        ],
+        "MA/docket135pdtplw2023pnbpp": [
+          0,
+          0,
+          1
+        ],
+        "MA/docket1360kpdtsusphi2025": [
+          1,
+          1,
+          1
+        ],
+        "MA/docket137pdtg2024pnkln": [
+          1,
+          1,
+          1
+        ],
+        "MA/docket1421pkpdt2025": [
+          1,
+          1,
+          1
+        ],
+        "MA/docket153pdtg2024pnpso": [
+          0,
+          0,
+          0
+        ],
+        "MA/docket1541kpdt2025": [
+          1,
+          1,
+          1
+        ],
+        "MA/docket175pktun2025": [
+          1,
+          1,
+          1
+        ],
+        "MA/docket186pdt2025ptmks": [
+          1,
+          1,
+          1
+        ],
+        "MA/docket227pdtg2024pnbdg": [
+          0,
+          0,
+          0
+        ],
+        "MA/docket238pdt2025ptmks": [
+          0,
+          0,
+          0
+        ],
+        "MA/docket24phum2025": [
+          1,
+          1,
+          1
+        ],
+        "MA/docket252pdtg2024pndpk": [
+          0,
+          0,
+          0
+        ],
+        "MA/docket277pdt2025ptmdn": [
+          0,
+          0,
+          1
+        ],
+        "MA/docket277pdt2025ptmks": [
+          0,
+          0,
+          0
+        ],
+        "MA/docket291pdt2025ptsmg": [
+          1,
+          1,
+          1
+        ],
+        "MA/docket33pdtg2024pnsag": [
+          1,
+          1,
+          1
+        ],
+        "MA/docket3614kpdt2025": [
+          0,
+          0,
+          0
+        ],
+        "MA/docket367pdt2025ptmdn": [
+          0,
+          0,
+          0
+        ],
+        "MA/docket36pdt2025pttpg": [
+          1,
+          1,
+          1
+        ],
+        "MA/docket38pdt2025ptbna": [
+          0,
+          0,
+          0
+        ],
+        "MA/docket416pdt2025ptdki": [
+          1,
+          1,
+          0
+        ],
+        "MA/docket4813kpdt2025": [
+          1,
+          1,
+          1
+        ],
+        "MA/docket5238kpdt2025": [
+          0,
+          0,
+          0
+        ],
+        "MA/docket58pdtg2024pnsgm": [
+          1,
+          1,
+          1
+        ],
+        "MA/docket6126kpdt2025": [
+          1,
+          1,
+          1
+        ],
+        "MK/docket100puuxvi2018": [
+          1,
+          1,
+          1
+        ],
+        "MK/docket101puuxviii2020": [
+          0,
+          0,
+          0
+        ],
+        "MK/docket102puuxxiii2025": [
+          1,
+          1,
+          1
+        ],
+        "MK/docket104puuxxii2024": [
+          1,
+          1,
+          1
+        ],
+        "MK/docket104puuxxiii2025": [
+          0,
+          0,
+          0
+        ],
+        "MK/docket105puuxxii2024": [
+          1,
+          1,
+          1
+        ],
+        "MK/docket105puuxxiii2025": [
+          1,
+          1,
+          1
+        ],
+        "MK/docket107puuxxiii2025": [
+          1,
+          1,
+          1
+        ],
+        "MK/docket119puuxxii2024": [
+          1,
+          1,
+          1
+        ],
+        "MK/docket121puuxxii2024": [
+          0,
+          0,
+          0
+        ],
+        "MK/docket121puuxxiii2025": [
+          1,
+          1,
+          1
+        ],
+        "MK/docket124puuxxii2024": [
+          1,
+          1,
+          1
+        ],
+        "MK/docket12puuxxiii2025": [
+          0,
+          0,
+          0
+        ],
+        "MK/docket131puuxxii2024": [
+          1,
+          1,
+          1
+        ],
+        "MK/docket159puuxxii2024": [
+          0,
+          0,
+          0
+        ],
+        "MK/docket161puuxxiii2025": [
+          0,
+          0,
+          1
+        ],
+        "MK/docket165puuxxii2024": [
+          1,
+          1,
+          1
+        ],
+        "MK/docket26puuxxii2024": [
+          1,
+          1,
+          1
+        ],
+        "MK/docket30puuxxii2024": [
+          1,
+          1,
+          1
+        ],
+        "MK/docket31puuxxiii2025": [
+          1,
+          1,
+          1
+        ],
+        "MK/docket33puuxx2022": [
+          1,
+          1,
+          1
+        ],
+        "MK/docket34puuxxii2024": [
+          1,
+          1,
+          1
+        ],
+        "MK/docket35puuxxii2024": [
+          1,
+          1,
+          1
+        ],
+        "MK/docket38puuxx2022": [
+          1,
+          1,
+          1
+        ],
+        "MK/docket3puuxix2021": [
+          1,
+          1,
+          1
+        ],
+        "MK/docket48puuxxii2024": [
+          1,
+          1,
+          1
+        ],
+        "MK/docket50puuxxi2023": [
+          1,
+          1,
+          1
+        ],
+        "MK/docket53puuxxiii2025": [
+          0,
+          0,
+          0
+        ],
+        "MK/docket5puuxix2021": [
+          1,
+          1,
+          1
+        ],
+        "MK/docket61puuxxii2024": [
+          0,
+          0,
+          0
+        ],
+        "MK/docket62puuxviii2020": [
+          1,
+          1,
+          1
+        ],
+        "MK/docket62puuxxiii2025": [
+          1,
+          1,
+          1
+        ],
+        "MK/docket70puuxxii2024": [
+          1,
+          1,
+          1
+        ],
+        "MK/docket72puuxvii2019": [
+          1,
+          1,
+          1
+        ],
+        "MK/docket72puuxxii2024": [
+          1,
+          1,
+          1
+        ],
+        "MK/docket80puuxxii2024": [
+          1,
+          1,
+          1
+        ],
+        "MK/docket81puuxxii2024": [
+          0,
+          0,
+          1
+        ],
+        "MK/docket91puuxviii2020": [
+          1,
+          1,
+          1
+        ],
+        "MK/docket94puuxvi2018": [
+          1,
+          1,
+          1
+        ],
+        "MK/docket94puuxxi2023": [
+          0,
+          0,
+          0
+        ]
+      },
+      "pooled": {
+        "all_four": {
+          "hits": 139,
+          "total": 240
+        },
+        "false_abstention": {
+          "hits": 4,
+          "total": 720
+        },
+        "full": {
+          "hits": 214,
+          "total": 240
+        },
+        "general": {
+          "hits": 195,
+          "total": 240
+        },
+        "grounded": {
+          "hits": 812,
+          "total": 960
+        },
+        "irrelevant": {
+          "hits": 199,
+          "total": 240
+        },
+        "length_limit": {
+          "hits": 0,
+          "total": 1296
+        },
+        "missing": {
+          "hits": 188,
+          "total": 240
+        },
+        "pair": {
+          "hits": 165,
+          "total": 240
+        },
+        "pair_MA": {
+          "hits": 73,
+          "total": 120
+        },
+        "pair_MK": {
+          "hits": 92,
+          "total": 120
+        },
+        "support": {
+          "hits": 211,
+          "total": 240
+        },
+        "tools": {
+          "hits": 95,
+          "total": 96
+        },
+        "valid": {
+          "hits": 960,
+          "total": 960
+        },
+        "verdict": {
+          "hits": 828,
+          "total": 960
+        }
+      }
+    }
+  }
+}

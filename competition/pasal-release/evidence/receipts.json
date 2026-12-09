@@ -1,0 +1,86 @@
+{
+  "base": [
+    {
+      "generation_seconds": 421.15,
+      "manifest_sha256": "1a81828d8f8ba638f6b88a18c5bbc617b25ade49eb933764d0888dfe9fdf4ade",
+      "native_predictions_sha256": "5c0ce251fcb312e9beb888f2c2fa8bed6fc617752ba0d9a3e25dabda59dcc133",
+      "records": 648,
+      "runtime_sha256": "7c507fa474269e1afc244d2757080ab5811a79c4438b3edfb63545c7e02700a7",
+      "shard": "base-0",
+      "versions": {
+        "peft": "0.22.0",
+        "torch": "2.11.0+cu130",
+        "transformers": "5.24.1"
+      }
+    },
+    {
+      "generation_seconds": 421.27,
+      "manifest_sha256": "1a81828d8f8ba638f6b88a18c5bbc617b25ade49eb933764d0888dfe9fdf4ade",
+      "native_predictions_sha256": "159b97976dc70173890d5c4e84076360abe220cfb215de27fe696952441b3be1",
+      "records": 648,
+      "runtime_sha256": "5a02744444830db24c41759763274bcea293cd19f1a7df26523d2ee4a0af236f",
+      "shard": "base-1",
+      "versions": {
+        "peft": "0.22.0",
+        "torch": "2.11.0+cu130",
+        "transformers": "5.24.1"
+      }
+    }
+  ],
+  "format": [
+    {
+      "generation_seconds": 427.27,
+      "manifest_sha256": "08935be517d70c6171487ec56b34478c3dc0863b97065ecb619648193c47026d",
+      "native_predictions_sha256": "8ccbe97efc7d780fa08d13fbf3ce0ba26fff4abf9bd228af2ee46d55bc5c874f",
+      "records": 648,
+      "runtime_sha256": "ba5f9a32aa59b4a8b4e7dacab09d95e1aaadba4b01d3ef014cb9220c5e196d98",
+      "shard": "format-0",
+      "versions": {
+        "peft": "0.22.0",
+        "torch": "2.11.0+cu130",
+        "transformers": "5.24.1"
+      }
+    },
+    {
+      "generation_seconds": 419.0,
+      "manifest_sha256": "08935be517d70c6171487ec56b34478c3dc0863b97065ecb619648193c47026d",
+      "native_predictions_sha256": "b85fad2f5d3c3185cc3d572b6d5e10f68cd8f1068dc6c617200a81b5fb219b59",
+      "records": 648,
+      "runtime_sha256": "26fe3c72ee422a953fa0c600871b3d01bd74d3ee326a8c81fe06ccff2711eeda",
+      "shard": "format-1",
+      "versions": {
+        "peft": "0.22.0",
+        "torch": "2.11.0+cu130",
+        "transformers": "5.24.1"
+      }
+    }
+  ],
+  "tuned": [
+    {
+      "generation_seconds": 412.57,
+      "manifest_sha256": "1f6c28a2f2517c4b56e239e71a36d93923b8b7709321cda647bf681b0dfca63b",
+      "native_predictions_sha256": "e0a6a2567c2bda5c0cb35fbbc71ece9577a8e4d3ccf4291b8c3e9dc48643cd1e",
+      "records": 648,
+      "runtime_sha256": "fd225aea74f8fcad123a962baa41a798345138ed7123c60de643afa9c2f8ab6d",
+      "shard": "reasoning-0",
+      "versions": {
+        "peft": "0.22.0",
+        "torch": "2.11.0+cu130",
+        "transformers": "5.24.1"
+      }
+    },
+    {
+      "generation_seconds": 398.11,
+      "manifest_sha256": "1f6c28a2f2517c4b56e239e71a36d93923b8b7709321cda647bf681b0dfca63b",
+      "native_predictions_sha256": "343b0b22fdfd340ec57a30d6b936658fa186a26552ebef2367d9f08fe867ad12",
+      "records": 648,
+      "runtime_sha256": "3a24432fcd3ece23e2bdaa70843c2ffa4737a156e94efc5dec4d8e693be9a367",
+      "shard": "reasoning-1",
+      "versions": {
+        "peft": "0.22.0",
+        "torch": "2.11.0+cu130",
+        "transformers": "5.24.1"
+      }
+    }
+  ]
+}
