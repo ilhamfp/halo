@@ -1,0 +1,9 @@
+{
+  "base_successful_when_both_finished": 99,
+  "both_finished": 100,
+  "gained_pairs": 8,
+  "gains_with_base_truncation": 8,
+  "lost_pairs": 5,
+  "total_pairs": 120,
+  "tuned_successful_when_both_finished": 94
+}

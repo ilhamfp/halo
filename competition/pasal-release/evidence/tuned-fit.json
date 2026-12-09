@@ -1,0 +1,11 @@
+{
+  "family": "meta",
+  "adapter_sha256": "a30c246d9c9d54d9932d32bfe44ba5013e39a35025172563f4559b24103a7fa9",
+  "optimizer_steps": 32,
+  "changed_tensors": 728,
+  "train_sha256": "ca652b8983cc1598ba90dac83cdd6d786e8bf11c1f61d590aa24901df0af0a9b",
+  "saved_tensors": 728,
+  "base_revision": "1297fd7dfeac4598948a5d15886968435c81c2b7",
+  "peak_allocated_bytes": 82025830400,
+  "gpu": "NVIDIA H200"
+}

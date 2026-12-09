@@ -1,0 +1,149 @@
+{
+  "base": [
+    {
+      "generation_seconds": 3381.96,
+      "manifest_sha256": "ad538715b038049801a1c7beb904eed47257d72cdafc5af37c30f600bdff0b79",
+      "native_predictions_sha256": "660df7cfcfc8a579cf69e09bfdde52191b3bb2745b47786ae15bdda001ffb3eb",
+      "records": 272,
+      "runtime_sha256": "4e73767080a1bafb85c4fa8b998913fac9e3e0d96e5310dd6248f8eefbcd1b7d",
+      "shard": "base",
+      "versions": {
+        "peft": "0.22.0",
+        "torch": "2.11.0+cu130",
+        "transformers": "5.24.1"
+      }
+    },
+    {
+      "generation_seconds": 917.74,
+      "manifest_sha256": "dd94d7b285491c84a08ebe4197fea2de29765e103e0aa06b412bab8a7e1391d0",
+      "native_predictions_sha256": "805d2361bae9df9b49b8032f3a2c5fc7b87b920b8948501772d59c0afc4c3c10",
+      "records": 68,
+      "runtime_sha256": "d32c657e86349e837e5c2a43ffd1acae9d7672113bf84f3f828f699424e2ec8f",
+      "shard": "meta-base-0",
+      "versions": {
+        "peft": "0.22.0",
+        "torch": "2.11.0+cu130",
+        "transformers": "5.24.1"
+      }
+    },
+    {
+      "generation_seconds": 1472.83,
+      "manifest_sha256": "dd94d7b285491c84a08ebe4197fea2de29765e103e0aa06b412bab8a7e1391d0",
+      "native_predictions_sha256": "0f987280d717ec5d2a570907a76e642e3826fa9d73a8a3e33489d3ca5d5e1676",
+      "records": 68,
+      "runtime_sha256": "4ea51060e5165061a90fb08f4d21590e44bac2d5c92bf159ea83b05f9ce0c5fb",
+      "shard": "meta-base-1",
+      "versions": {
+        "peft": "0.22.0",
+        "torch": "2.11.0+cu130",
+        "transformers": "5.24.1"
+      }
+    },
+    {
+      "generation_seconds": 813.01,
+      "manifest_sha256": "dd94d7b285491c84a08ebe4197fea2de29765e103e0aa06b412bab8a7e1391d0",
+      "native_predictions_sha256": "4ff0e3678c63489a081c5c210841b76293e3af249cf3b4f65981d77ae759d97e",
+      "records": 68,
+      "runtime_sha256": "2104b1f98fcda4fb60fc49b9bca50f08e6b97c46ef8bdc375eb764bab6e86478",
+      "shard": "meta-base-2",
+      "versions": {
+        "peft": "0.22.0",
+        "torch": "2.11.0+cu130",
+        "transformers": "5.24.1"
+      }
+    },
+    {
+      "generation_seconds": 1043.97,
+      "manifest_sha256": "dd94d7b285491c84a08ebe4197fea2de29765e103e0aa06b412bab8a7e1391d0",
+      "native_predictions_sha256": "fc4a4f7b1f251fb8ac3e1fcf50686efaa06017bd6398fcf2b4b4fad2996ce6c0",
+      "records": 68,
+      "runtime_sha256": "0620b68a5ca47e465e539c71cf835b62164aac2ac157824ea4cea37ecedf528c",
+      "shard": "meta-base-3",
+      "versions": {
+        "peft": "0.22.0",
+        "torch": "2.11.0+cu130",
+        "transformers": "5.24.1"
+      }
+    },
+    {
+      "generation_seconds": 679.43,
+      "manifest_sha256": "dd94d7b285491c84a08ebe4197fea2de29765e103e0aa06b412bab8a7e1391d0",
+      "native_predictions_sha256": "39c9936a05f94a66637b7b18f69d8ad316435ad595b2644e2a300c4b5e911fac",
+      "records": 68,
+      "runtime_sha256": "8a98b6c5d62c0242b788cd96cfc99722aca7b2cbdef7851577784e108659103b",
+      "shard": "meta-base-4",
+      "versions": {
+        "peft": "0.22.0",
+        "torch": "2.11.0+cu130",
+        "transformers": "5.24.1"
+      }
+    },
+    {
+      "generation_seconds": 1026.24,
+      "manifest_sha256": "dd94d7b285491c84a08ebe4197fea2de29765e103e0aa06b412bab8a7e1391d0",
+      "native_predictions_sha256": "56adc97fbbc3ec4f235f01f7fe87ac62c08cf995e7c649399f98c3e78c03b6fe",
+      "records": 68,
+      "runtime_sha256": "03d665070c96cf71cab335e515471b2143360f7192ce938f0a1ed5c465759e9f",
+      "shard": "meta-base-5",
+      "versions": {
+        "peft": "0.22.0",
+        "torch": "2.11.0+cu130",
+        "transformers": "5.24.1"
+      }
+    },
+    {
+      "generation_seconds": 940.44,
+      "manifest_sha256": "dd94d7b285491c84a08ebe4197fea2de29765e103e0aa06b412bab8a7e1391d0",
+      "native_predictions_sha256": "79a3c053364570a1b76edd2730b9c46cb22cf1c5d6e57e542e24f8938ac8c0bb",
+      "records": 68,
+      "runtime_sha256": "20a8f4cc973f6409035a8925ddc919b8c9ead4d352ebcc1bdba1988f8b819a2d",
+      "shard": "meta-base-6",
+      "versions": {
+        "peft": "0.22.0",
+        "torch": "2.11.0+cu130",
+        "transformers": "5.24.1"
+      }
+    },
+    {
+      "generation_seconds": 1054.65,
+      "manifest_sha256": "dd94d7b285491c84a08ebe4197fea2de29765e103e0aa06b412bab8a7e1391d0",
+      "native_predictions_sha256": "4641ea5cd9b7c57b5a07d6c4797f5ff9ea63cbc5555e73f48a9730a0a75b82a3",
+      "records": 68,
+      "runtime_sha256": "07dd93ee24227124ddd6e0be761c84df2caf4e30f53f916a8a39cd75c79b5d21",
+      "shard": "meta-base-7",
+      "versions": {
+        "peft": "0.22.0",
+        "torch": "2.11.0+cu130",
+        "transformers": "5.24.1"
+      }
+    }
+  ],
+  "tuned": [
+    {
+      "generation_seconds": 270.68,
+      "manifest_sha256": "9579292a58b4238699a2e5fdce83820acae3ace56dbb3113a98f1e25950a2967",
+      "native_predictions_sha256": "54ab6ebdaf9bc5f524659cc0e202bc71b75f18003e8b64ebbbacafd08ef0f144",
+      "records": 272,
+      "runtime_sha256": "9ce28cf73e7c0d7d7c80d889ba5c573c1475673d4ebf3800ee9a81b84fdf5a90",
+      "shard": "pilot",
+      "versions": {
+        "peft": "0.22.0",
+        "torch": "2.11.0+cu130",
+        "transformers": "5.24.1"
+      }
+    },
+    {
+      "generation_seconds": 545.92,
+      "manifest_sha256": "c4a32561856e65a2a1d171c9df75eac67637cd0385dba3e4000bbcdbf47b2017",
+      "native_predictions_sha256": "e419b58d1dcf8e41c1edfb59c1ef658d14b30fc9bf9d0746bac2553a7b823cf5",
+      "records": 544,
+      "runtime_sha256": "39baf9289433b976721e58e81385e6a887b00f908f5dbf0b442cbe9e36f6b69e",
+      "shard": "meta-pilot-0",
+      "versions": {
+        "peft": "0.22.0",
+        "torch": "2.11.0+cu130",
+        "transformers": "5.24.1"
+      }
+    }
+  ]
+}

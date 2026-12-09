@@ -1,0 +1,20 @@
+{
+  "single_fence": {
+    "ci95_pp": [
+      -5.83,
+      10.83
+    ],
+    "delta_pp": 2.5,
+    "judgments": 40,
+    "method": "10,000 paired within-court judgment bootstrap draws, decoding seeds averaged within judgment, random.Random(42)"
+  },
+  "strict": {
+    "ci95_pp": [
+      -5.83,
+      10.83
+    ],
+    "delta_pp": 2.5,
+    "judgments": 40,
+    "method": "10,000 paired within-court judgment bootstrap draws, decoding seeds averaged within judgment, random.Random(42)"
+  }
+}

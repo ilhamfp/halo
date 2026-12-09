@@ -1,0 +1,39 @@
+{
+  "adapters": {
+    "tuned": {
+      "adapter_config.json": "e1e08dab8a10e19fb0fc09e67201173de3c5c39e97ce5364bf17d1013546b781",
+      "adapter_model.safetensors": "a30c246d9c9d54d9932d32bfe44ba5013e39a35025172563f4559b24103a7fa9"
+    }
+  },
+  "base_revision": "1297fd7dfeac4598948a5d15886968435c81c2b7",
+  "dataset": "ilhamfp/PasalBench-Muse-Glimmer-30B-Dev",
+  "family": "meta",
+  "files": {
+    "evaluation/base.json": "5678c766f6f46c944512c904769fdca991f15c9473d79beda0b10932e2dd1746",
+    "evaluation/controls.jsonl": "74a1f344aeae5569acd628daafc985ed76e828ed59f71a9e7735cc9cb26dcdde",
+    "evaluation/families.jsonl": "7bfe8d38f151c34f473a6709f709cac80b19dc23fc7ad278b6c279028fb453b3",
+    "evaluation/legal.jsonl": "c0f35c4419749581b37eadaec4eccd2beb9408385a5ff85d5e4c58792fc2d342",
+    "evaluation/pack.jsonl": "2c5ff594e781a491014b464d43c82da01f998ef96db0d1198e67671a29f222bb",
+    "evaluation/tuned.json": "4186ef3b248db454423c233ce72e549ba8090fff3c101dba4c12ad523f652db2",
+    "outputs/base.jsonl": "9dbc10fb67ca98d22205fe7494359bf7792747cee124cd2217e225571ad0bd3d",
+    "outputs/tuned.jsonl": "0b4f476fa3f6a00d1cae33a475fa8ef650cd49cf7e567ec6a4ab5bd0bdf9e548",
+    "training/repair-lineage.jsonl": "87c24bccb8579ac9fd96e55d9bf2638b9f9ed85785e3e1fba3d43d8883c0e66c",
+    "training/tuned-mask.json": "78f9af8bdb87e05af4b6f65e09fa08e16460b0aa4066eb0e795fa4860d8159d1",
+    "training/tuned.jsonl": "ca652b8983cc1598ba90dac83cdd6d786e8bf11c1f61d590aa24901df0af0a9b"
+  },
+  "image": "public.ecr.aws/whitecircle/halo@sha256:aaeab65bf047504335f83964f88e41575e0d7d4b7e3562392b68f297701425c5",
+  "image_wheels": {
+    "aiohappyeyeballs-2.6.2-py3-none-any.whl": "4708045e2d7a6c6bdf8aafa8ed39649eaf926a4543b54560659129e3365953c4",
+    "aiohttp-3.14.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl": "20f085697d7e911f1f73c43ed03fafbed1e7121797e2eb5428efa80398060584"
+  },
+  "models": {
+    "base": "meta-models/Muse-Glimmer-30B",
+    "tuned": "ilhamfp/Pasal-Muse-Glimmer-30B-Evidence"
+  },
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "split": "development"
+}
