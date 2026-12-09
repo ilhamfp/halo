@@ -3,7 +3,8 @@ track: ft-gemma
 partner_tracks:
 - modal
 title: 'PasalBench Evidence ID: teaching Gemma when a court record is insufficient'
-description: A Halo LoRA adapter for Indonesian court evidence with strict citations and raw JSON tool selection.
+description: A Halo LoRA adapter for Indonesian court evidence with strict citations
+  and raw JSON tool selection.
 base_commit: b33183caa566f75af85d7d9d71b53f28ac91bd47
 run:
   command: bash competition/pasal/evaluate.sh
@@ -18,7 +19,9 @@ result:
   value: 92.7778
   repeats: 3
   seed: 42
-  conditions: One NVIDIA H100, batch 1, BF16 eager, per-request seeds 42/43/44, temperature 0.2, top-p .95, top-k 64, 512 new tokens, exact raw JSON with an accepted minimal citation set.
+  conditions: One NVIDIA H100, batch 1, BF16 eager, per-request seeds 42/43/44, temperature
+    0.2, top-p .95, top-k 64, 512 new tokens, exact raw JSON with an accepted minimal
+    citation set.
   points:
   - label: Modal H100 supplement strict grounded accuracy (%)
     baseline: 69.2308
@@ -71,6 +74,15 @@ result:
   - label: Previously published 110 families, three H100 seeds (%)
     baseline: 74.3939
     value: 94.697
+  - label: Later 59-judgment transfer, correct cited answers (%)
+    baseline: 92.6554
+    value: 88.4181
+  - label: Later judicial-agreement study, complete pairs (%)
+    baseline: 25.0
+    value: 50.0
+  - label: Later judicial-agreement study, exact findings with judge reasoning (%)
+    baseline: 100.0
+    value: 100.0
 optimization:
   category: ''
   dataset: ''
@@ -80,7 +92,8 @@ optimization:
 finetune:
   checkpoint: ilhamfp/Pasal-Gemma-4-E4B-Evidence-v2
   recipe: competition/pasal/training/recipe.yaml
-  command: python competition/pasal/training/fit.py --dataset ilhamfp/Pasal-Evidence-Tool-Training-ID --revision dbee5d1ee862e4b6e7e35612664a9a457034739a --out fitted
+  command: python competition/pasal/training/fit.py --dataset ilhamfp/Pasal-Evidence-Tool-Training-ID
+    --revision dbee5d1ee862e4b6e7e35612664a9a457034739a --out fitted
   dataset: https://huggingface.co/datasets/ilhamfp/Pasal-Evidence-Tool-Training-ID
   dataset_code: competition/pasal/training/make_training_mix.py
   generated_with:
@@ -91,7 +104,9 @@ finetune:
   eval_data: https://huggingface.co/datasets/ilhamfp/PasalBench-Evidence-ID-Fresh
   post: ''
 partner:
-  used: Modal ran private-source question authoring, blind reading, controlled Halo fine-tuning and matched H100 inference. Hugging Face Jobs independently replayed the public releases on H200.
+  used: Modal ran private-source question authoring, blind reading, controlled Halo
+    fine-tuning and matched H100 inference. Hugging Face Jobs independently replayed
+    the public releases on H200.
   url: https://huggingface.co/spaces/ilhamfp/PasalBench
   video: ''
 final_review: false
@@ -107,13 +122,20 @@ writeup: https://huggingface.co/spaces/ilhamfp/PasalBench
 artifacts:
 - competition/pasal/evidence
 - competition/pasal/registration.md
+- competition/pasal/WRITEUP.md
 agents:
 - name: Codex
   model: GPT-6 (coding and blind review)
 - name: Antigravity
   model: Gemini 4 Neon
-notes: Paired 95% case-bootstrap confidence interval 1.11 to 12.78 percentage points. Run minutes are estimated from the three matched H100 allocations and include load times. Historical and supplementary scores are labeled separately. The replay accepts positional model and seed arguments or MODEL_ID and SEEDS. It prints and saves strict scores. Set OUT_DIR for a custom output directory.
-limitations: The primary test includes 30 case families. The July-onward target of 100 was missed. MA/MK decisions frequently share procedural wording. Labels were AI-reviewed. The evaluation measures reading supplied passages.
+notes: Paired 95% case-bootstrap confidence interval 1.11 to 12.78 percentage points.
+  Run minutes are estimated from the three matched H100 allocations and include load
+  times. Historical and supplementary scores are labeled separately. The replay accepts
+  positional model and seed arguments or MODEL_ID and SEEDS. It prints and saves strict
+  scores. Set OUT_DIR for a custom output directory.
+limitations: The primary test includes 30 judgments. On 59 later transfer judgments,
+  25 correct cited base answers became v2 abstentions. The later judicial-agreement
+  study has eight judgments. Labels were AI-reviewed.
 extra:
   model: google/gemma-4-E4B-it
   image: public.ecr.aws/whitecircle/halo@sha256:aaeab65bf047504335f83964f88e41575e0d7d4b7e3562392b68f297701425c5
