@@ -1,0 +1,58 @@
+{
+  "base": [
+    {
+      "generation_seconds": 81.38,
+      "manifest_sha256": "8bedfde40bbeaba5e1ac40831870ade17816217cedc4c7f6c713994591a07271",
+      "native_predictions_sha256": "40e28db94147dd3ac78ce257f21196292c18cb5b251335660daacf84bdb553dd",
+      "records": 272,
+      "runtime_sha256": "059dce4a4d148d550c6fc03cb75fbff3d930d0261063621b3ec713e60e4e50a6",
+      "shard": "base",
+      "versions": {
+        "peft": "0.22.0",
+        "torch": "2.11.0+cu130",
+        "transformers": "5.24.1"
+      }
+    },
+    {
+      "generation_seconds": 177.72,
+      "manifest_sha256": "765b5a3420a2b822b3f7abbd6e3e8eca0ff7187e20b75d0eec1dc7c0c0ace69a",
+      "native_predictions_sha256": "5442d2375efb46a577a92d275b2580716fe31aaec4feb06337615ee567a06297",
+      "records": 544,
+      "runtime_sha256": "028bf98e0d5c221afea6f70f7ce6c2764124d48cb61b535ed0b82818748e3e74",
+      "shard": "gpt-oss-base-0",
+      "versions": {
+        "peft": "0.22.0",
+        "torch": "2.11.0+cu130",
+        "transformers": "5.24.1"
+      }
+    }
+  ],
+  "tuned": [
+    {
+      "generation_seconds": 103.88,
+      "manifest_sha256": "6252ff5f61a59fec1e003e1ad7dc2d549821dadab14c443e077ccd45a7110b39",
+      "native_predictions_sha256": "42b1f4b8ce96b5518b0722dd9a14606431cc0441d8a770a1d8bed5dcd51bc945",
+      "records": 272,
+      "runtime_sha256": "654818be7f527d5979cc42b0f199c0aeae57a7da7fbe8e4e16b1ebc7411fda70",
+      "shard": "pilot",
+      "versions": {
+        "peft": "0.22.0",
+        "torch": "2.11.0+cu130",
+        "transformers": "5.24.1"
+      }
+    },
+    {
+      "generation_seconds": 222.01,
+      "manifest_sha256": "0244730b376e65950fbb7eea2a303e2a6e916c21bb4e1aea528aadafd7149305",
+      "native_predictions_sha256": "1558f163b9750054da828dbc98c0643f31f96e51cb4431ae1b19f47cb9dd8b89",
+      "records": 544,
+      "runtime_sha256": "661c9a2d6569adf04e809024d5758a433708e6fbdf68c289222590c2151e1e59",
+      "shard": "gpt-oss-pilot-0",
+      "versions": {
+        "peft": "0.22.0",
+        "torch": "2.11.0+cu130",
+        "transformers": "5.24.1"
+      }
+    }
+  ]
+}

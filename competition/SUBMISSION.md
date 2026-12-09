@@ -1,45 +1,15 @@
-# Submission
+# What did gpt-oss learn from Indonesian court evidence?
 
-<!-- One page at most. This file says in words what submission.yaml says in fields, so keep the two in step:
-update this file in the same commit as the manifest, and state no number here that the manifest does not hold. -->
+**Track** `ft-gpt-oss` · **Team lead** @ilhamfp · **Base** `openai/gpt-oss-20b` · **Public branch designated for hand-in** `pasal-gpt-oss-evidence`
 
-## Track
+We fitted a Halo LoRA adapter to give a verdict and the minimum set of cited passages that supports it, or to abstain when removing the decisive passage makes the question unanswerable. We paired two versions of each judgment to measure both behaviors together.
 
-- Track: <!-- for example opt-gemma or ft-gpt-oss -->
-- Model: <!-- its Hub ID, for example openai/gpt-oss-20b: the same value as extra.model in submission.yaml -->
-- Category (optimization tracks): <!-- data-processing | tokenization | sft-step-time | async-rl | weight-sync | other -->
-- Reference row (optimization tracks): <!-- the row ID, the same value as extra.reference_row in submission.yaml -->
-- Best-use tracks: <!-- modal, baseten, nebius, openrouter, firecrawl, lovable, white-circle, or none -->
-- Team lead: <!-- @github-handle -->
-- Branch of the public fork that holds the final code: <!-- for example work -->
+**Strict complete pairs improved from 0/120 to 81/120** on 40 distinct judgments, evenly split between Indonesia’s Supreme Court and Constitutional Court. Repeated observations come from decoding seeds 42, 43 and 44. Exact-label gains include format compliance. At three seeds, 89/360 answerable prompts received unwarranted abstentions. [Full study, controls and platforms used](pasal-release/WRITEUP.md)
 
-## What changed and why
-
-<!-- Three to six sentences: what you changed, where in Halo, and why it is better. -->
-
-## Result
-
-<!-- The headline number without and with your change, the unit, and the conditions that fix it: GPU type and
-count, model, sequence length, batch size, seed, repeats. Then one line per measured point, slowdowns included. -->
-
-## How to reproduce
-
-```bash
-# the one command from run.command in submission.yaml
+```sh
+bash competition/pasal-release/evaluate.sh
 ```
 
-<!-- GPUs it needs, the GPU type you measured on, and how many minutes it takes. -->
+Pass the base Hub ID or the fitted adapter as the first argument. For this private draft, set `PASAL_DATA` to the staged dataset and pass the local adapter directory. The measured environment was one H200 per worker, the original Halo image, and batch one. [Halo](https://github.com/whitecircle/halo) · [Base](https://huggingface.co/openai/gpt-oss-20b) · [Source training data](https://huggingface.co/datasets/ilhamfp/Pasal-Evidence-Tool-Training-ID)
 
-## What it builds on
-
-<!-- Anyone else's published work you reused, with links, or "nothing". The same entries as builds_on. -->
-
-## Limits
-
-<!-- Where it does not help, what it costs, what you did not test. -->
-
-## Acknowledgment
-
-<!-- Filled once per participant, after reading the Competition Terms and the README of this branch. -->
-
-- Rules read and accepted by: <!-- @github-handle, YYYY-MM-DD -->
+Rules read and accepted by @ilhamfp on December 5, 2026.

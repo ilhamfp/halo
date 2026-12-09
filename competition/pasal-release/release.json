@@ -1,0 +1,39 @@
+{
+  "adapters": {
+    "tuned": {
+      "adapter_config.json": "0aa5af19f6e912d902bcbb21c110161b353c32cf49769c0d289aadc1e548fb76",
+      "adapter_model.safetensors": "bda4820fdbe2010fa82729f4f9ef6a900834078480cb41787cd95f5884dad6a3"
+    }
+  },
+  "base_revision": "6cee5e81ee83917806bbde320786a8fb61efebee",
+  "dataset": "ilhamfp/PasalBench-gpt-oss-20b-Dev",
+  "family": "gpt-oss",
+  "files": {
+    "evaluation/base.json": "0409bdcfa4b09e7521334eda09205034c3a0a5cd72777b18f53a105588e40174",
+    "evaluation/controls.jsonl": "74a1f344aeae5569acd628daafc985ed76e828ed59f71a9e7735cc9cb26dcdde",
+    "evaluation/families.jsonl": "7bfe8d38f151c34f473a6709f709cac80b19dc23fc7ad278b6c279028fb453b3",
+    "evaluation/legal.jsonl": "c0f35c4419749581b37eadaec4eccd2beb9408385a5ff85d5e4c58792fc2d342",
+    "evaluation/pack.jsonl": "70c0c684f36de5262457d9d94b41a4e6bfb4337fff781b7cb8db294fb1c2741d",
+    "evaluation/tuned.json": "a6b4d6fe3b1d58b49e8fc7d6ead99ab930f62c62a105cf56e4f3b8adb56a3a89",
+    "outputs/base.jsonl": "ab77fcc15f93ffcee7ca99f128ec3d47eb8d6d2083e84d0aace2ced7fce597cb",
+    "outputs/tuned.jsonl": "41d43939e8a49625b4f92b13bfeca799d0f16a270552b469d523876cd9740fc4",
+    "training/repair-lineage.jsonl": "87c24bccb8579ac9fd96e55d9bf2638b9f9ed85785e3e1fba3d43d8883c0e66c",
+    "training/tuned-mask.json": "be497fc357092602d9b7580a934675ff595ee2d0e3c61bc26db6f8394fa0cf9e",
+    "training/tuned.jsonl": "ca652b8983cc1598ba90dac83cdd6d786e8bf11c1f61d590aa24901df0af0a9b"
+  },
+  "image": "public.ecr.aws/whitecircle/halo@sha256:aaeab65bf047504335f83964f88e41575e0d7d4b7e3562392b68f297701425c5",
+  "image_wheels": {
+    "aiohappyeyeballs-2.6.2-py3-none-any.whl": "4708045e2d7a6c6bdf8aafa8ed39649eaf926a4543b54560659129e3365953c4",
+    "aiohttp-3.14.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl": "20f085697d7e911f1f73c43ed03fafbed1e7121797e2eb5428efa80398060584"
+  },
+  "models": {
+    "base": "openai/gpt-oss-20b",
+    "tuned": "ilhamfp/Pasal-gpt-oss-20b-Evidence"
+  },
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "split": "development"
+}

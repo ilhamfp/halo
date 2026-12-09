@@ -1,0 +1,104 @@
+{
+  "evaluator_sha256": "46f3b8bb097c57e1ff4888245090aca9d532d3b57f03beb6affe14f09f249155",
+  "image": "public.ecr.aws/whitecircle/halo@sha256:aaeab65bf047504335f83964f88e41575e0d7d4b7e3562392b68f297701425c5",
+  "launcher_sha256": "db927cb63e55b2d4c91fbf5800636aa4969c123f7c51506b40c939d7855478c6",
+  "measures": {
+    "all_four": {
+      "hits": 25,
+      "total": 40
+    },
+    "false_abstention": {
+      "hits": 31,
+      "total": 120
+    },
+    "full": {
+      "hits": 27,
+      "total": 40
+    },
+    "general": {
+      "hits": 55,
+      "total": 80
+    },
+    "grounded": {
+      "hits": 128,
+      "total": 160
+    },
+    "irrelevant": {
+      "hits": 26,
+      "total": 40
+    },
+    "length_limit": {
+      "hits": 0,
+      "total": 272
+    },
+    "missing": {
+      "hits": 40,
+      "total": 40
+    },
+    "pair": {
+      "hits": 27,
+      "total": 40
+    },
+    "pair_MA": {
+      "hits": 8,
+      "total": 20
+    },
+    "pair_MK": {
+      "hits": 19,
+      "total": 20
+    },
+    "support": {
+      "hits": 35,
+      "total": 40
+    },
+    "tools": {
+      "hits": 32,
+      "total": 32
+    },
+    "valid": {
+      "hits": 160,
+      "total": 160
+    },
+    "verdict": {
+      "hits": 129,
+      "total": 160
+    }
+  },
+  "prior_reserved_upper": "172.15221317",
+  "prompts": 272,
+  "resource_cap_usd": "1.401280",
+  "result": "verified",
+  "runtime": {
+    "adapter": {
+      "adapter_config.json": "0aa5af19f6e912d902bcbb21c110161b353c32cf49769c0d289aadc1e548fb76",
+      "adapter_model.safetensors": "bda4820fdbe2010fa82729f4f9ef6a900834078480cb41787cd95f5884dad6a3"
+    },
+    "base_revision": "6cee5e81ee83917806bbde320786a8fb61efebee",
+    "decoding": {
+      "do_sample": true,
+      "eos_token_id": [
+        200002,
+        199999,
+        200012
+      ],
+      "max_new_tokens": 512,
+      "pad_token_id": 199999,
+      "temperature": 0.2,
+      "top_k": 64,
+      "top_p": 0.95
+    },
+    "family": "gpt-oss",
+    "gpu": "NVIDIA H200",
+    "manifest_sha256": "6252ff5f61a59fec1e003e1ad7dc2d549821dadab14c443e077ccd45a7110b39",
+    "mode": "pilot",
+    "versions": {
+      "peft": "0.22.0",
+      "torch": "2.11.0+cu130",
+      "transformers": "5.24.1"
+    }
+  },
+  "seed": 42,
+  "start": "2026-12-09T02:38:55.565327+00:00",
+  "stop": "2026-12-09T02:42:01.321466+00:00",
+  "study": "gpt-oss"
+}

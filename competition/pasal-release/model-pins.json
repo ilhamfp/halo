@@ -1,0 +1,47 @@
+{
+  "gemma": {
+    "repo": "google/gemma-4-E4B-it",
+    "revision": "292a7e278a400932df35f9fd4b1501edd04133a5",
+    "revision_utc": "2026-04-02T10:53:06+00:00",
+    "repository_created_utc": "2026-03-02T19:57:40+00:00",
+    "weights": {
+      "model.safetensors": "cfbd3d2f1cd71bd471c37fe2bf8546d5028d41e5736f64e1ca6c6b8893125503"
+    }
+  },
+  "mistral": {
+    "repo": "mistralai/Ministral-3-14B-Instruct-2512-BF16",
+    "revision": "e4cc03482199411cf0051723b3303e2c6a93c8b6",
+    "revision_utc": "2026-11-24T10:22:55+00:00",
+    "repository_created_utc": "2025-10-31T08:42:04+00:00",
+    "weights": {
+      "consolidated.safetensors": "52c3772c85a9fdd26ac51a2f42aae24316f7fc797a2e95fa5e45837876897b01",
+      "model-00001-of-00006.safetensors": "a381935aa826a6960e752ab889f51b26870fa4ae34580dc5d33bba3b616a1e3b",
+      "model-00002-of-00006.safetensors": "f71f44e7d6408e2933ecf1fe007be40993c1ce2f5a6dec4a73ac85d8d6d4de0b",
+      "model-00003-of-00006.safetensors": "4d680c111fee9689b2c170ef058ead26887b88816f05b7701363754e23caa771",
+      "model-00004-of-00006.safetensors": "e7d394bc2e748439194f5ccbea3900e31987f5e740cfdef24c94a3ada1097290",
+      "model-00005-of-00006.safetensors": "727054c31319d016cce95822b67d0dfee7b67793f59c9d1fd171931692bee12c",
+      "model-00006-of-00006.safetensors": "56eb280079466b136fd33638f1b3095cfa9fdb84006a23b36c8944dc7156fdb7"
+    }
+  },
+  "gpt-oss": {
+    "repo": "openai/gpt-oss-20b",
+    "revision": "6cee5e81ee83917806bbde320786a8fb61efebee",
+    "revision_utc": "2025-08-26T17:25:47+00:00",
+    "repository_created_utc": "2025-08-04T22:33:29+00:00",
+    "weights": {
+      "model-00000-of-00002.safetensors": "16d0f997dcfc4462089d536bffe51b4bcea2f872f5c430be09ef8ed392312427",
+      "model-00001-of-00002.safetensors": "4fbe328ab445455d6f58dc73852b85873bd626986310abd91cd4d2ce3245eaea",
+      "model-00002-of-00002.safetensors": "a18106b209e9ab35c3406db4f6f12a927364a058b21e9d1373d682e20674b303"
+    }
+  },
+  "meta": {
+    "repo": "meta-models/Muse-Glimmer-30B",
+    "revision": "1297fd7dfeac4598948a5d15886968435c81c2b7",
+    "revision_utc": "2026-11-18T23:58:48+00:00",
+    "repository_created_utc": "2026-08-09T17:51:35+00:00",
+    "weights": {
+      "model-00001-of-00002.safetensors": "8eef61530e1283642c77ce2e6721feb5c6f348fa055c00e90f2844a136372694",
+      "model-00002-of-00002.safetensors": "b58cc2144ba1ba1af4420f67f4ca3ced7f09298510b80464cc75018a0be14381"
+    }
+  }
+}
