@@ -34,7 +34,7 @@ Modal provided the training and inference GPUs. The three-seed comparison used 1
 
 ## Reproduce the comparison
 
-In a checkout of this track’s branch, set `DATA` to the staged dataset directory. The CPU replay verifies the released input and response fingerprints before scoring. To generate new responses, set `ADAPTER` to the matching adapter directory and use the pinned Halo image on one H200. The fitted checkpoint is a PEFT adapter over the exact base revision in `competition/pasal-release/release.json`.
+In a checkout of this track’s branch, set `DATA` to a local copy of the public dataset. The CPU replay verifies the released input and response fingerprints before scoring. To generate new responses, set `ADAPTER` to the matching adapter directory and use the pinned Halo image on one H200. The fitted checkpoint is a PEFT adapter over the exact base revision in `competition/pasal-release/release.json`.
 
 ```sh
 python competition/pasal-release/run_entry.py score base --data "$DATA"
@@ -45,3 +45,25 @@ python competition/pasal-release/run_entry.py fit tuned --data "$DATA"
 ```
 
 See the evidence directory on the track branch for the base revision, checkpoint and prompt hashes, per-seed scores and archived generation receipts.
+
+## Does the gain survive a matched formatting control?
+
+On 20 additional judgments, we asked about a case-specific finding and its opposite, first with the court’s decisive passage and again with a same-topic passage in its place. A pass required four correct verdicts with exact citations. The control learned to format supplied answers. Both adapters had the same 4,905 supervised token IDs and 32 updates.
+
+Across three decoding seeds the legal adapter passed 23/60 judgment-seed observations, the matched control 15/60 and base 11/60. On ten Constitutional Court decisions the counts were 16/30, 6/30 and 2/30. On ten Supreme Court decisions they were 7/30, 9/30 and 9/30. The legal advantage over base was 20.0 percentage points (paired 95% interval +5.0 to +35.0). Its advantage over formatting was 13.3 points (0.0 to +26.7). Independent AI readers reviewed all four views. Repeated seeds are observations of the same judgment.
+
+We also kept the registered procedural test. A rule using order headings and disposition words solved every one of its 32 judgments, and zero of the 20 case-specific reasoning judgments. Fourteen judgments appeared in both panels. This is why the procedural panel carries little evidence about legal reasoning.
+
+[Matched-control public data and replay](https://huggingface.co/datasets/ilhamfp/PasalBench-gpt-oss-20b-Dev/tree/main/matched-control)
+
+## Fresh replication on judicial rejections
+
+We froze another 16 judgments, eight from each court, before running the same three models. Each judgment supplied a claim and its opposite, with and without decisive evidence. Correct verdicts and minimal citations on all four questions earned one pass per decoding seed.
+
+Base passed 15/48, the formatting control 14/48 and the legal adapter 23/48. On Supreme Court judgments the counts were 9/24, 10/24 and 10/24. On Constitutional Court judgments they were 6/24, 4/24 and 13/24. Legal training gained 18.75 percentage points over matched formatting overall (paired 95% interval −2.08 to +39.58). The Constitutional Court gain was 37.50 points (+8.33 to +66.67). The Supreme Court difference was zero (−33.33 to +29.17). The registered cross-court criterion was missed.
+
+The legal adapter correctly cited 31/48 contradicted claims versus 14/48 for formatting, while its supported-claim score fell from the formatting control’s 48/48 to 39/48. In 13 of the 16 judgments, the decisive excerpt was longer than the passage that replaced it.
+
+This second sample repeats the court-specific pattern. It gives us a reason to investigate how the two courts express their findings. All 576 original responses were checked against their generated token IDs. The public replay scores every final answer. In 28 of 64 displayed prompts we removed identifying details from seven civil judgments. Those displays retain original token hashes and page references. Confirmation stayed sealed.
+
+[Development scorecard](https://huggingface.co/datasets/ilhamfp/PasalBench-gpt-oss-20b-Dev/tree/main/rejection-replication).

@@ -5,7 +5,9 @@ title: What did gpt-oss learn from Indonesian court evidence?
 description: Halo LoRA post-training for cited decisions on Indonesian court evidence.
 base_commit: b33183caa566f75af85d7d9d71b53f28ac91bd47
 run:
-  command: bash competition/pasal-release/evaluate.sh
+  command: bash -c 'set -eu; d=$(mktemp -d); curl -fsSL https://huggingface.co/spaces/ilhamfp/PasalBench-gpt-oss/resolve/02cd2d18ae61005f64d968c57722538697ef4c52/reproduce.pyz
+    -o "$d/reproduce.pyz"; echo "6473887a462a08447fc3d5c05349085d687824622a1e1a79bf20b09ec23c378e  $d/reproduce.pyz"
+    | sha256sum -c -; exec python "$d/reproduce.pyz" "$@"' --
   config: competition/pasal-release/recipe.yaml
   gpus: 1
   hardware: H200
@@ -17,9 +19,8 @@ result:
   value: 67.5
   repeats: 3
   seed: 42
-  conditions: Development judgments, both courts; same native template, batch 1, BF16
-    eager on H200, temperature .2, top-p .95, top-k 64, 512 generated tokens, seeds
-    42/43/44.
+  conditions: Development judgments, both courts; same native template, batch 1, BF16 eager on H200, temperature
+    .2, top-p .95, top-k 64, 512 generated tokens, seeds 42/43/44.
   points:
   - label: Contradicted (%)
     baseline: 0.0
@@ -57,6 +58,33 @@ result:
   - label: label alias complete pairs (%)
     baseline: 58.3333
     value: 67.5
+  - label: Reasoning, all four exact with registered label alias (%)
+    baseline: 18.3333
+    value: 38.3333
+  - label: Reasoning, matched format versus legal, all four (%)
+    baseline: 25.0
+    value: 38.3333
+  - label: Supreme Court reasoning, all four, base versus legal (%)
+    baseline: 30.0
+    value: 23.3333
+  - label: Constitutional Court reasoning, all four, base versus legal (%)
+    baseline: 6.6667
+    value: 53.3333
+  - label: Procedural panel, all four, base versus legal (%)
+    baseline: 28.125
+    value: 33.3333
+  - label: 'Rejection replication: all four, base vs legal (%)'
+    baseline: 31.25
+    value: 47.9167
+  - label: 'Rejection replication: all four, formatting vs legal (%)'
+    baseline: 29.1667
+    value: 47.9167
+  - label: 'Rejection replication: Supreme Court, formatting vs legal (%)'
+    baseline: 41.6667
+    value: 41.6667
+  - label: 'Rejection replication: Constitutional Court, formatting vs legal (%)'
+    baseline: 16.6667
+    value: 54.1667
 optimization:
   category: ''
   dataset: ''
@@ -75,19 +103,19 @@ finetune:
   - 'Codex: GPT-6 (source editing and review)'
   eval_command: bash competition/pasal-release/evaluate.sh
   eval_data: https://huggingface.co/datasets/ilhamfp/PasalBench-gpt-oss-20b-Dev
-  post: ''
+  post: https://x.com/ilhamfputra/status/2131118966286528877
 partner:
   used: ''
   url: ''
   video: ''
-final_review: false
+final_review: true
 trajectories:
 - competition/pasal-release/review-excerpts.tar.gz
 builds_on:
 - https://github.com/whitecircle/halo
 - https://huggingface.co/openai/gpt-oss-20b
 - https://huggingface.co/datasets/ilhamfp/Pasal-Evidence-Tool-Training-ID
-writeup: ''
+writeup: https://huggingface.co/spaces/ilhamfp/PasalBench-gpt-oss
 artifacts:
 - competition/pasal-release/evidence
 - competition/pasal-release/WRITEUP.md
@@ -96,12 +124,15 @@ agents:
   model: GPT-6
 - name: Antigravity
   model: Gemini 4 Neon
-notes: Private preparation. The new Hub identifiers are reserved release destinations.
-  Local --data and adapter paths work before publication. Forecast single-GPU time
-  uses archived generation duration plus model loading; the measured study used disjoint
-  shards.
-limitations: Exact-label gains include format compliance. At three seeds, 89/360 answerable
-  prompts received unwarranted abstentions.
+notes: Private preparation. The new Hub identifiers are reserved release destinations. Local --data and adapter
+  paths work before publication. Forecast single-GPU time uses archived generation duration plus model loading;
+  the measured study used disjoint shards. The section 2 command uses the public, fingerprinted evaluator. With
+  the registered adapter configured in this checkout it evaluates that adapter. With the empty upstream manifest
+  it evaluates the base. MODEL_ID can select either explicitly.
+limitations: Exact-label gains include format compliance. At three seeds, 89/360 answerable prompts received unwarranted
+  abstentions. The matched reasoning study was AI-reviewed, its legal-minus-format interval touched zero, and Supreme
+  Court cases favored the formatting control. The fresh rejection replication repeated the Constitutional Court
+  pattern and the Supreme Court tied on the primary endpoint. The cross-court criterion was missed.
 extra:
   model: openai/gpt-oss-20b
   image: public.ecr.aws/whitecircle/halo@sha256:aaeab65bf047504335f83964f88e41575e0d7d4b7e3562392b68f297701425c5
