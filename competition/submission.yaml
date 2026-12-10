@@ -5,7 +5,9 @@ title: Can legal practice teach Ministral more than JSON formatting?
 description: Halo LoRA post-training for cited decisions on Indonesian court evidence.
 base_commit: b33183caa566f75af85d7d9d71b53f28ac91bd47
 run:
-  command: bash competition/pasal-release/evaluate.sh
+  command: bash -c 'set -eu; d=$(mktemp -d); curl -fsSL https://huggingface.co/spaces/ilhamfp/PasalBench-Ministral/resolve/454af16c599139eb15e09117e1be802bf588352c/reproduce.pyz
+    -o "$d/reproduce.pyz"; echo "b3e6fe3d6cd64d67827c4fbaabdfeb3eca15091b6533241e191ec5c435c29cea  $d/reproduce.pyz"
+    | sha256sum -c -; exec python "$d/reproduce.pyz" "$@"' --
   config: competition/pasal-release/recipe.yaml
   gpus: 1
   hardware: H200
@@ -17,9 +19,8 @@ result:
   value: 68.75
   repeats: 3
   seed: 42
-  conditions: Development judgments, both courts; same native template, batch 1, BF16
-    eager on H200, temperature .2, top-p .95, top-k 64, 512 generated tokens, seeds
-    42/43/44.
+  conditions: Development judgments, both courts; same native template, batch 1, BF16 eager on H200, temperature
+    .2, top-p .95, top-k 64, 512 generated tokens, seeds 42/43/44.
   points:
   - label: Contradicted (%)
     baseline: 0.0
@@ -117,19 +118,19 @@ finetune:
   - 'Codex: GPT-6 (source editing and review)'
   eval_command: bash competition/pasal-release/evaluate.sh
   eval_data: https://huggingface.co/datasets/ilhamfp/PasalBench-Ministral-3-14B-Dev
-  post: ''
+  post: https://x.com/ilhamfputra/status/2131116460563157157
 partner:
   used: ''
   url: ''
   video: ''
-final_review: false
+final_review: true
 trajectories:
 - competition/pasal-release/review-excerpts.tar.gz
 builds_on:
 - https://github.com/whitecircle/halo
 - https://huggingface.co/mistralai/Ministral-3-14B-Instruct-2512-BF16
 - https://huggingface.co/datasets/ilhamfp/Pasal-Evidence-Tool-Training-ID
-writeup: ''
+writeup: https://huggingface.co/spaces/ilhamfp/PasalBench-Ministral
 artifacts:
 - competition/pasal-release/evidence
 - competition/pasal-release/WRITEUP.md
@@ -138,12 +139,13 @@ agents:
   model: GPT-6
 - name: Antigravity
   model: Gemini 4 Neon
-notes: Private preparation. The new Hub identifiers are reserved release destinations.
-  Local --data and adapter paths work before publication. Forecast single-GPU time
-  uses archived generation duration plus model loading; the measured study used disjoint
-  shards.
-limitations: Base answers were fenced. Supported claims regressed versus both comparators.
-  A word-overlap rule solved 61/80 pairs and zero all-four sets.
+notes: Private preparation. The new Hub identifiers are reserved release destinations. Local --data and adapter
+  paths work before publication. Forecast single-GPU time uses archived generation duration plus model loading;
+  the measured study used disjoint shards. The section 2 command uses the public, fingerprinted evaluator. With
+  the registered adapter configured in this checkout it evaluates that adapter. With the empty upstream manifest
+  it evaluates the base. MODEL_ID can select either explicitly.
+limitations: Base answers were fenced. Supported claims regressed versus both comparators. A word-overlap rule solved
+  61/80 pairs and zero all-four sets.
 extra:
   model: mistralai/Ministral-3-14B-Instruct-2512-BF16
   image: public.ecr.aws/whitecircle/halo@sha256:aaeab65bf047504335f83964f88e41575e0d7d4b7e3562392b68f297701425c5

@@ -29,7 +29,7 @@ We fitted two rank-16 adapters on the same BF16 Ministral revision with Halo. Ea
 
 ## Reproduce the comparison
 
-In a checkout of this track’s branch, set `DATA` to the staged dataset directory. The CPU replay verifies the released input and response fingerprints before scoring. To generate new responses, set `ADAPTER` to the matching adapter directory and use the pinned Halo image on one H200. The fitted checkpoint is a PEFT adapter over the exact base revision in `competition/pasal-release/release.json`.
+In a checkout of this track’s branch, set `DATA` to a local copy of the public dataset. The CPU replay verifies the released input and response fingerprints before scoring. To generate new responses, set `ADAPTER` to the matching adapter directory and use the pinned Halo image on one H200. The fitted checkpoint is a PEFT adapter over the exact base revision in `competition/pasal-release/release.json`.
 
 ```sh
 python competition/pasal-release/run_entry.py score base --data "$DATA"
