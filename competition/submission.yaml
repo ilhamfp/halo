@@ -5,7 +5,9 @@ title: Can Muse finish a cited answer within the same token budget?
 description: Halo LoRA post-training for cited decisions on Indonesian court evidence.
 base_commit: b33183caa566f75af85d7d9d71b53f28ac91bd47
 run:
-  command: bash competition/pasal-release/evaluate.sh
+  command: bash -c 'set -eu; d=$(mktemp -d); curl -fsSL https://huggingface.co/spaces/ilhamfp/PasalBench-Muse/resolve/9a01c437edd36b05103f412a0f1e3b952f35bdb3/reproduce.pyz
+    -o "$d/reproduce.pyz"; echo "e71affff6cca417ca75a4b7400475b233562dca11296ce94717f74e5e05b0b52  $d/reproduce.pyz"
+    | sha256sum -c -; exec python "$d/reproduce.pyz" "$@"' --
   config: competition/pasal-release/recipe.yaml
   gpus: 1
   hardware: H200
@@ -17,9 +19,8 @@ result:
   value: 85.0
   repeats: 3
   seed: 42
-  conditions: Development judgments, both courts; same native template, batch 1, BF16
-    eager on H200, temperature .2, top-p .95, top-k 64, 512 generated tokens, seeds
-    42/43/44.
+  conditions: Development judgments, both courts; same native template, batch 1, BF16 eager on H200, temperature
+    .2, top-p .95, top-k 64, 512 generated tokens, seeds 42/43/44.
   points:
   - label: Contradicted (%)
     baseline: 87.5
@@ -72,19 +73,19 @@ finetune:
   - 'Codex: GPT-6 (source editing and review)'
   eval_command: bash competition/pasal-release/evaluate.sh
   eval_data: https://huggingface.co/datasets/ilhamfp/PasalBench-Muse-Glimmer-30B-Dev
-  post: ''
+  post: https://x.com/ilhamfputra/status/2131116543178379547
 partner:
   used: ''
   url: ''
   video: ''
-final_review: false
+final_review: true
 trajectories:
 - competition/pasal-release/review-excerpts.tar.gz
 builds_on:
 - https://github.com/whitecircle/halo
 - https://huggingface.co/meta-models/Muse-Glimmer-30B
 - https://huggingface.co/datasets/ilhamfp/Pasal-Evidence-Tool-Training-ID
-writeup: ''
+writeup: https://huggingface.co/spaces/ilhamfp/PasalBench-Muse
 artifacts:
 - competition/pasal-release/evidence
 - competition/pasal-release/WRITEUP.md
@@ -93,12 +94,13 @@ agents:
   model: GPT-6
 - name: Antigravity
   model: Gemini 4 Neon
-notes: Private preparation. The new Hub identifiers are reserved release destinations.
-  Local --data and adapter paths work before publication. Forecast single-GPU time
-  uses archived generation duration plus model loading; the measured study used disjoint
-  shards.
-limitations: General controls regressed. The response-length comparison uses the fixed
-  512-token cap. The original development gate failed.
+notes: Private preparation. The new Hub identifiers are reserved release destinations. Local --data and adapter
+  paths work before publication. Forecast single-GPU time uses archived generation duration plus model loading;
+  the measured study used disjoint shards. The section 2 command uses the public, fingerprinted evaluator. With
+  the registered adapter configured in this checkout it evaluates that adapter. With the empty upstream manifest
+  it evaluates the base. MODEL_ID can select either explicitly.
+limitations: General controls regressed. The response-length comparison uses the fixed 512-token cap. The original
+  development gate failed.
 extra:
   model: meta-models/Muse-Glimmer-30B
   image: public.ecr.aws/whitecircle/halo@sha256:aaeab65bf047504335f83964f88e41575e0d7d4b7e3562392b68f297701425c5
