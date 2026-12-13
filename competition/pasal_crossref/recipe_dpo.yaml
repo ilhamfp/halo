@@ -1,0 +1,49 @@
+# Halo 1.3.0 DPO LoRA V3 recipe for Pasal-CrossRef-Qwen3-4B (Stage 2 zero-skew preference alignment)
+# Runs on 1x H200 (141 GB) or 1x H100 (80 GB) inside public.ecr.aws/whitecircle/halo:hopper-1.3.0
+
+model_name_or_path: /tmp/pasal-crossref/sft_merged
+attn_implementation: sdpa
+output_dir: /tmp/pasal-crossref/dpo_ckpt
+seed: 42
+
+# --- Dataset (690 zero-skew ref-count-balanced <=2024 pairs: 140 recall / 410 equal / 140 precision) ---
+dataset:
+  - /tmp/pasal-crossref/dpo_pairs_v3.jsonl
+max_length: 4096
+eval_strategy: "no"
+
+# --- DPO Hyperparameters ---
+beta: 0.1
+loss_type: sigmoid
+
+# --- LoRA ---
+use_peft: true
+lora_r: 32
+lora_alpha: 64
+lora_dropout: 0.0
+lora_target_modules:
+  - q_proj
+  - k_proj
+  - v_proj
+  - o_proj
+  - gate_proj
+  - up_proj
+  - down_proj
+
+# --- Training ---
+num_train_epochs: 1.0
+per_device_train_batch_size: 1
+gradient_accumulation_steps: 8
+gradient_checkpointing_kwargs:
+  use_reentrant: false
+learning_rate: 4.0e-06
+lr_scheduler_type: cosine
+warmup_steps: 10
+weight_decay: 0.01
+logging_steps: 5
+logging_first_step: true
+save_strategy: epoch
+save_total_limit: 1
+save_only_model: true
+report_to: none
+dataloader_num_workers: 2
