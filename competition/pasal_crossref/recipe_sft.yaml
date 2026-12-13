@@ -1,0 +1,43 @@
+# Halo 1.3.1 SFT LoRA V3 recipe for Pasal-CrossRef-Ministral-3-14B (ft-mistral track)
+# Derived from official Halo 1.3.1 recipe examples/sft/ministral3/ministral3-14b-ultrachat-lora.yaml
+# Runs on 1x H200 (141 GB) inside public.ecr.aws/whitecircle/halo:hopper-1.3.1
+
+model_name_or_path: mistralai/Ministral-3-14B-Instruct-2512-BF16
+use_liger_kernel: false
+output_dir: /tmp/pasal_mistral/sft_ckpt
+seed: 42
+
+# --- Dataset (staged & SHA-256 verified from ilhamfp/PasalCrossRef-Train-ID) ---
+# Every row carries an explicit system message so the hub template never injects today's date.
+dataset:
+  - /tmp/pasal_mistral/train_v3_5k.jsonl
+conversation_field: messages
+assistant_message_template: "[/INST]"
+max_length: 4096
+packing: true
+eval_strategy: "no"
+
+# --- LoRA (rank 64, strictly language_model text tower projections — 0 Pixtral vision modules, 0 tied embed/head) ---
+use_peft: true
+lora_r: 64
+lora_alpha: 128
+lora_dropout: 0.0
+lora_target_modules: '.*language_model\.layers\.\d+\.(self_attn\.(q_proj|k_proj|v_proj|o_proj)|mlp\.(gate_proj|up_proj|down_proj))'
+
+# --- Training ---
+num_train_epochs: 2.0
+per_device_train_batch_size: 2
+gradient_accumulation_steps: 8
+gradient_checkpointing_kwargs:
+  use_reentrant: false
+learning_rate: 1.0e-04
+lr_scheduler_type: cosine
+warmup_steps: 25
+weight_decay: 0.01
+logging_steps: 5
+logging_first_step: true
+save_strategy: epoch
+save_total_limit: 1
+save_only_model: true
+report_to: none
+dataloader_num_workers: 2

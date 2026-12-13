@@ -1,0 +1,9 @@
+{
+  "n_audited": 100,
+  "verdicts": {
+    "exact": 89,
+    "major_defect": 6,
+    "minor_defect": 5
+  },
+  "note": "Seeded 100-row independent audit of V3 3-family open-weight consensus train_v3_legal.jsonl. Caught 3/6 major issues caused by duplicate mencabut+menyatakan_tidak_berlaku on identical targets (44/7,420 rows), which was deterministically patched via Rule-7 dedup in reconciled_v3b before V3b training."
+}
