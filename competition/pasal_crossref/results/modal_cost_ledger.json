@@ -1,0 +1,249 @@
+{
+  "provider": "Modal",
+  "gpu": "1x NVIDIA H200 (141 GB SXM)",
+  "pricing_rates": {
+    "h200_usd_per_sec": 0.001386,
+    "h200_usd_per_hour": 4.9896,
+    "cpu_usd_per_core_sec": 1.31e-05,
+    "memory_usd_per_gib_sec": 2.22e-06
+  },
+  "images": {
+    "training_and_eval": "public.ecr.aws/whitecircle/halo:hopper-1.3.1",
+    "vllm_serving": "public.ecr.aws/whitecircle/halo:vllm-0.32.0-1.3.1"
+  },
+  "totals": {
+    "total_jobs": 10,
+    "completed_jobs": 7,
+    "failed_or_diagnostic_jobs": 3,
+    "total_wall_seconds": 16255.61,
+    "total_gpu_minutes": 270.93,
+    "total_gpu_only_usd": 22.5302,
+    "total_all_in_usd": 28.8531,
+    "completed_gpu_minutes": 256.64,
+    "completed_all_in_usd": 27.3311
+  },
+  "serving_throughput_benchmarks": {
+    "dynamic_lora_r96_c32": {
+      "sandbox_id": "sb-A1ZjF8GTyYhzzk8FvNO5jd",
+      "serve_mode": "lora (--enable-lora --max-lora-rank 128)",
+      "concurrency": 32,
+      "n_articles": 487,
+      "gen_seconds": 68.52,
+      "articles_per_sec": 7.11,
+      "output_tok_per_sec": 2150.1,
+      "gpu_only_usd_per_1k_articles": 0.195,
+      "all_in_modal_usd_per_1k_articles": 0.2497
+    },
+    "nvme_shard_merged_c64": {
+      "sandbox_id": "sb-Hb2qmIox8wIm2ERoH000F8",
+      "serve_mode": "merged (10s pure-safetensors NVMe fold)",
+      "concurrency": 64,
+      "n_articles": 487,
+      "gen_seconds": 25.18,
+      "articles_per_sec": 19.34,
+      "output_tok_per_sec": 5866.4,
+      "gpu_only_usd_per_1k_articles": 0.0717,
+      "all_in_modal_usd_per_1k_articles": 0.0918
+    }
+  },
+  "jobs": [
+    {
+      "sandbox_id": "sb-lQpuxSPtt1f31K8fWWANwu",
+      "app_name": "pasal-gemma-crossref-train",
+      "provider": "Modal",
+      "gpu": "H200",
+      "cpus": 8,
+      "memory_gib": 128,
+      "image": "public.ecr.aws/whitecircle/halo:hopper-1.3.1",
+      "status": "error",
+      "returncode": 1,
+      "wall_seconds": 36.1,
+      "est_usd": 0.0641,
+      "gpu_only_usd": 0.05,
+      "finished_utc": "2026-12-13T16:10:52.958545+00:00",
+      "job_type": "train_smoke",
+      "run_name": "smoke_e4b_v1"
+    },
+    {
+      "sandbox_id": "sb-g0NJH2x9iUtFxxVWtmW8pP",
+      "app_name": "pasal-gemma-crossref-train",
+      "provider": "Modal",
+      "gpu": "H200",
+      "cpus": 8,
+      "memory_gib": 128,
+      "image": "public.ecr.aws/whitecircle/halo:hopper-1.3.1",
+      "status": "error",
+      "returncode": 1,
+      "wall_seconds": 803.57,
+      "est_usd": 1.4263,
+      "gpu_only_usd": 1.1137,
+      "finished_utc": "2026-12-13T16:24:33.299601+00:00",
+      "job_type": "train_smoke",
+      "run_name": "smoke_e4b_v1"
+    },
+    {
+      "sandbox_id": "sb-hDcn8sJ8mB650nmWgQgC56",
+      "app_name": "pasal-gemma-crossref-train",
+      "provider": "Modal",
+      "gpu": "H200",
+      "cpus": 8,
+      "memory_gib": 128,
+      "image": "public.ecr.aws/whitecircle/halo:hopper-1.3.1",
+      "status": "completed",
+      "returncode": 0,
+      "wall_seconds": 119.29,
+      "est_usd": 0.2117,
+      "gpu_only_usd": 0.1653,
+      "finished_utc": "2026-12-13T16:27:48.247950+00:00",
+      "job_type": "smoke_verify_gpu",
+      "run_name": "smoke_e4b_v1"
+    },
+    {
+      "sandbox_id": "sb-6jzrRddlYvHf95BbOYSu0X",
+      "app_name": "pasal-gemma-crossref-train",
+      "provider": "Modal",
+      "gpu": "H200",
+      "cpus": 8,
+      "memory_gib": 128,
+      "image": "public.ecr.aws/whitecircle/halo:hopper-1.3.1",
+      "status": "completed",
+      "returncode": 0,
+      "wall_seconds": 4015.93,
+      "est_usd": 7.1281,
+      "gpu_only_usd": 5.5661,
+      "finished_utc": "2026-12-13T17:35:12.736850+00:00",
+      "job_type": "train_full",
+      "run_name": "full_e4b_v1"
+    },
+    {
+      "sandbox_id": "sb-fDjJQflimDTjG4jz32Re4N",
+      "app_name": "pasal-gemma-crossref-eval",
+      "provider": "Modal",
+      "gpu": "H200",
+      "cpus": 8,
+      "memory_gib": 128,
+      "image": "public.ecr.aws/whitecircle/halo:hopper-1.3.1",
+      "status": "completed",
+      "returncode": 0,
+      "wall_seconds": 3259.28,
+      "est_usd": 5.7851,
+      "gpu_only_usd": 4.5174,
+      "finished_utc": "2026-12-13T18:32:41.635694+00:00",
+      "job_type": "eval",
+      "job_name": "dev_e4b_3arm_v1",
+      "splits": [
+        "dev"
+      ],
+      "arms": [
+        "base_zs",
+        "sft_stage1",
+        "sft_dpo_stacked"
+      ]
+    },
+    {
+      "sandbox_id": "sb-A1ZjF8GTyYhzzk8FvNO5jd",
+      "app_name": "pasal-gemma-crossref-vllm",
+      "provider": "Modal",
+      "gpu": "H200",
+      "cpus": 8,
+      "memory_gib": 128,
+      "image": "public.ecr.aws/whitecircle/halo:vllm-0.32.0-1.3.1",
+      "status": "completed",
+      "returncode": 0,
+      "wall_seconds": 414.38,
+      "est_usd": 0.7355,
+      "gpu_only_usd": 0.5743,
+      "finished_utc": "2026-12-13T18:42:46.462008+00:00",
+      "job_type": "vllm_serve",
+      "job_name": "vllm_2026_lora",
+      "serve_mode": "lora"
+    },
+    {
+      "sandbox_id": "sb-GTXRz0Wa2rpCSdO0yzXONS",
+      "app_name": "pasal-gemma-crossref-vllm",
+      "provider": "Modal",
+      "gpu": "H200",
+      "cpus": 8,
+      "memory_gib": 128,
+      "image": "public.ecr.aws/whitecircle/halo:vllm-0.32.0-1.3.1",
+      "status": "error",
+      "returncode": 1,
+      "wall_seconds": 17.81,
+      "est_usd": 0.0316,
+      "gpu_only_usd": 0.0247,
+      "finished_utc": "2026-12-13T18:43:36.980746+00:00",
+      "job_type": "vllm_serve",
+      "job_name": "vllm_2026_merged",
+      "serve_mode": "merged"
+    },
+    {
+      "sandbox_id": "sb-Hb2qmIox8wIm2ERoH000F8",
+      "app_name": "pasal-gemma-crossref-vllm",
+      "provider": "Modal",
+      "gpu": "H200",
+      "cpus": 8,
+      "memory_gib": 128,
+      "image": "public.ecr.aws/whitecircle/halo:vllm-0.32.0-1.3.1",
+      "status": "completed",
+      "returncode": 0,
+      "wall_seconds": 295.89,
+      "est_usd": 0.5252,
+      "gpu_only_usd": 0.4101,
+      "finished_utc": "2026-12-13T18:48:52.493661+00:00",
+      "job_type": "vllm_serve",
+      "job_name": "vllm_2026_merged",
+      "serve_mode": "merged"
+    },
+    {
+      "sandbox_id": "sb-GQXVBScBOA6Noej0pt3If0",
+      "app_name": "pasal-gemma-crossref-eval",
+      "provider": "Modal",
+      "gpu": "H200",
+      "cpus": 8,
+      "memory_gib": 128,
+      "image": "public.ecr.aws/whitecircle/halo:hopper-1.3.1",
+      "status": "completed",
+      "returncode": 0,
+      "wall_seconds": 2050.5,
+      "est_usd": 3.6396,
+      "gpu_only_usd": 2.842,
+      "finished_utc": "2026-12-13T19:09:37.793431+00:00",
+      "job_type": "eval",
+      "job_name": "ablation_2026_sft_stage1",
+      "splits": [
+        "test",
+        "reserve",
+        "firecrawl_live"
+      ],
+      "arms": [
+        "sft_stage1"
+      ]
+    },
+    {
+      "sandbox_id": "sb-PZd2t7BJ8kP9gFo4w55zi2",
+      "app_name": "pasal-gemma-crossref-eval",
+      "provider": "Modal",
+      "gpu": "H200",
+      "cpus": 8,
+      "memory_gib": 128,
+      "image": "public.ecr.aws/whitecircle/halo:hopper-1.3.1",
+      "status": "completed",
+      "returncode": 0,
+      "wall_seconds": 5242.86,
+      "est_usd": 9.3059,
+      "gpu_only_usd": 7.2666,
+      "finished_utc": "2026-12-13T20:02:24.525426+00:00",
+      "job_type": "eval",
+      "job_name": "matched_2026_base_vs_tuned",
+      "splits": [
+        "test",
+        "reserve",
+        "firecrawl_live"
+      ],
+      "arms": [
+        "base_zs",
+        "tuned"
+      ]
+    }
+  ]
+}

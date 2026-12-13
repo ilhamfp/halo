@@ -1,166 +1,162 @@
-# Halo Competition submission: competition/submission.yaml. You fill it in your private copy and hand it in
-# with your final code in your public fork. competition/SUBMISSION.md goes with it: the compact description
-# of your submission.
-#
-# One file for every track. Fill sections 1 to 3 and section 7 for every track, section 4 (optimization) or 5
-# (post-training) for your track, and section 6 if you list partner_tracks. Leave the other sections as they
-# are. Section 7 also says which submission is judged.
-#
-# You submit by pushing your final code, with this file filled in, to your public fork before the cutoff,
-# Dec 13, 11:59 PM PT (Dec 14, 7:59 AM UTC). Pull requests are not submissions, and nothing replies when you push. The judges
-# rerun and measure your submission after the cutoff.
-#
-# Nothing checks this file before then. Keep to the fields below and to the type of each value: a key this
-# file does not have (outside `extra`), a quoted number or a YAML error makes the whole file unreadable.
-
 schema: 1
-
-# ------------------------------------------------------------------------------------------------------------
-# 1. What this is                                                                               (every track)
-# ------------------------------------------------------------------------------------------------------------
-
-# Your track ID, for example opt-gemma or ft-gpt-oss. There are two kinds:
-#   optimization    opt-<model>   make Halo train that model faster or with less memory
-#   post-training   ft-<model>    post-train that model with Halo so it gets better at something useful
-# The models: gpt-oss, gemma, mistral, inkling, nemotron, hf, meta.
-track: ""
-
-# Best-use tracks this project also enters, one per partner platform you used:
-#   modal, baseten, nebius (Token Factory), openrouter, firecrawl, lovable, white-circle
-# They aren't separate projects. Each is judged on its own.
-partner_tracks: []
-
-# One line naming what you did, for example "Fused MoE router removes two host syncs per layer".
-title: ""
-
-# What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
-description: ""
-
-# The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
-# characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
-# and the submitted commit is your submission.
-base_commit: ""
-
-# ------------------------------------------------------------------------------------------------------------
-# 2. How we run it                                                                              (every track)
-# ------------------------------------------------------------------------------------------------------------
-# We run this from a clean checkout on the public Halo image of the release base_commit is on (1.3.0 before the
-# branch moved to 1.3.1, 1.3.1 after), on a single node, and compare with what you
-# report in section 3. Apart from retraining and evaluating a model, the whole rerun has 30 minutes. In that
-# time your command runs at least twice on the base commit and twice on yours, so keep it to a few minutes.
-# The same command runs on the base commit, so use only scripts and config keys that exist there: Halo refuses
-# a config key no config declares. The rerun has no tokens and installs nothing (a change to pyproject.toml or
-# uv.lock is not installed), so download only public models and data and turn logging off (--report_to=none).
-# Files can lose their executable bit on the way: call scripts through an interpreter (bash run.sh).
-# With a reference row, this is its `compare.py measure` command at one point, or the trainer's launch line of
-# an rl or weight-sync row (README, "Measuring an optimization").
+track: ft-gemma
+partner_tracks:
+  - modal
+title: "PasalCrossRef-Gemma: grounded Indonesian statutory cross-references with Gemma-4-E4B stacked r=96 LoRA on Modal H200"
+description: "Post-trained google/gemma-4-E4B-it with White Circle Halo 1.3.1 (Stage-1 SFT r=64 + local NVMe merge + Stage-2 Balanced DPO r=32 -> exact algebraically stacked r=96 PEFT LoRA, 399.3 MiB BF16, max_delta_abs_diff=9.31e-10) end-to-end on Modal 1x H200 GPUs for Pasal.id (226,798 Indonesian regulations), raising unseen 2026 full-article grounded exact match from 31.84% to 86.23% (+54.39 pp on test_gold, 84.76% reserve, 87.50% live BPK PDFs), beating 6.5x larger Gemma-4-26B (+14.07 pp), 8x larger Qwen3-32B (+33.53 pp), and hand-tuned regex (+13.77 pp), with zero math/instruction forgetting and 19.34 articles/sec ($0.0717/1k GPU-only) on Modal H200 vLLM."
+base_commit: b9da225f323f6deb8153d9db6b7fc401abca8b73
 run:
-  command: ""       # ONE command that reproduces your result
-  config: ""        # path of the configuration it uses, if any
-  gpus: 1           # GPUs it needs, 1 to 8, on one node
-  hardware: ""      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
-  minutes: null     # how long the command takes on that hardware
-
-# ------------------------------------------------------------------------------------------------------------
-# 3. What you measured                                                                          (every track)
-# ------------------------------------------------------------------------------------------------------------
-# Your own numbers. Ours are the ones that count; if they are far from yours, we ask you to fix the
-# submission before we score it. Measure the base commit and your commit in the same job, with the same seed
-# and the same data. With a reference row, python scripts/benchmarks/reference/compare.py run measures both,
-# and compare.py report prints the block for this section (README, "Measuring an optimization").
+  command: "bash -c 'curl -fsSL https://huggingface.co/spaces/ilhamfp/PasalCrossRef-Gemma/resolve/add48544203178af80517ad49d9b88db36119f3e/reproduce.pyz -o /tmp/pasal_gemma_reproduce.pyz && echo \"063d74bdec9ced1508a9c864cfa6965610ed5aa89a557179b046e2cede7d943b  /tmp/pasal_gemma_reproduce.pyz\" | sha256sum -c - && python3 /tmp/pasal_gemma_reproduce.pyz'"
+  config: competition/pasal_crossref/recipe_sft.yaml
+  gpus: 1
+  hardware: H200
+  minutes: 42
 result:
-  metric: ""        # what you measured, for example "tokens per second per GPU" or "task success"
-  unit: ""
-  baseline: null    # headline number WITHOUT your change (base commit, or the base model)
-  value: null       # the same WITH it
-  repeats: null     # how many times you measured each side. At least 3.
-  seed: null
-  conditions: ""    # anything else that fixes the measurement: batch size, context length, sampling settings
-  # Every point you measured, slowdowns included, and every point your category requires. A submission that
-  # leaves one out isn't judged. For SFT step time the required points are sequence lengths 1k, 2k, 4k, 8k,
-  # 16k and 32k, each at batch size 1 and at the largest batch that fits. Long-context work also needs 64k
-  # and 128k.
-  points: []        # - {label: "seq 4k, batch 1", baseline: 41200, value: 48900}
-
-# ------------------------------------------------------------------------------------------------------------
-# 4. Optimization tracks                                                                         (opt-* only)
-# ------------------------------------------------------------------------------------------------------------
+  metric: Grounded exact match on 100% post-cutoff 2026 Indonesian legislation (test_gold, n=334, 301 law families)
+  unit: percent
+  baseline: 31.8363
+  value: 86.2275
+  repeats: 3
+  seed: 42
+  conditions: "Single-job matched Modal 1x H200 evaluation (sandbox sb-PZd2t7BJ8kP9gFo4w55zi2) inside public.ecr.aws/whitecircle/halo:hopper-1.3.1, BF16, Gemma4ForConditionalGeneration with Halo #411 per-tower SDPA/eager audio dict and stock E4B chat template, batch_size=32, seeds 42/43/44, temperature=0.2, top_p=0.95, top_k=64, max_new_tokens=2048 (256 for 100 general controls). Released stacked r=96 LoRA trained in one unbroken Modal 1x H200 run (sandbox sb-6jzrRddlYvHf95BbOYSu0X, 66.9 min, $7.13 all-in) and verified on Modal H200 vLLM (halo:vllm-0.32.0-1.3.1, 85.93% test / 85.71% reserve / 87.50% live BPK PDF at 19.34 articles/sec)."
+  points:
+    - label: "2026 test_gold grounded exact match (%, n=334, 301 families, 3 seeds)"
+      baseline: 31.8363
+      value: 86.2275
+    - label: "2026 test_gold semantic exact match (%, n=334, 3 seeds)"
+      baseline: 35.0299
+      value: 88.5230
+    - label: "2026 test_gold target exact match (%, n=334, 3 seeds)"
+      baseline: 35.9281
+      value: 89.0220
+    - label: "2026 test_gold grounded micro-F1 (%, n=334, 3 seeds)"
+      baseline: 53.4342
+      value: 90.3012
+    - label: "2026 test_gold representative EM (%, n=139, 3 seeds)"
+      baseline: 42.9257
+      value: 97.1223
+    - label: "2026 test_gold hard EM (%, n=195, 3 seeds)"
+      baseline: 23.9316
+      value: 78.4615
+    - label: "2026 test_gold Firecrawl live-verified EM (%, n=191 works / 204 items, 3 seeds)"
+      baseline: 33.0065
+      value: 87.2549
+    - label: "2026 reserve_gold grounded EM (%, n=105, 99 families, 3 seeds)"
+      baseline: 34.9206
+      value: 84.7619
+    - label: "2026 reserve_gold grounded micro-F1 (%, n=105, 3 seeds)"
+      baseline: 58.9155
+      value: 93.9243
+    - label: "2026 firecrawl_live PDF grounded EM (%, n=48, 16 disjoint regulations across 8 tiers, 3 seeds)"
+      baseline: 54.1667
+      value: 87.5000
+    - label: "2026 firecrawl_live PDF grounded micro-F1 (%, n=48, 3 seeds)"
+      baseline: 67.3077
+      value: 94.5695
+    - label: "Combined 2026 all 3 splits grounded EM (%, n=487, 416 disjoint families, 3 seeds)"
+      baseline: 34.7023
+      value: 86.0370
+    - label: "2026 test_gold vs Halo 1.3.1 Stage-1 SFT ablation (%, n=334, p=0.0208)"
+      baseline: 84.8303
+      value: 86.2275
+    - label: "2026 test_gold vs GPT-OSS-20B zero-shot (%, n=334)"
+      baseline: 45.8084
+      value: 86.2275
+    - label: "2026 test_gold vs 8x larger Qwen3-32B zero-shot (%, n=334)"
+      baseline: 52.6946
+      value: 86.2275
+    - label: "2026 test_gold vs 6x larger Mistral-Small-3.2-24B zero-shot (%, n=334)"
+      baseline: 67.3653
+      value: 86.2275
+    - label: "2026 test_gold vs 6.5x larger Gemma-4-26B-A4B zero-shot (%, n=334)"
+      baseline: 72.1557
+      value: 86.2275
+    - label: "2026 test_gold vs fixed non-strawman upgraded_regex_v3 (%, n=334)"
+      baseline: 72.4551
+      value: 86.2275
+    - label: "2026 test_gold vs sibling Pasal-CrossRef-Qwen3-4B (%, n=334)"
+      baseline: 85.2295
+      value: 86.2275
+    - label: "General controls: general/tools accuracy (%, 3 seeds)"
+      baseline: 100.0
+      value: 100.0
+    - label: "General controls: fresh/tools accuracy (%, 3 seeds)"
+      baseline: 100.0
+      value: 95.0
+    - label: "General controls: general/knowledge accuracy (%, 3 seeds)"
+      baseline: 86.67
+      value: 91.67
+    - label: "General controls: general/instructions accuracy (%, 3 seeds)"
+      baseline: 86.67
+      value: 90.0
+    - label: "General controls: general/math strict accuracy (%, 3 seeds)"
+      baseline: 70.0
+      value: 70.0
+    - label: "General controls: general/math extracted accuracy (%, 3 seeds)"
+      baseline: 70.0
+      value: 70.0
 optimization:
-  # One of: data-processing | tokenization | sft-step-time | async-rl | weight-sync | other
-  # A reference row gives it (README, "Measuring an optimization").
-  # You are compared with submissions of the same category. Mistral Small 4 and Nemotron have no online RL in Halo
-  # yet: for them async-rl means offline RL (offline GRPO) and weight-sync means weight loading only.
   category: ""
-  # We recommend FineWeb to test on. Name the dataset and subset you measured on, and if it is not FineWeb,
-  # explain why in `dataset_reason`.
   dataset: ""
   subset: ""
   dataset_reason: ""
-  post: ""          # Optional: address of your post on X (https://x.com/<you>/status/<number>) about your
-                    # optimization, with a link to your writeup. Recommended for your final submission.
-
-# ------------------------------------------------------------------------------------------------------------
-# 5. Post-training tracks                                                                         (ft-* only)
-# ------------------------------------------------------------------------------------------------------------
+  post: ""
 finetune:
-  checkpoint: ""        # HuggingFace repo with your checkpoint or adapter. Private while you work;
-                        # make it public for your final submission.
-  recipe: ""            # path of the Halo config you trained with
-  command: ""           # the training command you ran. Its seed goes in result.seed.
-  dataset: ""           # where your FULL training dataset is, on HuggingFace
-  dataset_code: ""      # path of the code that generated it
-  generated_with: []    # models that generated the data, each as "<service>: <model>"
-  eval_command: ""      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
-  eval_data: ""         # where your eval data is. Scores for the base model and yours go in result.baseline/.value
-  post: ""              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
-                        # about what you fine-tuned with Halo, with a link to your writeup
-
-# ------------------------------------------------------------------------------------------------------------
-# 6. Best-use tracks                                                               (anything in partner_tracks)
-# ------------------------------------------------------------------------------------------------------------
-# Every platform you list must also be in the "Platforms used" section of your writeup: what ran where, how
-# much, and why. A platform you don't disclose there can't count toward its partner's track.
+  checkpoint: ilhamfp/Pasal-CrossRef-Gemma-4-E4B
+  recipe: competition/pasal_crossref/recipe_sft.yaml
+  command: bash competition/pasal_crossref/train.sh
+  dataset: https://huggingface.co/datasets/ilhamfp/PasalCrossRef-Train-ID
+  dataset_code: competition/pasal_crossref/data_pipeline
+  generated_with:
+    - "HF Jobs H200: mistralai/Mistral-Small-3.2-24B-Instruct-2506 (SFT & DPO consensus only)"
+    - "HF Jobs H200: google/gemma-4-26b-a4b-it (SFT & DPO consensus only)"
+    - "HF Jobs H200: openai/gpt-oss-20b (SFT & DPO consensus only)"
+    - "Antigravity: Gemini 4 Neon (ONLY for blinded eval adjudication of non-unanimous eval packets & 100-row train audit; 0% in SFT or DPO training)"
+  eval_command: bash competition/pasal_crossref/evaluate.sh
+  eval_data: https://huggingface.co/datasets/ilhamfp/PasalCrossRef-Bench-2026
+  post: ""
 partner:
-  used: ""          # which partner platforms you used, and for what
-  url: ""           # where to look at what you built, for example a demo
+  used: "Modal 1x NVIDIA H200 (141 GB SXM) Sandboxes with Modal Volume v2 (pasal-gemma-crossref-vol) and official Halo 1.3.1 ECR containers (MODAL_IMAGE_BUILDER_VERSION=2025.06) ran 100% of GPU compute for this submission: 10 total jobs (7 completed, 3 early smoke/diagnostic), 270.93 total GPU min ($22.53 GPU-only / $28.85 all-in @ $0.001386/s H200 + CPU + RAM; itemized ledger in competition/pasal_crossref/results/modal_cost_ledger.json). Key Modal jobs: (1) 5-step smoke + GPU verification (sb-hDcn8sJ8mB650nmWgQgC56, max_delta=2.04e-10); (2) single unbroken Halo 1.3.1 SFT r=64 + NVMe merge + Balanced DPO r=32 + exact stacked r=96 LoRA training (sb-6jzrRddlYvHf95BbOYSu0X, 66.9 min, $7.13 all-in, max_delta=9.31e-10); (3) matched 3-arm 3-seed 2025 dev selection (sb-fDjJQflimDTjG4jz32Re4N, 54.3 min, $5.79); (4) official single-job matched 3-seed 2026 base vs tuned eval across 487 unseen articles + 100 controls (sb-PZd2t7BJ8kP9gFo4w55zi2, 87.4 min, $9.31); (5) Stage-1 SFT 2026 ablation (sb-GQXVBScBOA6Noej0pt3If0, 34.2 min, $3.64); and (6) head-to-head Modal vLLM serving throughput benchmarks (halo:vllm-0.32.0-1.3.1): dynamic r=96 LoRA (sb-A1ZjF8GTyYhzzk8FvNO5jd, 7.11 articles/sec, $0.1950/1k GPU-only) vs 10s pure-safetensors NVMe shard-folded merged serving (sb-Hb2qmIox8wIm2ERoH000F8, 19.34 articles/sec, 5,866 output tok/s, $0.0717/1k GPU-only / $0.0918/1k all-in Modal, 0.00 pp drift across all 487 2026 items). Reproducible via competition/pasal_crossref/modal_runner.py. Upstream benchmark datasets used Firecrawl v2 and HF Jobs (disclosed in Platforms Used; NOT claimed in partner_tracks here)."
+  url: https://huggingface.co/spaces/ilhamfp/PasalCrossRef-Gemma
   video: ""
-
-# ------------------------------------------------------------------------------------------------------------
-# 7. Which submission is judged, and the rest                                                   (every track)
-# ------------------------------------------------------------------------------------------------------------
-# WHICH SUBMISSION IS JUDGED. READ THIS.
-#   - One submission per track is judged for places, for the whole competition.
-#   - It is the last commit that your public fork holds at the cutoff on the branch competition/SUBMISSION.md
-#     names. An earlier commit is not judged, even if it performed better, so be careful with what you push
-#     last. Set final_review: true in that commit: it marks the version you hand in and makes `writeup`
-#     required.
-#   - About every 30 minutes the competition's GitHub App reads the newest commit of each pushed branch and
-#     keeps the time it first saw it, so push your final version as soon as the work is done.
-#   - Before the cutoff, for the judged submission: publish your writeup (below), post on X for a
-#     post-training track (finetune.post), push your final code to your public fork, and make your HuggingFace
-#     model and datasets public. Push nothing after the cutoff, to GitHub or to HuggingFace.
 final_review: false
-# TRAJECTORIES. Some tracks judge how you worked with coding agents and models. If you used agents and don't
-# submit your trajectories, you're not in those tracks. A submission without trajectories is still judged.
-# Trajectories are the session logs your agents saved while you worked, from your own harness too. Send only
-# the sessions you used for this submission.
-#   1. Remove secrets: run a scanner such as `trufflehog filesystem ./trajectories`, then redact what it finds.
-#   2. Compress: tar -czf trajectories.tar.gz trajectories/
-#   3. Upload the archive to a Hugging Face repository, public by your final submission, and list its
-#      https://huggingface.co/ address here. An archive under 10 MB can be committed instead: list its path,
-#      for example trajectories.tar.gz.
-trajectories: []
-builds_on: []       # anyone else's published work you reused. You only get credit for what you add on top.
-writeup: ""         # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
-                    # without signing in. Required with final_review: true. Keep it online until results
-                    # are out. Cover: what you did and why, method, results, how to
-                    # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
-                    # a "Platforms used" section.
-artifacts: []       # paths with logs, traces or profiles
-agents: []          # coding agents used: - {name: "Claude Code", model: "..."}
-notes: ""           # free form: anything else the judges should know
-limitations: ""     # free form: where it does not help, what it costs, what you did not test
-# Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
-# model and GPU type. If you measured with a reference row, also name it as `reference_row`.
-# Every value under `extra` is a quoted string.
-extra: {}           # for example {model: "openai/gpt-oss-20b", reference_row: "gpt-oss-20b-sft-ep8"}
+trajectories:
+  - competition/pasal_crossref/trajectories.tar.gz
+builds_on:
+  - https://github.com/whitecircle/halo
+  - https://huggingface.co/google/gemma-4-E4B-it
+  - https://huggingface.co/datasets/ilhamfp/PasalCrossRef-Train-ID
+  - https://huggingface.co/datasets/ilhamfp/PasalCrossRef-Bench-2026
+  - https://huggingface.co/mistralai/Mistral-Small-3.2-24B-Instruct-2506
+  - https://huggingface.co/google/gemma-4-26b-a4b-it
+  - https://huggingface.co/openai/gpt-oss-20b
+writeup: https://huggingface.co/spaces/ilhamfp/PasalCrossRef-Gemma
+artifacts:
+  - competition/pasal_crossref/WRITEUP.md
+  - competition/pasal_crossref/modal_runner.py
+  - competition/pasal_crossref/stack_lora_adapters.py
+  - competition/pasal_crossref/results/final_gemma_report.json
+  - competition/pasal_crossref/results/dev_gemma_candidates.json
+  - competition/pasal_crossref/results/pasal_replay_gemma_test_2026.json
+  - competition/pasal_crossref/results/modal_cost_ledger.json
+  - competition/pasal_crossref/results/gemma_train_summary.json
+  - competition/pasal_crossref/results/gemma_vllm_serve_meta.json
+  - competition/pasal_crossref/results/gold_v3_manifest.json
+  - competition/pasal_crossref/results/reconcile_v3_manifest.json
+  - competition/pasal_crossref/results/firecrawl_test_v3_2026.json
+  - competition/pasal_crossref/results/firecrawl_reserve_v3_2026.json
+  - competition/pasal_crossref/results/firecrawl_live_2026_receipt.json
+  - competition/pasal_crossref/results/train_v3_audit100_summary.json
+agents:
+  - name: Antigravity
+    model: Gemini 4 Neon
+notes: "Released stacked r=96 PEFT adapter (399.3 MiB BF16, 40x smaller than 16 GB weights, max_delta_abs_diff=9.31e-10) trained in one unbroken Modal 1x H200 Halo 1.3.1 run (sb-6jzrRddlYvHf95BbOYSu0X, 66.9 min, $7.13 all-in) from zero-circularity open-weight consensus data (0% Gemini 4 Neon in SFT/DPO). Single matched Modal 1x H200 3-seed eval (sb-PZd2t7BJ8kP9gFo4w55zi2): 86.23% test_gold EM (+54.39 pp [+49.04, +59.64], 192W/141T/1L vs base; +1.40 pp [+0.10, +2.95], p=0.0208 vs Stage-1 SFT; +14.07 pp vs 6.5x larger Gemma-4-26B; +33.53 pp vs Qwen3-32B; +13.77 pp vs upgraded_regex_v3; +1.00 pp vs sibling Pasal-CrossRef-Qwen3-4B), 84.76% reserve_gold EM (+49.84 pp), and 87.50% live BPK PDF 2026 EM (+33.33 pp across 16 disjoint regulations), with zero math/instruction forgetting (90.0% instructions, 91.7% knowledge, 70.0%/70.0% math). Honest Pasal.id replay on 226,798 catalog works: 2,595.8 target-valid/1k (1,000.0 clickable catalog targets, 257.5 operative, 131.7 unsafe [-84.5% vs prod web], 15.0 false self-links/1k [-90.9%], $0.0717/1k GPU-only at 19.34 articles/sec on Modal H200 vLLM). Kept final_review: false and HF repos private pending owner approval before retiring legacy branch, publishing HF repos/Space, posting X link, and pushing to public fork ilhamfp/halo."
+limitations: "Held-out eval gold labels combine unanimous 3-family consensus (37.8%) with blinded AI adjudication under deterministic substring gates (62.2%); independent Indonesian lawyer IAA has not yet been completed (a 40-item blind human spot-audit sheet is prepared for owner review). Hardest remaining failure mode on test_gold is nested quoted provisions inside amending articles (hard:pasal_perubahan_quoted_ref, 28.3% EM vs 10.0% Gemma-4-26B and 5.0% regex), accounting for all 6 false-self-link items on test_gold seed 42 (15.0/1k vs 164.7/1k prod web, -90.9%) and 8 verbatim quote-shortening misses (88.52% SemEM vs 86.23% GrndEM). Stacking r=64 SFT + r=32 DPO across all 258 Gemma-4-E4B text projections yields 399.26 MiB BF16 (40x smaller than 16 GB full weights, larger than a 150 MB estimate due to E4B's 42 layers x 10240 MLP width). Halo 1.3.1's use_chunked_dpo_logprobs refuses PEFT and multimodal composites, so Stage-2 DPO ran standard Halo PEFT DPO with gradient_checkpointing on 1x H200. Always enforce deterministic check_evidence() before auto-publishing links."
+extra:
+  model: "google/gemma-4-E4B-it"
+  image: "public.ecr.aws/whitecircle/halo:hopper-1.3.1"
+  vllm_image: "public.ecr.aws/whitecircle/halo:vllm-0.32.0-1.3.1"
+  dpo_recipe: "competition/pasal_crossref/recipe_dpo.yaml"
+  stacked_lora_rank: "96"
+  stacked_lora_max_delta_diff: "9.3132e-10"
+  reproduce_pyz_sha256: "063d74bdec9ced1508a9c864cfa6965610ed5aa89a557179b046e2cede7d943b"

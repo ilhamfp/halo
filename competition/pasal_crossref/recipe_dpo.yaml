@@ -1,0 +1,55 @@
+# Halo 1.3.1 Stage-2 Balanced DPO LoRA recipe for Pasal-CrossRef-Gemma-4-E4B (ft-gemma + modal track)
+# Runs on locally merged Stage-1 SFT checkpoint on 1x H200 inside public.ecr.aws/whitecircle/halo:hopper-1.3.1
+#
+# Notes:
+# - Uses stock E4B chat template (force_chat_template: false, chat_template unset).
+# - attn_implementation: sdpa (Halo 1.3.1 #411 audio tower eager + sdpa_flex_sliding on text).
+# - use_peft: true (implicit reference model via adapter disable). Note: Halo 1.3.1's
+#   use_chunked_dpo_logprobs refuses PEFT and multimodal composites (chunked_dpo.py),
+#   so we run standard Halo PEFT DPO with gradient_checkpointing: true, bs=1 on 1x H200 (141 GB),
+#   matching official examples/preference/gemma4/dpo-gemma4-26b-a4b-tulu3-prefmix-ep.yaml.
+
+model_name_or_path: /tmp/pasal-crossref/sft_merged
+attn_implementation: sdpa
+output_dir: /tmp/pasal-crossref/dpo_ckpt
+seed: 42
+
+# --- Tokens & stock E4B chat template ---
+force_chat_template: false
+pad_token: "<pad>"
+
+# --- Dataset (690 zero-skew ref-count-balanced <=2024 pairs: 140 recall / 410 equal / 140 precision) ---
+dataset:
+  - /tmp/pasal-crossref/dpo_pairs_v3.jsonl
+max_length: 4096
+eval_strategy: "no"
+
+# --- DPO Hyperparameters ---
+beta: 0.1
+loss_type: sigmoid
+
+# --- LoRA (rank 32, exact same language_model modules as Stage-1 for algebraic r=64+32=96 stacking) ---
+use_peft: true
+lora_r: 32
+lora_alpha: 64
+lora_dropout: 0.0
+lora_target_modules: '.*language_model\.layers\.\d+\.(self_attn\.(q_proj|k_proj|v_proj|o_proj)|mlp\.(gate_proj|up_proj|down_proj))'
+
+# --- Training ---
+num_train_epochs: 1.0
+per_device_train_batch_size: 1
+gradient_accumulation_steps: 8
+gradient_checkpointing: true
+gradient_checkpointing_kwargs:
+  use_reentrant: false
+learning_rate: 4.0e-06
+lr_scheduler_type: cosine
+warmup_steps: 10
+weight_decay: 0.01
+logging_steps: 5
+logging_first_step: true
+save_strategy: epoch
+save_total_limit: 1
+save_only_model: true
+report_to: none
+dataloader_num_workers: 2
