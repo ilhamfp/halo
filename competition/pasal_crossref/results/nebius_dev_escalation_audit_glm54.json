@@ -1,0 +1,148 @@
+{
+  "verifier": "zai-org/GLM-5.4",
+  "policy": "pasal_perubahan_or_gate_fail",
+  "seed": 42,
+  "splits": {
+    "dev": {
+      "n_items": 212,
+      "policy": "pasal_perubahan_or_gate_fail",
+      "local_only": {
+        "n": 212,
+        "n_families": 196,
+        "raw_json_valid_pct": 100.0,
+        "parsed_json_valid_pct": 100.0,
+        "grounded_exact_pct": 82.5472,
+        "semantic_exact_pct": 83.9623,
+        "target_exact_pct": 87.7358,
+        "norel_noiss_exact_pct": 90.0943,
+        "ext_work_exact_pct": 98.5849,
+        "positive_grounded_exact_pct": 79.096,
+        "negative_exact_pct": 100.0,
+        "grounded_prf": {
+          "precision": 89.4097,
+          "recall": 89.4097,
+          "f1": 89.4097
+        },
+        "semantic_prf": {
+          "precision": 90.2778,
+          "recall": 90.2778,
+          "f1": 90.2778
+        },
+        "target_prf": {
+          "precision": 92.6957,
+          "recall": 92.6957,
+          "f1": 92.6957
+        },
+        "ext_work_prf": {
+          "precision": 98.6301,
+          "recall": 98.9691,
+          "f1": 98.7993
+        },
+        "evidence_pass_pct": 97.5945,
+        "false_self_links": 3,
+        "gate_failure_counts": {
+          "year_not_in_evidence": 6,
+          "evidence_not_in_text": 6,
+          "number_not_in_evidence": 4,
+          "pasal_not_in_evidence": 2
+        }
+      },
+      "nebius_verifier_only": {
+        "n": 212,
+        "n_families": 196,
+        "raw_json_valid_pct": 99.5283,
+        "parsed_json_valid_pct": 99.5283,
+        "grounded_exact_pct": 89.6226,
+        "semantic_exact_pct": 91.5094,
+        "target_exact_pct": 91.5094,
+        "norel_noiss_exact_pct": 92.4528,
+        "ext_work_exact_pct": 98.1132,
+        "positive_grounded_exact_pct": 87.5706,
+        "negative_exact_pct": 100.0,
+        "grounded_prf": {
+          "precision": 94.6494,
+          "recall": 89.0625,
+          "f1": 91.771
+        },
+        "semantic_prf": {
+          "precision": 95.5556,
+          "recall": 89.5833,
+          "f1": 92.4731
+        },
+        "target_prf": {
+          "precision": 95.5473,
+          "recall": 89.5652,
+          "f1": 92.4596
+        },
+        "ext_work_prf": {
+          "precision": 98.2877,
+          "recall": 98.6254,
+          "f1": 98.4563
+        },
+        "evidence_pass_pct": 98.9916,
+        "false_self_links": 0,
+        "gate_failure_counts": {
+          "ayat_not_in_evidence": 3,
+          "evidence_not_in_text": 2,
+          "pasal_not_in_evidence": 1
+        }
+      },
+      "selective_escalation": {
+        "n": 212,
+        "n_families": 196,
+        "raw_json_valid_pct": 100.0,
+        "parsed_json_valid_pct": 100.0,
+        "grounded_exact_pct": 86.7925,
+        "semantic_exact_pct": 87.2642,
+        "target_exact_pct": 88.2075,
+        "norel_noiss_exact_pct": 91.0377,
+        "ext_work_exact_pct": 99.5283,
+        "positive_grounded_exact_pct": 84.1808,
+        "negative_exact_pct": 100.0,
+        "grounded_prf": {
+          "precision": 93.5662,
+          "recall": 88.3681,
+          "f1": 90.8929
+        },
+        "semantic_prf": {
+          "precision": 93.75,
+          "recall": 88.5417,
+          "f1": 91.0714
+        },
+        "target_prf": {
+          "precision": 94.4751,
+          "recall": 89.2174,
+          "f1": 91.771
+        },
+        "ext_work_prf": {
+          "precision": 99.3103,
+          "recall": 98.9691,
+          "f1": 99.1394
+        },
+        "evidence_pass_pct": 99.8185,
+        "false_self_links": 0,
+        "gate_failure_counts": {
+          "evidence_not_in_text": 1
+        }
+      },
+      "escalation_stats": {
+        "n_escalated": 31,
+        "escalated_pct": 14.62,
+        "local_retained_pct": 85.38,
+        "wins": 12,
+        "losses": 3,
+        "ties": 16,
+        "delta_em_pp": 4.25
+      },
+      "disagreement_audit": {
+        "agree_count": 170,
+        "agree_pct": 80.19,
+        "agree_exact_match_pct": 97.06,
+        "disagree_count": 42,
+        "local_total_errors": 37,
+        "errors_caught_by_disagreement": 32,
+        "error_capture_recall_pct": 86.49
+      }
+    }
+  }
+}

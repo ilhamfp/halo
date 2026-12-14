@@ -1,0 +1,81 @@
+{
+  "provider": "Nebius Token Factory",
+  "base_url": "https://api.tokenfactory.us-north1.nebius.com/v1/",
+  "model": "zai-org/GLM-5.4",
+  "enable_thinking": false,
+  "temperature": 0.0,
+  "total_requests": 699,
+  "http_200_count": 699,
+  "error_count": 0,
+  "total_retries": 0,
+  "prompt_tokens": 2126061,
+  "completion_tokens": 237300,
+  "total_tokens": 2363361,
+  "wall_seconds": 431.02,
+  "latency_p50_s": 3.65,
+  "latency_p95_s": 12.092,
+  "estimated_usd": 1.419,
+  "pricing_assumption_usd_per_1m": {
+    "input": 0.5,
+    "output": 1.5
+  },
+  "sample_request_ids": [
+    "6f8d9583693446b790d8ebd03134294a",
+    "f0045b6998f040bb8cf4e77b6ecf571d",
+    "11051cb2ce9e4e6280670744f98b9f76",
+    "f767ff0f1239459bb503e7e3ebed5758",
+    "d3f000f38ca3482a8e1c480ec358fc30",
+    "1affaf6ac39c4eccbf55c86b75b2e6ed",
+    "18ce96d7732144f6ab5ce86231e251d6",
+    "52019b9ba7c247338aa208279a346258",
+    "e949cc6112c14be398742e24cc58a491",
+    "f3f22e57f31b4cf7b01e84cb0fcf7660"
+  ],
+  "splits_summary": {
+    "dev": {
+      "n": 212,
+      "raw_json_valid_pct": 99.5283,
+      "grounded_exact_pct": 89.6226,
+      "semantic_exact_pct": 91.5094,
+      "target_exact_pct": 91.5094,
+      "grounded_f1_pct": 91.771,
+      "hard_em_pct": 85.3448,
+      "rep_em_pct": 94.7917,
+      "false_self_links": 0
+    },
+    "test": {
+      "n": 334,
+      "raw_json_valid_pct": 100.0,
+      "grounded_exact_pct": 89.8204,
+      "semantic_exact_pct": 92.515,
+      "target_exact_pct": 92.8144,
+      "grounded_f1_pct": 93.5161,
+      "hard_em_pct": 86.6667,
+      "rep_em_pct": 94.2446,
+      "false_self_links": 0
+    },
+    "reserve": {
+      "n": 105,
+      "raw_json_valid_pct": 100.0,
+      "grounded_exact_pct": 87.619,
+      "semantic_exact_pct": 89.5238,
+      "target_exact_pct": 90.4762,
+      "grounded_f1_pct": 94.8485,
+      "hard_em_pct": 80.0,
+      "rep_em_pct": 96.0,
+      "false_self_links": 0
+    },
+    "firecrawl_live": {
+      "n": 48,
+      "raw_json_valid_pct": 97.9167,
+      "grounded_exact_pct": 91.6667,
+      "semantic_exact_pct": 93.75,
+      "target_exact_pct": 93.75,
+      "grounded_f1_pct": 95.4357,
+      "hard_em_pct": 91.6667,
+      "rep_em_pct": null,
+      "false_self_links": 0
+    }
+  },
+  "wall_seconds_note": "Sum of 2 live batches (382 items in 238.6s + 317 items in 192.42s)"
+}

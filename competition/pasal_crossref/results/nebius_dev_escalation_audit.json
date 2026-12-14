@@ -1,0 +1,150 @@
+{
+  "verifier": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+  "policy": "pasal_perubahan_or_gate_fail",
+  "seed": 42,
+  "splits": {
+    "dev": {
+      "n_items": 212,
+      "policy": "pasal_perubahan_or_gate_fail",
+      "local_only": {
+        "n": 212,
+        "n_families": 196,
+        "raw_json_valid_pct": 100.0,
+        "parsed_json_valid_pct": 100.0,
+        "grounded_exact_pct": 82.5472,
+        "semantic_exact_pct": 83.9623,
+        "target_exact_pct": 87.7358,
+        "norel_noiss_exact_pct": 90.0943,
+        "ext_work_exact_pct": 98.5849,
+        "positive_grounded_exact_pct": 79.096,
+        "negative_exact_pct": 100.0,
+        "grounded_prf": {
+          "precision": 89.4097,
+          "recall": 89.4097,
+          "f1": 89.4097
+        },
+        "semantic_prf": {
+          "precision": 90.2778,
+          "recall": 90.2778,
+          "f1": 90.2778
+        },
+        "target_prf": {
+          "precision": 92.6957,
+          "recall": 92.6957,
+          "f1": 92.6957
+        },
+        "ext_work_prf": {
+          "precision": 98.6301,
+          "recall": 98.9691,
+          "f1": 98.7993
+        },
+        "evidence_pass_pct": 97.5945,
+        "false_self_links": 3,
+        "gate_failure_counts": {
+          "year_not_in_evidence": 6,
+          "evidence_not_in_text": 6,
+          "number_not_in_evidence": 4,
+          "pasal_not_in_evidence": 2
+        }
+      },
+      "nebius_verifier_only": {
+        "n": 212,
+        "n_families": 196,
+        "raw_json_valid_pct": 100.0,
+        "parsed_json_valid_pct": 100.0,
+        "grounded_exact_pct": 83.9623,
+        "semantic_exact_pct": 85.8491,
+        "target_exact_pct": 87.7358,
+        "norel_noiss_exact_pct": 88.6792,
+        "ext_work_exact_pct": 99.5283,
+        "positive_grounded_exact_pct": 80.791,
+        "negative_exact_pct": 100.0,
+        "grounded_prf": {
+          "precision": 93.1579,
+          "recall": 92.1875,
+          "f1": 92.6702
+        },
+        "semantic_prf": {
+          "precision": 94.3662,
+          "recall": 93.0556,
+          "f1": 93.7063
+        },
+        "target_prf": {
+          "precision": 95.0442,
+          "recall": 93.3913,
+          "f1": 94.2105
+        },
+        "ext_work_prf": {
+          "precision": 99.6575,
+          "recall": 100.0,
+          "f1": 99.8285
+        },
+        "evidence_pass_pct": 98.3051,
+        "false_self_links": 0,
+        "gate_failure_counts": {
+          "ayat_not_in_evidence": 8,
+          "year_not_in_evidence": 1,
+          "evidence_not_in_text": 1,
+          "pasal_not_in_evidence": 1
+        }
+      },
+      "selective_escalation": {
+        "n": 212,
+        "n_families": 196,
+        "raw_json_valid_pct": 100.0,
+        "parsed_json_valid_pct": 100.0,
+        "grounded_exact_pct": 85.8491,
+        "semantic_exact_pct": 86.3208,
+        "target_exact_pct": 88.6792,
+        "norel_noiss_exact_pct": 91.0377,
+        "ext_work_exact_pct": 99.0566,
+        "positive_grounded_exact_pct": 83.0508,
+        "negative_exact_pct": 100.0,
+        "grounded_prf": {
+          "precision": 93.9394,
+          "recall": 91.4931,
+          "f1": 92.7001
+        },
+        "semantic_prf": {
+          "precision": 94.1176,
+          "recall": 91.6667,
+          "f1": 92.876
+        },
+        "target_prf": {
+          "precision": 95.3405,
+          "recall": 92.5217,
+          "f1": 93.91
+        },
+        "ext_work_prf": {
+          "precision": 98.9691,
+          "recall": 98.9691,
+          "f1": 98.9691
+        },
+        "evidence_pass_pct": 99.6575,
+        "false_self_links": 0,
+        "gate_failure_counts": {
+          "year_not_in_evidence": 1,
+          "evidence_not_in_text": 1
+        }
+      },
+      "escalation_stats": {
+        "n_escalated": 31,
+        "escalated_pct": 14.62,
+        "local_retained_pct": 85.38,
+        "wins": 8,
+        "losses": 1,
+        "ties": 22,
+        "delta_em_pp": 3.3
+      },
+      "disagreement_audit": {
+        "agree_count": 166,
+        "agree_pct": 78.3,
+        "agree_exact_match_pct": 95.78,
+        "disagree_count": 46,
+        "local_total_errors": 37,
+        "errors_caught_by_disagreement": 30,
+        "error_capture_recall_pct": 81.08
+      }
+    }
+  }
+}
