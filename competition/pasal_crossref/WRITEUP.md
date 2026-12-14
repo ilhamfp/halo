@@ -28,7 +28,7 @@ In this workstream (`ft-mistral` + `openrouter`), we post-trained **`mistralai/M
 ## 1. The Real Production Problem & Frozen Zero-Leakage V3 Benchmark
 
 Our task maps `(parent_regulation_metadata, article_text)` to a strict JSON object `{ "citations": [...] }` where every predicted link carries:
-- `relation`: `merujuk` (references), `mengubah` (amends), `mencabut` (repeals), `mengubah_sebagian` (partially amends), `mencabut_sebagian` (partially repeals), plus `scope` (`keseluruhan` / `sebagian` / `null`);
+- `relation`: `merujuk` (references), `dasar_hukum` (legal basis / *Mengingat*), `mengubah` (amends), `mencabut` (repeals), `menyatakan_tidak_berlaku` (declares invalid), plus `scope` (`total` / `partial` / `null`);
 - `target_kind`: `self` (internal provision) or `external` (external statute), with normalized `instrument_type`, `number`, `year`, `issuer_region`, `pasal`, `ayat`, `huruf`, `angka`;
 - `evidence`: an **exact verbatim substring quote** copied from the input article text, enforced by a deterministic verification gate (`scorer.py`) that checks substring membership, presence of cited numbers/years/articles inside the quote, and legal-hierarchy validity before publishing.
 
