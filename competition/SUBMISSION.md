@@ -64,7 +64,7 @@ Using **White Circle Halo 1.3.1**, we fine-tuned **`mistralai/Ministral-3-14B-In
 
 ```bash
 # Single-command SHA-256 verified reproduction on 1x H200 inside public.ecr.aws/whitecircle/halo:hopper-1.3.1 (~32 min)
-bash -c 'curl -fsSL https://huggingface.co/spaces/ilhamfp/PasalCrossRef-Ministral/resolve/93737b970bde8e978b8511c22a589e9c6c42083c/reproduce.pyz -o /tmp/pasal_reproduce.pyz && echo "268abc55cb0f4127b6c7cd9772a24b7f0395bbcde41e6bd8d4133f84b5b0bc54  /tmp/pasal_reproduce.pyz" | sha256sum -c - && python3 /tmp/pasal_reproduce.pyz'
+bash -c 'curl -fsSL https://huggingface.co/spaces/ilhamfp/PasalCrossRef-Ministral/resolve/3373de8d595114eb66066236e4b80e7c1b8456f6/reproduce.pyz -o /tmp/pasal_reproduce.pyz && echo "268abc55cb0f4127b6c7cd9772a24b7f0395bbcde41e6bd8d4133f84b5b0bc54  /tmp/pasal_reproduce.pyz" | sha256sum -c - && python3 /tmp/pasal_reproduce.pyz'
 
 # Or run full training (~115 min), 3-seed eval, and OpenRouter Frontier audit from branch pasal-mistral-crossref:
 bash competition/pasal_crossref/train.sh
