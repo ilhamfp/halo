@@ -1,0 +1,133 @@
+{
+  "zero_adjudicator_circularity": true,
+  "train_annotators": [
+    "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
+    "google/gemma-4-26b-a4b-it",
+    "openai/gpt-oss-20b"
+  ],
+  "split_reconciliation_stats": {
+    "train": {
+      "A_gate_fail": 1869,
+      "B_clean": 8539,
+      "C_parse_fail": 2365,
+      "rule6_pp_AB": 15,
+      "A_clean": 8049,
+      "train_unresolved": 2518,
+      "B_gate_fail": 1373,
+      "C_gate_fail": 874,
+      "C_clean": 6761,
+      "majority_BC": 680,
+      "rule6_pp_AC": 8,
+      "majority_AB": 1536,
+      "rule6_pp_ABC": 8,
+      "B_parse_fail": 88,
+      "majority_AC": 354,
+      "triple_consensus": 4876,
+      "A_parse_fail": 82,
+      "train_omission_dropped": 5
+    },
+    "dev": {
+      "A_clean": 159,
+      "B_clean": 177,
+      "C_clean": 129,
+      "eval_triple_consensus": 89,
+      "C_parse_fail": 81,
+      "eval_needs_blinded_adj": 134,
+      "A_gate_fail": 60,
+      "B_gate_fail": 41,
+      "A_parse_fail": 4,
+      "B_parse_fail": 5,
+      "C_gate_fail": 13
+    },
+    "test": {
+      "A_clean": 255,
+      "B_clean": 279,
+      "C_parse_fail": 127,
+      "eval_needs_blinded_adj": 211,
+      "C_gate_fail": 28,
+      "C_clean": 187,
+      "eval_triple_consensus": 131,
+      "A_gate_fail": 82,
+      "B_gate_fail": 59,
+      "A_parse_fail": 5,
+      "B_parse_fail": 4
+    },
+    "reserve": {
+      "A_clean": 85,
+      "B_clean": 94,
+      "C_parse_fail": 40,
+      "eval_needs_blinded_adj": 61,
+      "C_clean": 59,
+      "eval_triple_consensus": 45,
+      "A_gate_fail": 19,
+      "C_gate_fail": 7,
+      "A_parse_fail": 2,
+      "B_parse_fail": 2,
+      "B_gate_fail": 10
+    },
+    "firecrawl_live": {
+      "A_parse_fail": 58,
+      "B_parse_fail": 58,
+      "C_parse_fail": 58,
+      "eval_needs_blinded_adj": 58
+    }
+  },
+  "train_v3_legal_n": 7477,
+  "train_v3_strata": {
+    "train_hard:pasal_perubahan_quoted_ref": 18,
+    "train_hard:pasal_perubahan": 86,
+    "train_hard:tidak_berlaku_only": 177,
+    "train_hard:operative_repeal": 454,
+    "train_hard:savings_clause": 165,
+    "train_hard:coord_list": 394,
+    "train_hard:range": 35,
+    "train_hard:amend_chain": 364,
+    "train_hard:mengingat": 266,
+    "train_hard:generic_deleg": 449,
+    "representative": 5069
+  },
+  "train_v3_sections": {
+    "pasal_perubahan": 104,
+    "ketentuan_penutup": 1019,
+    "batang_tubuh": 5761,
+    "mengingat": 593
+  },
+  "sft_builds": [
+    {
+      "file": "train_v3_2k.jsonl",
+      "n_legal": 2000,
+      "n_preserve": 150,
+      "n_total": 2183,
+      "sha256": "2bdc9178b3d922c6a44a176f2470a417c9be351ea0c66abc0756aa03271f807c"
+    },
+    {
+      "file": "train_v3_5k.jsonl",
+      "n_legal": 5000,
+      "n_preserve": 375,
+      "n_total": 5455,
+      "sha256": "665f32bb82921b2de5e4b03379211c793299a773dfd253674ab2dd38a6c4f407"
+    },
+    {
+      "file": "train_v3_full.jsonl",
+      "n_legal": 7477,
+      "n_preserve": 420,
+      "n_total": 8021,
+      "sha256": "0389116b3c82dfb17205e915bc5498cb604c98596f6de4be09aead995b3e23d3"
+    }
+  ],
+  "dpo_n_pairs": 690,
+  "dpo_pair_types": {
+    "2of3_vs_dissenter": 630,
+    "coord_quote_contiguity": 47,
+    "rule6_pp_rebind": 13
+  },
+  "dpo_ref_delta_balance": {
+    "chosen_more": 140,
+    "equal": 410,
+    "chosen_fewer": 140,
+    "mean_ref_delta": 0.029
+  },
+  "dpo_mean_chosen_chars": 572.5,
+  "dpo_mean_rejected_chars": 588.6,
+  "dpo_sha256": "5a1216baa1e1dc62765928500d9ef2bf645296ea12350f1c006b6b2427628aa4"
+}

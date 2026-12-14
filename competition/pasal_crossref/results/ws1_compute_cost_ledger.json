@@ -1,0 +1,157 @@
+{
+  "stage3_grpo_hf_jobs": {
+    "provider": "Hugging Face Jobs (1x H200)",
+    "halo_images": [
+      "public.ecr.aws/whitecircle/halo:vllm-0.32.0-1.3.1",
+      "public.ecr.aws/whitecircle/halo:hopper-1.3.1"
+    ],
+    "completed_jobs": 10,
+    "canceled_jobs": 1,
+    "completed_gpu_minutes": 183.95,
+    "total_gpu_minutes_incl_canceled": 200.95,
+    "estimated_usd_at_4_50_hr": 15.07,
+    "jobs": [
+      {
+        "job_name": "ws1_grpo_rollouts_k8_v1",
+        "job_id": "6b1ec1ca83f78225c4a2c728",
+        "url": "https://huggingface.co/jobs/ilhamfp/6b1ec1ca83f78225c4a2c728",
+        "flavor": "h200",
+        "stage": "COMPLETED",
+        "measured_gpu_seconds": 648.9
+      },
+      {
+        "job_name": "ws1_grpo_rollouts_k8_v2_t10",
+        "job_id": "6b1ec4e3cc12545d6566d054",
+        "url": "https://huggingface.co/jobs/ilhamfp/6b1ec4e3cc12545d6566d054",
+        "flavor": "h200",
+        "stage": "COMPLETED",
+        "measured_gpu_seconds": 417.5
+      },
+      {
+        "job_name": "ws1_grpo_run1_kl005_lr4e6",
+        "job_id": "6b1ec76583f78225c4a2ccb5",
+        "url": "https://huggingface.co/jobs/ilhamfp/6b1ec76583f78225c4a2ccb5",
+        "flavor": "h200",
+        "stage": "COMPLETED",
+        "measured_gpu_seconds": 1221.4
+      },
+      {
+        "job_name": "ws1_dev_gate_run1",
+        "job_id": "6b1eccf7cc12545d6566d785",
+        "url": "https://huggingface.co/jobs/ilhamfp/6b1eccf7cc12545d6566d785",
+        "flavor": "h200",
+        "stage": "COMPLETED",
+        "measured_gpu_seconds": 1688.7
+      },
+      {
+        "job_name": "ws1_grpo_rollouts_k8_v3_clean_t115",
+        "job_id": "6b1ed46dcc12545d6566dbfd",
+        "url": "https://huggingface.co/jobs/ilhamfp/6b1ed46dcc12545d6566dbfd",
+        "flavor": "h200",
+        "stage": "COMPLETED",
+        "measured_gpu_seconds": 422.8
+      },
+      {
+        "job_name": "ws1_grpo_run2_clean_kl003_lr2e5_ep2",
+        "job_id": "6b1ed6b4cc12545d6566dd53",
+        "url": "https://huggingface.co/jobs/ilhamfp/6b1ed6b4cc12545d6566dd53",
+        "flavor": "h200",
+        "stage": "COMPLETED",
+        "measured_gpu_seconds": 2596.8
+      },
+      {
+        "job_name": "ws1_dev_gate_run2",
+        "job_id": "6b1ee1f283f78225c4a2e57e",
+        "url": "https://huggingface.co/jobs/ilhamfp/6b1ee1f283f78225c4a2e57e",
+        "flavor": "h200",
+        "stage": "COMPLETED",
+        "measured_gpu_seconds": 924.0
+      },
+      {
+        "job_name": "ws1_grpo_run3_clean_kl005_lr15e5_ep15",
+        "job_id": "6b1ee62883f78225c4a2e8e7",
+        "url": "https://huggingface.co/jobs/ilhamfp/6b1ee62883f78225c4a2e8e7",
+        "flavor": "h200",
+        "stage": "COMPLETED",
+        "measured_gpu_seconds": 1932.1
+      },
+      {
+        "job_name": "ws1_dev_gate_run3",
+        "job_id": "6b1eeececc12545d6566f022",
+        "url": "https://huggingface.co/jobs/ilhamfp/6b1eeececc12545d6566f022",
+        "flavor": "h200",
+        "stage": "COMPLETED",
+        "measured_gpu_seconds": 1004.9
+      },
+      {
+        "job_name": "ws1_vllm_serve_grpo_487",
+        "job_id": "6b1ef332cc12545d6566f8ad",
+        "url": "https://huggingface.co/jobs/ilhamfp/6b1ef332cc12545d6566f8ad",
+        "flavor": "h200",
+        "stage": "COMPLETED",
+        "measured_gpu_seconds": 179.9
+      },
+      {
+        "job_name": "ws1_final_2026_matched_131",
+        "job_id": "6b1ef32ccc12545d6566f89b",
+        "url": "https://huggingface.co/jobs/ilhamfp/6b1ef32ccc12545d6566f89b",
+        "flavor": "h200",
+        "stage": "CANCELED_HF_BUDGET",
+        "measured_gpu_seconds": 1020.0,
+        "note": "Canceled after ~17 min when HF Jobs pre-paid credit ran out; matched 3-seed eval completed on Modal 1x H200 inside the exact same Halo 1.3.1 image."
+      }
+    ]
+  },
+  "stage3_final_2026_matched_eval_modal": {
+    "provider": "Modal (1x H200, NOT claimed in partner_tracks)",
+    "halo_image": "public.ecr.aws/whitecircle/halo:hopper-1.3.1",
+    "reason": "Completed final matched 3-seed 2026 evaluation across base_zs, stage2_dpo, and stage3_grpo (9 parallel per-seed H200 sandboxes) after HF Jobs pre-paid credits depleted.",
+    "n_sandboxes": 9,
+    "total_gpu_minutes": 123.83,
+    "estimated_usd": 12.7981,
+    "prior_terminated_single_sandbox_est_usd": 2.07,
+    "sandbox_ids": [
+      "sb-TPKIGTfLhx6Zk12irChjzA",
+      "sb-w2vlw1HqHJ9L9QI2vsTIyk",
+      "sb-FNmQOfYiy1eIHXleEqjZgR",
+      "sb-5m0iQDsylXKyzImWNNblEt",
+      "sb-KdBtOupxInXv15Ahbkgn0c",
+      "sb-lUnVgprUGhJULsb66Yucnj",
+      "sb-wSwY9027dtzViitFvwaWkJ",
+      "sb-aT3HEmkfaXaDmN60BeqdB8",
+      "sb-B6AfTfyfJl9GS9e9qqUYAN"
+    ]
+  },
+  "inherited_v3_sft_dpo_hf_jobs": {
+    "completed_jobs": 28,
+    "completed_gpu_minutes": 693.5,
+    "estimated_usd_at_4_50_hr": 52.02,
+    "ledger_file": "results/v3_hf_jobs_cost_ledger.json"
+  },
+  "firecrawl_v2_partner": {
+    "total_credits": 762,
+    "live_pdf_2026_harvest_credits": 202,
+    "live_url_verification_credits": 560
+  },
+  "whitecircle_partner": {
+    "region": "us",
+    "checklist_policies_created": 5,
+    "training_unique_completions_scored": 1066,
+    "training_events_sent": 3198,
+    "smoke_test_events_sent": 6,
+    "dev_audit_events_sent": 1908,
+    "total_events_sent": 9120,
+    "promo_credit_pool_usd": 499.93,
+    "test_2026_audit_events_sent": 4008,
+    "total_completions_evaluated": 3040,
+    "live_billing_api_receipt": {
+      "from": "2026-11-15",
+      "to": "2026-12-14",
+      "message_count_billed": 3059,
+      "message_cost_micros": 0,
+      "total_cost_micros": 0,
+      "total_cost_usd": 0.0,
+      "note": "White Circle competition promo tier / credit pool ($499.93 available); total_cost_micros=0 reflects promotional coverage."
+    }
+  }
+}

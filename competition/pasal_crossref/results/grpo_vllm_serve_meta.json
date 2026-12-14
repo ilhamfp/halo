@@ -1,0 +1,15 @@
+{
+  "job_name": "ws1_vllm_serve_grpo_487",
+  "model_id": "ilhamfp/Pasal-CrossRef-Qwen3-4B-GRPO",
+  "guided_json": false,
+  "seeds": [
+    42
+  ],
+  "n_prompts": 487,
+  "n_outputs": 487,
+  "load_seconds": 152.72,
+  "gen_seconds": 27.15,
+  "items_per_sec": 17.94,
+  "total_in_tokens": 1509196,
+  "total_out_tokens": 160511
+}

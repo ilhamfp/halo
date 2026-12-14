@@ -1,0 +1,15 @@
+{
+  "job_name": "v3_vllm_serve_495",
+  "model_id": "ilhamfp/Pasal-CrossRef-Qwen3-4B",
+  "guided_json": false,
+  "seeds": [
+    42
+  ],
+  "n_prompts": 495,
+  "n_outputs": 495,
+  "load_seconds": 138.23,
+  "gen_seconds": 27.49,
+  "items_per_sec": 18.01,
+  "total_in_tokens": 1533572,
+  "total_out_tokens": 162697
+}

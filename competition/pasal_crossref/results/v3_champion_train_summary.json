@@ -1,0 +1,21 @@
+{
+  "job_name": "v3_champion_clean",
+  "target_model_repo": "ilhamfp/Pasal-CrossRef-Qwen3-4B",
+  "run_dpo": true,
+  "sft_seconds": 2101.8,
+  "dpo_seconds": 780.8,
+  "total_seconds": 3280.2,
+  "sft_adapter_sha256": "15ccf4ea2a1471a30a3e4c2e8d9b943c6ada28c032d0882dc8372907de6518f7",
+  "dpo_adapter_sha256": "6831a81df7b4902b9e651e641ae8efdd536eee82203acae1e97bae72c41a05db",
+  "reload_probe_logits_head": [
+    3.42188,
+    5.8125,
+    0.43555,
+    1.39844,
+    0.25,
+    2.45312,
+    4.28125,
+    5.65625
+  ],
+  "reload_verified": true
+}

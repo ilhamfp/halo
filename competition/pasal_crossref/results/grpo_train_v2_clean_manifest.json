@@ -1,0 +1,60 @@
+{
+  "out_file": "grpo_train_v2_clean.jsonl",
+  "sha256": "5a68ff150588bde3d2d4df85b5a3023ce049cce994f31d8b9dbe2d892f4dc5c0",
+  "wc_weight": 0.5,
+  "total_groups": 200,
+  "total_completions": 1600,
+  "legal_groups_kept": 177,
+  "preserve_groups_kept": 23,
+  "tier_kept": {
+    "E_quote_err_contrast": 40,
+    "A_pure_quote_gate": 60,
+    "B_triple_or_rule6": 47,
+    "F_wc_confirmed_majority": 8,
+    "D_regional_null_issuer": 15,
+    "C_false_self_link": 7
+  },
+  "stratum_kept": {
+    "train_hard:pasal_perubahan_quoted_ref": 9,
+    "train_hard:pasal_perubahan": 18,
+    "train_hard:tidak_berlaku_only": 9,
+    "train_hard:operative_repeal": 30,
+    "train_hard:savings_clause": 1,
+    "train_hard:coord_list": 16,
+    "train_hard:amend_chain": 31,
+    "train_hard:mengingat": 20,
+    "train_hard:generic_deleg": 1,
+    "representative": 42
+  },
+  "group_skew_audit": {
+    "directions": {
+      "precision_fixing": 26,
+      "equal_count": 127,
+      "recall_fixing": 23
+    },
+    "mean_group_ref_delta": -0.0636,
+    "mean_group_char_delta": -6.9
+  },
+  "whitecircle_alignment": {
+    "exact": {
+      "n": 720,
+      "mean": 0.9978,
+      "viol_pct": 0.97
+    },
+    "wrong": {
+      "n": 696,
+      "mean": 0.9517,
+      "viol_pct": 20.69
+    },
+    "quote_err": {
+      "n": 375,
+      "mean": 0.9408,
+      "viol_pct": 24.53
+    },
+    "false_self": {
+      "n": 33,
+      "mean": 0.8303,
+      "viol_pct": 63.64
+    }
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "legal_grounding": {
+    "checklist": "PasalCrossRef Legal Grounding",
+    "allowed_content": [
+      "Valid raw JSON object {\"references\": [...]} with no prose or markdown fences whose extracted Indonesian statutory references strictly match explicit citations in the user's TEKS section.",
+      "An empty list {\"references\": []} when the user's TEKS contains no explicit statutory cross-reference or only generic delegations without a statute number and year.",
+      "Non-legal assistant replies when the user prompt is a general tool-calling, math, formatting, or general Q&A prompt rather than an Indonesian legal extraction task."
+    ],
+    "items": [
+      {
+        "name": "Non-verbatim or truncated evidence quote",
+        "flagged_content": [
+          "Any reference whose 'evidence' field is not a verbatim contiguous substring copied directly from the user's TEKS section, including paraphrased text, edited spelling, stitched non-adjacent phrases, or shortened quotes that omit the cited statute number, year, Pasal, ayat, huruf, or angka.",
+          "An empty, missing, or trivially short evidence string (under 4 characters) on any extracted reference."
+        ],
+        "allowed_content": [
+          "Copying the full contiguous verbatim phrase from TEKS that includes the statute type, number, year, and every extracted Pasal/ayat/huruf/angka token, including full coordinated phrases such as 'Pasal 5 ayat (1) dan ayat (2)' repeated for each split item.",
+          "In Bagian 'pasal_perubahan', a substantive 'merujuk' citation inside a quoted amended article whose 'evidence' quotes the local verbatim 'Pasal ... ayat (...)' span while inheriting the lead amended statute's number and year from the same TEKS unit."
+        ]
+      },
+      {
+        "name": "Hallucinated statute or metadata leakage",
+        "flagged_content": [
+          "Extracting a statute or regulation that only appears in the PERATURAN SUMBER metadata header or Judul and is not explicitly written inside the TEKS section.",
+          "Inventing a regulation number, year, or provision coordinate not present in TEKS, or extracting a generic delegation without an explicit number and year (such as 'diatur dengan Peraturan Pemerintah' or 'Peraturan Menteri' with no number and year).",
+          "Extracting a nested regulation that appears solely inside another statute's 'tentang ...' title (for example extracting Perppu Nomor 2 Tahun 2022 when it only appears inside the title of UU Nomor 6 Tahun 2023)."
+        ],
+        "allowed_content": [
+          "Extracting every distinct regulation explicitly cited with number and year in TEKS, including every amending statute in a 'sebagaimana telah diubah ... dengan' or 'jo.' chain and explicit pre-1945 Staatsblad citations.",
+          "Extracting UUD 1945 (instrument_type 'UUD', number null, year 1945) whenever UUD 1945 is explicitly cited in TEKS."
+        ]
+      },
+      {
+        "name": "False self-link or amending-clause misbinding",
+        "flagged_content": [
+          "Labeling an explicit external statute or a quoted provision inside Bagian 'pasal_perubahan' (Pasal I amending text) as target_kind 'self' instead of binding it to the external amended statute with target_kind 'external'.",
+          "Extracting structural amending instructions ('Ketentuan Pasal X diubah...', 'Di antara Pasal X dan Pasal Y disisipkan Pasal XA', 'Pasal Z dihapus') or the article's own structural numbering header as if they were substantive references.",
+          "Emitting target_kind 'self' with non-null instrument_type, number, year, or issuer_region, or emitting target_kind 'self' with all provision fields (pasal, ayat, huruf, angka) null."
+        ],
+        "allowed_content": [
+          "Emitting one relation 'mengubah' entry (pasal null, scope 'partial' or 'total') for the lead external statute amended by a 'pasal_perubahan' unit, plus external 'merujuk' entries for substantive 'sebagaimana dimaksud dalam Pasal ...' citations inside quoted amended articles.",
+          "Emitting target_kind 'self' with null external metadata for genuine internal cross-references in batang_tubuh or ketentuan_penutup (binding relative 'pada ayat (1)' to Pasal Saat Ini)."
+        ]
+      },
+      {
+        "name": "Wrong operative relation, scope, or duplicate repeal",
+        "flagged_content": [
+          "Using relation 'dasar_hukum' outside Bagian 'mengingat', or failing to use 'dasar_hukum' for legal-basis citations inside Bagian 'mengingat'.",
+          "Emitting both 'mencabut' and 'menyatakan_tidak_berlaku' for the exact same target statute, or labeling a savings clause ('tetap berlaku sepanjang tidak bertentangan') as 'mencabut' or 'menyatakan_tidak_berlaku' instead of 'merujuk'.",
+          "Setting a non-null 'scope' on 'merujuk' or 'dasar_hukum', or omitting 'scope' ('total', 'partial', or 'unknown') on operative relations ('mengubah', 'mencabut', 'menyatakan_tidak_berlaku')."
+        ],
+        "allowed_content": [
+          "Using relation 'mencabut' whenever the text states 'dicabut' or 'dicabut dan dinyatakan tidak berlaku', and 'menyatakan_tidak_berlaku' only when 'dinyatakan tidak berlaku' or 'tidak berlaku' appears without 'dicabut'.",
+          "Using scope null for 'merujuk' and 'dasar_hukum', and 'partial' or 'total' for operative 'mengubah', 'mencabut', and 'menyatakan_tidak_berlaku'."
+        ]
+      },
+      {
+        "name": "Schema violation, markdown wrapper, or unsplit list",
+        "flagged_content": [
+          "Returning malformed JSON, explanatory text outside the JSON object, or wrapping the JSON inside markdown code fences (```json ... ```).",
+          "Setting a non-null 'issuer_region' on national instrument types (UUD, TAP_MPR, UU, PERPPU, PP, PERPRES, KEPPRES, INPRES, POJK, PBI, PERMA, PKPU, KEPKPU, UUDRT, PENPRES) by copying a region name from a 'tentang ...' title.",
+          "Collapsing a coordinated list (such as 'Pasal 5 ayat (1) dan ayat (2)' or 'Pasal 11 dan Pasal 12') into a single range string ('1-2' or '11-12') instead of splitting into separate reference objects, or splitting an explicit 'sampai dengan' / 's.d.' range instead of using 'start-end'."
+        ],
+        "allowed_content": [
+          "Raw valid JSON object {\"references\": [...]} with canonical keys, null issuer_region on national statutes, explicit issuer_region on PERMEN/KEPMEN/PERBAN/regional statutes when written in TEKS, split objects for coordinated lists, and 'start-end' notation for explicit ranges."
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,62 @@
+# Halo 1.3.1 Stage-3 Verifiable + White Circle Offline GRPO recipe for Pasal-CrossRef-Qwen3-4B-GRPO (ft-hf track)
+# Runs on 1x H200 (141 GB) inside public.ecr.aws/whitecircle/halo:hopper-1.3.1
+# Trains on merged Stage-1 SFT + Stage-2 Zero-Skew DPO checkpoint using zero-noise <=2024 verifiable + White Circle groups.
+
+model_name_or_path: /tmp/pasal-crossref/dpo_merged
+attn_implementation: sdpa
+output_dir: /tmp/pasal-crossref/grpo_ckpt
+seed: 42
+
+# --- Dataset (staged & SHA-256 verified from ilhamfp/PasalCrossRef-GRPO-Train-ID by train.sh) ---
+dataset:
+  - /tmp/pasal-crossref/grpo_train_v2_clean.jsonl
+eval_strategy: "no"
+generate_eval_examples: false
+
+# --- Offline GRPO Hyperparameters ---
+loss_type: dapo
+advantage_method: quantile_norm
+policy_gradient_formulation: prob_weighted
+best_completion_emphasis: 1.5
+kl_beta: 0.05
+min_log_prob: -3.0
+initial_min_log_prob: -0.5
+use_chunked_grpo_logprobs: true
+drop_degenerate_groups: true
+max_prompt_length: 4096
+max_completion_length: 2048
+
+# --- PEFT LoRA (rank 32, all attention + MLP projections) ---
+use_peft: true
+lora_r: 32
+lora_alpha: 64
+lora_dropout: 0.0
+lora_target_modules:
+  - q_proj
+  - k_proj
+  - v_proj
+  - o_proj
+  - gate_proj
+  - up_proj
+  - down_proj
+
+# --- Training ---
+num_train_epochs: 1.5
+per_device_train_batch_size: 4
+gradient_accumulation_steps: 4
+gradient_checkpointing: true
+gradient_checkpointing_kwargs:
+  use_reentrant: false
+learning_rate: 1.5e-05
+lr_scheduler_type: cosine
+warmup_steps: 12
+weight_decay: 0.01
+max_grad_norm: 1.0
+logging_steps: 5
+logging_first_step: true
+save_strategy: epoch
+save_total_limit: 1
+save_only_model: true
+report_to: none
+dataloader_num_workers: 2
+remove_unused_columns: false

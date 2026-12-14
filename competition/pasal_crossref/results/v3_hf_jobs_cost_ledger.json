@@ -1,0 +1,268 @@
+{
+  "provider": "Hugging Face Jobs (1x H200)",
+  "n_jobs_logged": 28,
+  "completed_jobs": 28,
+  "total_completed_gpu_minutes": 693.5,
+  "estimated_hf_jobs_usd_at_4_50_hr": 52.02,
+  "firecrawl_v2_credits_estimated": {
+    "zero_db_live_2026_harvest_18_laws": 202,
+    "live_url_verification_413_laws_test_and_reserve": 560,
+    "total_v3_firecrawl_credits": 762
+  },
+  "modal_v3_spend_usd": 0.0,
+  "note_modal_prior_v1_v2": "Earlier V1/V2 exploratory iterations used Modal (28 H100/H200 runs, ~$34.78) before V3 migrated 100% of annotation, training, evaluation, and vLLM serving to HF Jobs 1x H200; Modal is NOT claimed in partner_tracks (reserved for the separate Gemma+Modal submission).",
+  "jobs": [
+    {
+      "job_name": "v3_ann_gemma4_26b",
+      "job_id": "6b1e4f58cc12545d656654b5",
+      "url": "https://huggingface.co/jobs/ilhamfp/6b1e4f58cc12545d656654b5",
+      "flavor": "h200",
+      "stage": "COMPLETED",
+      "wall_seconds": 1045.2,
+      "measured_gpu_seconds": 1045.2
+    },
+    {
+      "job_name": "v3_ann_gptoss20b",
+      "job_id": "6b1e4f5d83f78225c4a23b22",
+      "url": "https://huggingface.co/jobs/ilhamfp/6b1e4f5d83f78225c4a23b22",
+      "flavor": "h200",
+      "stage": "COMPLETED",
+      "wall_seconds": 976.0,
+      "measured_gpu_seconds": 976.0
+    },
+    {
+      "job_name": "v3_ann_mistral24b",
+      "job_id": "6b1e4f3683f78225c4a23b1e",
+      "url": "https://huggingface.co/jobs/ilhamfp/6b1e4f3683f78225c4a23b1e",
+      "flavor": "h200",
+      "stage": "COMPLETED",
+      "wall_seconds": 1249.2,
+      "measured_gpu_seconds": 1249.2
+    },
+    {
+      "job_name": "v3_eval_base_guided_json",
+      "job_id": "6b1e5410cc12545d65665651",
+      "url": "https://huggingface.co/jobs/ilhamfp/6b1e5410cc12545d65665651",
+      "flavor": "h200",
+      "stage": "COMPLETED",
+      "wall_seconds": 245.9,
+      "measured_gpu_seconds": 245.9
+    },
+    {
+      "job_name": "v3_eval_qwen3_32b",
+      "job_id": "6b1e540ccc12545d6566564f",
+      "url": "https://huggingface.co/jobs/ilhamfp/6b1e540ccc12545d6566564f",
+      "flavor": "h200",
+      "stage": "COMPLETED",
+      "wall_seconds": 380.7,
+      "measured_gpu_seconds": 380.7
+    },
+    {
+      "job_name": "v3_fclive_gemma4_26b",
+      "job_id": "6b1e5404cc12545d6566564c",
+      "url": "https://huggingface.co/jobs/ilhamfp/6b1e5404cc12545d6566564c",
+      "flavor": "h200",
+      "stage": "COMPLETED",
+      "wall_seconds": 301.8,
+      "measured_gpu_seconds": 301.8
+    },
+    {
+      "job_name": "v3_fclive_gptoss20b",
+      "job_id": "6b1e540783f78225c4a23dd3",
+      "url": "https://huggingface.co/jobs/ilhamfp/6b1e540783f78225c4a23dd3",
+      "flavor": "h200",
+      "stage": "COMPLETED",
+      "wall_seconds": 154.5,
+      "measured_gpu_seconds": 154.5
+    },
+    {
+      "job_name": "v3_fclive_mistral24b",
+      "job_id": "6b1e5401cc12545d65665648",
+      "url": "https://huggingface.co/jobs/ilhamfp/6b1e5401cc12545d65665648",
+      "flavor": "h200",
+      "stage": "COMPLETED",
+      "wall_seconds": 441.7,
+      "measured_gpu_seconds": 441.7
+    },
+    {
+      "job_name": "v3_eval_base_fs4_2026",
+      "job_id": "6b1e577f83f78225c4a2401b",
+      "url": "https://huggingface.co/jobs/ilhamfp/6b1e577f83f78225c4a2401b",
+      "flavor": "h200",
+      "stage": "COMPLETED",
+      "wall_seconds": 2767.1,
+      "measured_gpu_seconds": 2767.1
+    },
+    {
+      "job_name": "v3_eval_dev_5k",
+      "job_id": "6b1e60f483f78225c4a24df0",
+      "url": "https://huggingface.co/jobs/ilhamfp/6b1e60f483f78225c4a24df0",
+      "flavor": "h200",
+      "stage": "COMPLETED",
+      "wall_seconds": 930.1,
+      "measured_gpu_seconds": 930.1
+    },
+    {
+      "job_name": "v3_eval_dev_base_and_2k",
+      "job_id": "6b1e5d69cc12545d65665f1e",
+      "url": "https://huggingface.co/jobs/ilhamfp/6b1e5d69cc12545d65665f1e",
+      "flavor": "h200",
+      "stage": "COMPLETED",
+      "wall_seconds": 2014.3,
+      "measured_gpu_seconds": 2014.3
+    },
+    {
+      "job_name": "v3_eval_dev_full_r3",
+      "job_id": "6b1e63f983f78225c4a2526f",
+      "url": "https://huggingface.co/jobs/ilhamfp/6b1e63f983f78225c4a2526f",
+      "flavor": "h200",
+      "stage": "COMPLETED",
+      "wall_seconds": 940.7,
+      "measured_gpu_seconds": 940.7
+    },
+    {
+      "job_name": "v3_eval_dev_full_dpo",
+      "job_id": "6b1e6761cc12545d65666e65",
+      "url": "https://huggingface.co/jobs/ilhamfp/6b1e6761cc12545d65666e65",
+      "flavor": "h200",
+      "stage": "COMPLETED",
+      "wall_seconds": 1027.4,
+      "measured_gpu_seconds": 1027.4
+    },
+    {
+      "job_name": "v3b_eval_dev_5k_dpo_bal_r2",
+      "job_id": "6b1e716dcc12545d65667cb7",
+      "url": "https://huggingface.co/jobs/ilhamfp/6b1e716dcc12545d65667cb7",
+      "flavor": "h200",
+      "stage": "COMPLETED",
+      "wall_seconds": 1045.8,
+      "measured_gpu_seconds": 1045.8
+    },
+    {
+      "job_name": "v3b_eval_dev_full_dpo",
+      "job_id": "6b1e7e57cc12545d65668a3c",
+      "url": "https://huggingface.co/jobs/ilhamfp/6b1e7e57cc12545d65668a3c",
+      "flavor": "h200",
+      "stage": "COMPLETED",
+      "wall_seconds": 860.0,
+      "measured_gpu_seconds": 860.0
+    },
+    {
+      "job_name": "v3b_eval_dev_full_lr1e4_dpo",
+      "job_id": "6b1e8362cc12545d6566903e",
+      "url": "https://huggingface.co/jobs/ilhamfp/6b1e8362cc12545d6566903e",
+      "flavor": "h200",
+      "stage": "COMPLETED",
+      "wall_seconds": 901.9,
+      "measured_gpu_seconds": 901.9
+    },
+    {
+      "job_name": "v3b_eval_dev_full_sft",
+      "job_id": "6b1e7bc1cc12545d6566876e",
+      "url": "https://huggingface.co/jobs/ilhamfp/6b1e7bc1cc12545d6566876e",
+      "flavor": "h200",
+      "stage": "COMPLETED",
+      "wall_seconds": 835.6,
+      "measured_gpu_seconds": 835.6
+    },
+    {
+      "job_name": "v3_eval_2026_matched_champion",
+      "job_id": "6b1e955c83f78225c4a294bc",
+      "url": "https://huggingface.co/jobs/ilhamfp/6b1e955c83f78225c4a294bc",
+      "flavor": "h200",
+      "stage": "COMPLETED",
+      "wall_seconds": 3879.7,
+      "measured_gpu_seconds": 3879.7
+    },
+    {
+      "job_name": "v3_eval_2026_sft_stage1",
+      "job_id": "6b1e956783f78225c4a294c7",
+      "url": "https://huggingface.co/jobs/ilhamfp/6b1e956783f78225c4a294c7",
+      "flavor": "h200",
+      "stage": "COMPLETED",
+      "wall_seconds": 1851.5,
+      "measured_gpu_seconds": 1851.5
+    },
+    {
+      "job_name": "v3_vllm_serve_495",
+      "job_id": "6b1e9595cc12545d6566a36c",
+      "url": "https://huggingface.co/jobs/ilhamfp/6b1e9595cc12545d6566a36c",
+      "flavor": "h200",
+      "stage": "COMPLETED",
+      "wall_seconds": 165.7,
+      "measured_gpu_seconds": 165.7
+    },
+    {
+      "job_name": "v3_champion_clean",
+      "job_id": "6b1e874983f78225c4a28390",
+      "url": "https://huggingface.co/jobs/ilhamfp/6b1e874983f78225c4a28390",
+      "flavor": "h200",
+      "stage": "COMPLETED",
+      "wall_seconds": 3280.2,
+      "measured_gpu_seconds": 3280.2
+    },
+    {
+      "job_name": "v3_sft_2k",
+      "job_id": "6b1e553c83f78225c4a23e97",
+      "url": "https://huggingface.co/jobs/ilhamfp/6b1e553c83f78225c4a23e97",
+      "flavor": "h200",
+      "stage": "COMPLETED",
+      "wall_seconds": 949.9,
+      "measured_gpu_seconds": 949.9
+    },
+    {
+      "job_name": "v3_sft_5k",
+      "job_id": "6b1e554383f78225c4a23e9b",
+      "url": "https://huggingface.co/jobs/ilhamfp/6b1e554383f78225c4a23e9b",
+      "flavor": "h200",
+      "stage": "COMPLETED",
+      "wall_seconds": 2185.1,
+      "measured_gpu_seconds": 2185.1
+    },
+    {
+      "job_name": "v3_sft_full",
+      "job_id": "6b1e5549cc12545d656656d9",
+      "url": "https://huggingface.co/jobs/ilhamfp/6b1e5549cc12545d656656d9",
+      "flavor": "h200",
+      "stage": "COMPLETED",
+      "wall_seconds": 3142.0,
+      "measured_gpu_seconds": 3142.0
+    },
+    {
+      "job_name": "v3_sft_full_dpo",
+      "job_id": "6b1e5552cc12545d656656de",
+      "url": "https://huggingface.co/jobs/ilhamfp/6b1e5552cc12545d656656de",
+      "flavor": "h200",
+      "stage": "COMPLETED",
+      "wall_seconds": 4244.4,
+      "measured_gpu_seconds": 4244.4
+    },
+    {
+      "job_name": "v3b_5k_dpo_bal",
+      "job_id": "6b1e6cc5cc12545d6566776b",
+      "url": "https://huggingface.co/jobs/ilhamfp/6b1e6cc5cc12545d6566776b",
+      "flavor": "h200",
+      "stage": "COMPLETED",
+      "wall_seconds": 846.4,
+      "measured_gpu_seconds": 846.4
+    },
+    {
+      "job_name": "v3b_full_dpo_bal_r4",
+      "job_id": "6b1e6d94cc12545d6566787e",
+      "url": "https://huggingface.co/jobs/ilhamfp/6b1e6d94cc12545d6566787e",
+      "flavor": "h200",
+      "stage": "COMPLETED",
+      "wall_seconds": 4095.9,
+      "measured_gpu_seconds": 4095.9
+    },
+    {
+      "job_name": "v3b_full_lr1e4_dpo_bal",
+      "job_id": "6b1e7f55cc12545d65668b41",
+      "url": "https://huggingface.co/jobs/ilhamfp/6b1e7f55cc12545d65668b41",
+      "flavor": "h200",
+      "stage": "COMPLETED",
+      "wall_seconds": 854.2,
+      "measured_gpu_seconds": 854.2
+    }
+  ]
+}

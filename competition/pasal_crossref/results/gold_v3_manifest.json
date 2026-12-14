@@ -1,0 +1,119 @@
+{
+  "splits": {
+    "dev": {
+      "file": "dev_gold_v3.jsonl",
+      "n": 212,
+      "works": 199,
+      "families": 196,
+      "excluded_ocr": 11,
+      "total_refs": 576,
+      "operative_refs": 63,
+      "relations": {
+        "merujuk": 302,
+        "mencabut": 38,
+        "dasar_hukum": 211,
+        "mengubah": 25
+      },
+      "sections": {
+        "ketentuan_penutup": 48,
+        "batang_tubuh": 109,
+        "mengingat": 30,
+        "pasal_perubahan": 25
+      },
+      "label_sources": {
+        "triple_consensus": 78,
+        "blinded_adj:custom": 41,
+        "blinded_adj:pick_cand": 93
+      },
+      "intact_pp_with_quoted_pasal_refs": 11,
+      "sha256": "3d476fdd58b693d9c38ff84f9e9d3af7b796268a5499cf9d85511cea0bf8ae09"
+    },
+    "test": {
+      "file": "test_gold_v3.jsonl",
+      "n": 334,
+      "works": 305,
+      "families": 301,
+      "excluded_ocr": 8,
+      "total_refs": 961,
+      "operative_refs": 94,
+      "relations": {
+        "dasar_hukum": 356,
+        "merujuk": 511,
+        "mengubah": 36,
+        "mencabut": 56,
+        "menyatakan_tidak_berlaku": 2
+      },
+      "sections": {
+        "mengingat": 48,
+        "batang_tubuh": 173,
+        "ketentuan_penutup": 78,
+        "pasal_perubahan": 35
+      },
+      "label_sources": {
+        "blinded_adj:pick_cand": 155,
+        "triple_consensus": 118,
+        "blinded_adj:custom": 61
+      },
+      "intact_pp_with_quoted_pasal_refs": 19,
+      "sha256": "9f4f0b3f054212b8c705a8d5a2e3d3e8d11727e1fccf45518ec680dbdf52e794"
+    },
+    "reserve": {
+      "file": "reserve_gold_v3.jsonl",
+      "n": 105,
+      "works": 100,
+      "families": 99,
+      "excluded_ocr": 1,
+      "total_refs": 336,
+      "operative_refs": 23,
+      "relations": {
+        "dasar_hukum": 137,
+        "merujuk": 176,
+        "mengubah": 10,
+        "mencabut": 13
+      },
+      "sections": {
+        "mengingat": 19,
+        "batang_tubuh": 60,
+        "ketentuan_penutup": 16,
+        "pasal_perubahan": 10
+      },
+      "label_sources": {
+        "blinded_adj:pick_cand": 51,
+        "triple_consensus": 41,
+        "blinded_adj:custom": 13
+      },
+      "intact_pp_with_quoted_pasal_refs": 6,
+      "sha256": "ff087c565fe5f793152d6e3371e9f390f7ad44821e374b880022941d154991d3"
+    },
+    "firecrawl_live": {
+      "file": "firecrawl_live_2026_gold_v3.jsonl",
+      "n": 56,
+      "works": 18,
+      "families": 18,
+      "excluded_ocr": 2,
+      "total_refs": 139,
+      "operative_refs": 4,
+      "relations": {
+        "dasar_hukum": 76,
+        "merujuk": 59,
+        "mengubah": 3,
+        "mencabut": 1
+      },
+      "sections": {
+        "mengingat": 12,
+        "ketentuan_penutup": 9,
+        "batang_tubuh": 32,
+        "pasal_perubahan": 3
+      },
+      "label_sources": {
+        "triple_consensus": 28,
+        "blinded_adj:pick_cand": 20,
+        "blinded_adj:custom": 8
+      },
+      "intact_pp_with_quoted_pasal_refs": 2,
+      "sha256": "685b24d8e90255d0564c1a4df5279641ec500ea545cab3b53bbb58324b9fc096"
+    }
+  },
+  "zero_adjudicator_circularity": true,
+  "zero_overlap_verified": true
+}
