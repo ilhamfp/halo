@@ -119,7 +119,7 @@ finetune:
     - "Antigravity: Gemini 4 Neon (ONLY for blinded eval adjudication of non-unanimous eval packets & 100-row train audit; 0% in SFT or DPO training)"
   eval_command: bash competition/pasal_crossref/evaluate.sh
   eval_data: https://huggingface.co/datasets/ilhamfp/PasalCrossRef-Bench-2026
-  post: ""
+  post: "https://x.com/ilhamfputra/status/2132339178637811716"
 partner:
   used: "No partner tracks claimed in ft-meta. Compute disclosure: 100% of ft-meta GPU compute ran on Modal 1x NVIDIA H200 (141 GiB SXM) Sandboxes inside official White Circle Halo 1.3.1 containers (public.ecr.aws/whitecircle/halo:hopper-1.3.1; 5 jobs, 361.45 GPU min, ~$38.49 all-in; itemized ledger in competition/pasal_crossref/results/meta_compute_ledger.json). Upstream frozen benchmark datasets (PasalCrossRef-Train-ID, PasalCrossRef-Bench-2026) used HF Jobs and Firecrawl v2."
   url: https://huggingface.co/spaces/ilhamfp/PasalCrossRef-Muse
