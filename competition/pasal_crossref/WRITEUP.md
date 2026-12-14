@@ -12,7 +12,7 @@
 
 ## 1. Motivation & Production Problem on Pasal.id
 
-We operate **[Pasal.id](https://pasal.id)**, a public Indonesian legal search platform indexing **228,681 regulations** across national legislation (`UU`, `PP`, `Perpres`, `Permen`, `POJK`, `PBI`) and regional ordinances (`Perda`, `Pergub`, `Perbup`, `Perwali`). Indonesian statutory clauses continuously cite definitions (`merujuk`), declare statutory authority (`dasar_hukum`), partially amend older articles (`mengubah`), or repeal prior regulations (`mencabut` / `menyatakan_tidak_berlaku`).
+We operate **[Pasal.id](https://pasal.id)**, a live Indonesian legal platform serving **tens of thousands of daily visitors** across **228,681 public regulations** across national legislation (`UU`, `PP`, `Perpres`, `Permen`, `POJK`, `PBI`) and regional ordinances (`Perda`, `Pergub`, `Perbup`, `Perwali`). Indonesian statutory clauses continuously cite definitions (`merujuk`), declare statutory authority (`dasar_hukum`), partially amend older articles (`mengubah`), or repeal prior regulations (`mencabut` / `menyatakan_tidak_berlaku`).
 
 Pasal.id's legacy regex linkers break systematically on real legislative prose:
 - `extract_citations.py` (legacy batch extractor): **16.17%** full-article exact match and **0.88%** grounded micro-F1 on unseen 2026 statutes.

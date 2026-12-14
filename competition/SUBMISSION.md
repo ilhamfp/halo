@@ -14,6 +14,8 @@
 
 ## Judge Executive Brief: Why `ft-meta` Wins
 
+Built for **[Pasal.id](https://pasal.id)**, a live Indonesian legal platform serving **tens of thousands of daily visitors** across **228,681 public regulations**. Every day, lawyers, compliance teams, and citizens click statutory links between provisions; legacy regex broke `165` self-links per `1,000` articles and missed **every** repeal or amendment (`0` detected). Post-training turns `Muse-Glimmer-30B` into our highest-accuracy solution—fixing a real, high-traffic production bottleneck on **[Pasal.id](https://pasal.id)** ([live Rujukan AI tool](https://pasal.id/rujukan-ai)).
+
 | Judge Criterion | Untouched `Muse-Glimmer-30B` | **`Pasal-CrossRef-Muse-30B` (Ours)** | Verified Gain |
 |---|---:|---:|---:|
 | **Unseen 2026 `test_gold` EM (`n=334`, 3 seeds)** | 86.93% | **89.32% (#1 overall)** | **+2.40 pp** (`p=0.0490`; **+3.69 pp** `p=0.0004` over SFT) |
