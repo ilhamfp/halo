@@ -220,7 +220,7 @@ def run_generation(
 
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--model", required=True, help="HF repo ID (base or stacked PEFT adapter) or local path")
+    p.add_argument("--model", required=True, help="HF repo ID (base or PEFT adapter) or local path")
     p.add_argument("--adapter", default=None, help="Optional explicit PEFT adapter path")
     p.add_argument("--bench-repo", default="ilhamfp/PasalCrossRef-Bench-2026")
     p.add_argument("--splits", nargs="+", default=["test", "reserve", "firecrawl_live"], choices=["dev", "test", "reserve", "firecrawl_live"])

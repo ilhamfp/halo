@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Reproducible 3-seed evaluation across all 487 unseen 2026 Indonesian legislative articles + 100 controls.
-# Evaluates ilhamfp/Pasal-CrossRef-Ministral-3-14B (stacked r=96 PEFT adapter) by default;
+# Evaluates ilhamfp/Pasal-CrossRef-Ministral-3-14B (Stage-1 SFT r=64 PEFT adapter, 488 MB BF16) by default;
 # override with MODEL_ID=mistralai/Ministral-3-14B-Instruct-2512-BF16 to reproduce the untouched base model.
 set -euo pipefail
 

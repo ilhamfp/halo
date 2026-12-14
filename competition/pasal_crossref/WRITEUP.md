@@ -1,8 +1,10 @@
 # PasalCrossRef-Ministral: Grounded Indonesian Statutory Cross-References and Operative Links with Ministral-3-14B & OpenRouter
 
-**Team Lead:** `@ilhamfp` · **Track:** `ft-mistral` (`partner_tracks: [openrouter]`) · **Platform:** [Pasal.id](https://pasal.id)  
-**Interactive Space & 487-Law Explorer:** https://huggingface.co/spaces/ilhamfp/PasalCrossRef-Ministral  
-**Released Compact LoRA Adapter (Apache-2.0):** https://huggingface.co/ilhamfp/Pasal-CrossRef-Ministral-3-14B  
+**Team lead:** `@ilhamfp` · **Track:** `ft-mistral` (`partner_tracks: [openrouter]`) · **Branch:** `pasal-mistral-crossref` · **Platform:** [Pasal.id](https://pasal.id)  
+**Ministral Space & 487-Law Explorer:** https://huggingface.co/spaces/ilhamfp/PasalCrossRef-Ministral  
+**Flagship Multi-Model Explorer:** https://huggingface.co/spaces/ilhamfp/PasalCrossRef · **Live Demo:** https://pasal.id/rujukan-ai  
+**Released Compact LoRA Adapter (Apache-2.0, `488 MB` BF16):** https://huggingface.co/ilhamfp/Pasal-CrossRef-Ministral-3-14B  
+**X Launch Post:** https://x.com/ilhamfputra/status/2132339178637811716  
 **Frozen Datasets:** [PasalCrossRef-Train-ID](https://huggingface.co/datasets/ilhamfp/PasalCrossRef-Train-ID) (laws `<= 2024`) · [PasalCrossRef-Bench-2026](https://huggingface.co/datasets/ilhamfp/PasalCrossRef-Bench-2026) (unseen 2026 laws)
 
 ---
@@ -19,7 +21,7 @@ Pattern-matching rules (regex) break down on real statutory prose: they fail to 
 
 In this workstream (`ft-mistral` + `openrouter`), we post-trained **`mistralai/Ministral-3-14B-Instruct-2512-BF16`** using **White Circle Halo 1.3.1** (`public.ecr.aws/whitecircle/halo:hopper-1.3.1`) strictly on laws enacted `<= 2024`, enforced zero leakage onto **487 brand-new 2026 articles** across **416 unseen law families**, and ran a fully receipt-logged **OpenRouter** Frontier comparison (`2,485` verified HTTP 200 requests, `$8.1836` USD) spanning **5 cross-family models across 4 labs** plus an exhaustive `anthropic/claude-sonnet-4.6` error audit of all `50/50` residual misses.
 
-**Headline takeaway:** A compact `488 MB` BF16 LoRA adapter (`r=64`, `560` strictly `language_model` tensors, `0` Pixtral vision keys) raises unseen 2026 full-article grounded exact match from **54.59%** to **88.92%** (`+34.33 pp`, CI `[+29.41, +39.34]`, `133W/198T/3L`), reaches **92.06%** on `reserve_gold`, **89.58%** on raw live government BPK PDFs, and **89.66%** combined across all 487 unseen articles (`94.55%` test micro-F1, **0 broken self-links** across `1,461` runs)—beating every single Frontier & hosted model routed via OpenRouter by **`+16.17` to `+35.93 pp`**.
+**Headline takeaway:** A compact `488 MB` BF16 LoRA adapter (`r=64`, `560` strictly `language_model` tensors, `0` Pixtral vision keys) raises unseen 2026 full-article grounded exact match from **54.59%** to **88.92%** (`+34.33 pp`, CI `[+29.41, +39.34]`, `133W/198T/3L`), reaches **92.06%** on `reserve_gold`, **89.58%** on raw live government BPK PDFs, and **89.66%** combined across all 487 unseen articles (`94.55%` test micro-F1, `95.19%` combined F1, **0 broken self-links** across `1,461` runs, **#1 combined 487** across all evaluated models)—beating all **4 tested commercial/frontier APIs on OpenRouter** (`Claude Haiku 4.5`, `GPT-4.1`, `Mistral-Large-2512` 675B, `DeepSeek-V3.2` 685B) by **`+16.17` to `+25.15 pp`** and hosted `Ministral-14B` by **`+35.93 pp`** on `test_gold`.
 
 ![Accuracy jump on unseen 2026 Indonesian regulations vs local base and 5 OpenRouter Frontier models](assets/fig3_improvement_chart.png)
 
@@ -86,15 +88,15 @@ Following strict zero-peeking discipline, we evaluated all three arms on `2025 d
 | **`stage1_sft` (`r=64`, released)** | **488 MB** | **89.94%** | 91.35% | **94.94%** | **96.88%** | **84.20%** | **100.00%** | **0** |
 | `stage2_dpo_r96` (`r=64+32` stacked) | 731 MB | 89.78% | **91.67%** | 94.35% | **96.88%** | 83.91% | 99.84% | **0** |
 
-**Key Scale-Dependent Scientific Finding:** Whereas our smaller `Qwen3-4B` model benefited significantly from Stage-2 Balanced DPO (`+1.60 pp`, `p = 0.0034`) to eliminate residual formatting/self-link mistakes, the larger `Ministral-3-14B` already achieved **89.94% dev EM, 94.94% F1, 100.0% raw JSON, and 0 broken self-links** after Stage-1 SFT alone. Stage-2 DPO (`r=96`) nudged Semantic EM by `+0.31 pp` (`91.35% → 91.67%`) but traded `-0.16 pp` on primary Grounded EM (`p = 0.606`, `2W/207T/3L`), `-0.59 pp` on Micro-F1, and `-0.16 pp` on Raw JSON while adding `243 MB` of adapter parameters. Obeying Gate 1, we selected and released **`stage1_sft` (`r=64`, `488 MB`)** as `ilhamfp/Pasal-CrossRef-Ministral-3-14B`.
+**Key Scale-Dependent Scientific Finding:** Whereas our smaller `Qwen3-4B` model benefited significantly from Stage-2 Balanced DPO (`+1.60 pp`, `p = 0.0034`) to eliminate residual formatting/self-link mistakes, the larger `Ministral-3-14B` already achieved **89.94% dev EM, 94.94% F1, 100.0% raw JSON, and 0 broken self-links** after Stage-1 SFT alone. Stage-2 DPO (`r=96`) nudged Semantic EM by `+0.31 pp` (`91.35% → 91.67%`) but traded `-0.16 pp` on primary Grounded EM (`p = 0.606`, `2W/207T/3L`), `-0.60 pp` on Micro-F1 (`94.94% → 94.35%`), and `-0.16 pp` on Raw JSON while adding `243 MB` of adapter parameters. Obeying Gate 1, we selected and released **`stage1_sft` (`r=64`, `488 MB`)** as `ilhamfp/Pasal-CrossRef-Ministral-3-14B`.
 
 ---
 
 ## 4. Authentic OpenRouter Partner Track (`partner_tracks: [openrouter]`)
 
-To test whether a compact local 14B fine-tune truly beats Frontier APIs—and to diagnose every single error our fine-tuned model still makes—we built a two-part reproducible **OpenRouter** pipeline (`openrouter_bench.py` + `openrouter_error_audit.py`) totaling **`2,485` verified HTTP 200 requests** and **`$8.1836` measured USD**, with every request logged with its OpenRouter `gen-...` receipt ID, upstream provider, token counts, USD cost, latency, and prompt/response SHA-256 (`results/openrouter_frontier_ledger.json`, `results/openrouter_receipt_samples.json`, `results/openrouter_residual_error_audit.json`).
+To test whether a compact local 14B fine-tune truly beats the 4 tested commercial/frontier APIs on OpenRouter—and to diagnose every single error our fine-tuned model still makes—we built a two-part reproducible **OpenRouter** pipeline (`openrouter_bench.py` + `openrouter_error_audit.py`) totaling **`2,485` verified HTTP 200 requests** and **`$8.1836` measured USD**, with every request logged with its OpenRouter `gen-...` receipt ID, upstream provider, token counts, USD cost, latency, and prompt/response SHA-256 (`results/openrouter_frontier_ledger.json`, `results/openrouter_receipt_samples.json`, `results/openrouter_residual_error_audit.json`).
 
-### Part A: Cross-Family 4-Lab Frontier & Hosted Baseline Suite (`2,435/2,435` HTTP 200)
+### Part A: Cross-Family 4-Lab OpenRouter Baseline Suite (`2,435/2,435` HTTP 200)
 
 | OpenRouter Model | Lab | Providers Routed | OK / Req | In Tok | Out Tok | Measured Cost | $/1k Articles | Median Lat | Test EM | Comb 487 EM | Comb F1 | Raw JSON | Broken Self |
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -103,7 +105,9 @@ To test whether a compact local 14B fine-tune truly beats Frontier APIs—and to
 | `mistralai/mistral-large-2512` | Mistral (675B) | Bedrock (323), Mistral (164) | 487/487 | 1.40M | 248k | $0.9038 | $1.8558 | 2.92s | 65.27% | 66.32% | 78.56% | 0.0% | 35 |
 | `openai/gpt-4.1` | OpenAI | OpenAI (482), Azure (5) | 487/487 | 1.30M | 192k | $3.4326 | $7.0485 | 2.39s | 70.36% | 72.07% | 85.75% | 100.0% | 2 |
 | `anthropic/claude-haiku-4.5` | Anthropic | Bedrock (484), Google (2), Anthropic (1) | 487/487 | 1.71M | 257k | $2.9948 | $6.1496 | 2.58s | 72.75% | 74.33% | 84.88% | 0.0% | 18 |
-| **Local `Pasal-CrossRef-Ministral-3-14B`** | **Ours (14B LoRA)** | **Local H200 BF16** | **1,461/1,461** | **4.23M (3s)** | **478k (3s)** | — | **$2.24* / $0.19†** | — | **88.92%** | **89.66%** | **95.19%** | **100.0%** | **0** |
+| **Local `Pasal-CrossRef-Ministral-3-14B`** | **Ours (14B LoRA)** | **Local H200 BF16** | **1,461/1,461** | **4.23M (3s‡)** | **478k (3s‡)** | — | **$2.24* / $0.19†** | — | **88.92%** | **89.66%** | **95.19%** | **100.0%** | **0** |
+
+<sub>‡Total token counters (`4,225,176` in / `477,591` out) span the full 3-seed matched evaluation job (`1,761` runs = `487` unseen 2026 legal + `100` controls × 3 seeds); legal accuracy columns (`1,461/1,461`) score strictly the `487` unseen 2026 legal articles × 3 seeds.</sub>
 
 *Why the OpenRouter `mistralai/ministral-14b-2512` sanity check matters:* Hosted Ministral-14B scored **52.99%** on `test_gold` (`56.26%` combined), closely matching our local BF16 base at **54.59%** (`57.22%` combined). That proves our local base evaluation is completely non-strawman and properly formatted. Note also that OpenRouter's `mistralai/mistral-large-4-0` spent its 2,048-token budget on reasoning and rejected `reasoning.enabled=False` (HTTP 400), so we cleanly evaluated its non-reasoning flagship sibling `mistralai/mistral-large-2512` (`487/487` HTTP 200).
 
@@ -118,7 +122,7 @@ Across all `487` unseen 2026 articles (seed 42), `Pasal-CrossRef-Ministral-3-14B
 | `model_precision_extra` | **11** | **22.0%** | Over-extracted a generic or non-specific legal mention (e.g., *"peraturan perundang-undangan"*). |
 | `model_recall_miss` | **8** | **16.0%** | Missed one link inside dense multi-citation lists or nested amending quotations. |
 | `model_relation_or_scope_error` | **2** | **4.0%** | Right target statute, subtle boundary between `merujuk` vs `mengubah`/`mencabut` or `sebagian` vs `keseluruhan`. |
-| `parse_error` | **1** | **2.0%** | Single JSON truncation on an unusually dense article (`1/487` = `0.2%`). |
+| `parse_error` *(auditor fallback)* | **1** | **2.0%** | Auditor (`claude-sonnet-4.6`) hit its `max_tokens=512` cap mid-analysis on a 9-ref `hard:pasal_perubahan_quoted_ref` recall miss (`reservev3-00054`) before closing its JSON label—**not** a model JSON failure (`Pasal-CrossRef-Ministral-3-14B` achieved `100.0%` valid raw JSON / `0` parse errors across all `1,461` runs). |
 
 ---
 
@@ -205,14 +209,13 @@ We evaluated `base_zs` and `tuned` on `100` unrelated general-capability control
 1. **Formatting drift on math controls:** Strict bare-number math compliance dropped `61.67% → 20.00%` while extracted mathematical correctness held nearly flat (`61.67% → 56.67%`) because the tuned model prefixes brief reasoning steps before the final answer. Conversely, strict tool-call JSON compliance surged `0.0% → 100.0%` on both seen and fresh tool schemas (base wrapped JSON in markdown fences).
 2. **Adapter disk footprint (`488 MB` BF16):** Because Ministral-3-14B has `H=5120`, `I=16384`, and `40` layers, `560` BF16 LoRA tensors at `r=64` occupy `488 MB` (`465 MiB`, `55×` smaller than the `27 GB` base weights) rather than `<250 MB`.
 3. **Hardest legal edge case:** Nested quoted provisions inside amending articles (`hard:pasal_perubahan_quoted_ref`) rose `5.0% → 45.0%` (`+40.0 pp`)—a `9×` gain, yet still the hardest single stratum, motivating targeted synthetic amending-block augmentation in future work.
-4. **Human legal audit pending:** Held-out 2026 labels combine 3-family consensus (`37.8%`) and blinded AI adjudication under deterministic substring gates (`62.2%`); independent Indonesian lawyer grading has not yet been performed.
+4. **Human legal audit pending:** Held-out 2026 labels (`n = 487`) combine 3-family open-weight consensus (`37.8%`) and blinded AI adjudication under deterministic substring gates (`62.2%`, comprising `45.6%` blinded pick + `16.6%` custom gold); independent Indonesian lawyer grading has not yet been performed.
 
 ---
 
-## 8. Platforms Used, Licensing & Reproducibility
+## 8. Platforms used
 
-- **OpenRouter (`partner_tracks: [openrouter]`):** Used natively via `openrouter_bench.py` and `openrouter_error_audit.py` for `2,485` verified HTTP 200 API calls (`$8.1836` measured USD) across 5 Frontier/hosted models from 4 labs + Claude Sonnet 4.6 exhaustive residual failure auditing.
+- **OpenRouter (`partner_tracks: [openrouter]`):** Used natively via `openrouter_bench.py` and `openrouter_error_audit.py` for **`2,485` verified HTTP 200 API calls (`$8.1836` measured USD)**—`2,435` calls benchmarking 5 tested models across 4 labs (`anthropic/claude-haiku-4.5`, `openai/gpt-4.1`, `mistralai/mistral-large-2512` 675B, `deepseek/deepseek-v3.2` 685B, and hosted `mistralai/ministral-14b-2512`) over all 487 unseen 2026 articles, plus `50` calls routing every seed-42 residual miss through `anthropic/claude-sonnet-4.6` (`$0.5472`) for structured failure diagnosis. Every call is receipted with OpenRouter generation IDs, upstream providers, token counts, costs, latencies, and SHA-256 hashes (`results/openrouter_frontier_ledger.json`, `results/openrouter_receipt_samples.json`, `results/openrouter_residual_error_audit.json`).
 - **Modal (Compute — transparently disclosed, NOT claimed in `partner_tracks`):** Used for 1× H200 training (`sb-gZySNntZROhEyjhdu5vmhZ`, `sb-0TKW8s3z0b7CMmfKixMMEf`), Gate-1 dev selection (`sb-x6K9EJKp1KfS4DBTe6fHne`), and matched 3-seed 2026 evaluation (`sb-S3I1kBuvS4X4koYbTDt62n`, `sb-LNoYb9SUYUdz7Vy7mbo5W7`) inside `public.ecr.aws/whitecircle/halo:hopper-1.3.1` with volume `pasal-mistral-vol`.
-- **Hugging Face Hub & Spaces:** Hosts frozen datasets (`ilhamfp/PasalCrossRef-Train-ID`, `ilhamfp/PasalCrossRef-Bench-2026`), released PEFT adapter (`ilhamfp/Pasal-CrossRef-Ministral-3-14B`), and interactive static Space + SHA-256 pinned `reproduce.pyz` (`ilhamfp/PasalCrossRef-Ministral`).
-- **Third-Party Licensing:** `mistralai/Ministral-3-14B-Instruct-2512-BF16` is released under Apache-2.0; all PasalCrossRef code, adapter weights, and benchmark scripts are released under Apache-2.0; underlying Indonesian statutes are public-domain official government publications (UU No. 28/2014 Art. 43).
-- **One-Command Evaluation (`reproduce.pyz`):** Pinned at Space commit `3373de8d595114eb66066236e4b80e7c1b8456f6` with SHA-256 `268abc55cb0f4127b6c7cd9772a24b7f0395bbcde41e6bd8d4133f84b5b0bc54`. Automatically evaluates `mistralai/Ministral-3-14B-Instruct-2512-BF16` when invoked at `base_commit` (`b9da225f323f6deb8153d9db6b7fc401abca8b73`) and `ilhamfp/Pasal-CrossRef-Ministral-3-14B` when invoked at `HEAD`.
+- **Hugging Face Hub & Spaces:** Hosts frozen datasets (`ilhamfp/PasalCrossRef-Train-ID`, `ilhamfp/PasalCrossRef-Bench-2026`), released PEFT adapter (`ilhamfp/Pasal-CrossRef-Ministral-3-14B`), the Ministral static Space + SHA-256 pinned `reproduce.pyz` (`ilhamfp/PasalCrossRef-Ministral`), and our flagship multi-model explorer (`ilhamfp/PasalCrossRef`).
+- **Licensing & Reproducibility:** `mistralai/Ministral-3-14B-Instruct-2512-BF16` is released under Apache-2.0; all PasalCrossRef code, adapter weights, and benchmark scripts are released under Apache-2.0; underlying Indonesian statutes are public-domain official government publications (UU No. 28/2014 Art. 43). One-command evaluation (`reproduce.pyz`) is pinned at Space commit `3373de8d595114eb66066236e4b80e7c1b8456f6` (SHA-256 `268abc55cb0f4127b6c7cd9772a24b7f0395bbcde41e6bd8d4133f84b5b0bc54`), automatically evaluating `mistralai/Ministral-3-14B-Instruct-2512-BF16` at `base_commit` (`b9da225f323f6deb8153d9db6b7fc401abca8b73`) and `ilhamfp/Pasal-CrossRef-Ministral-3-14B` at `HEAD`.

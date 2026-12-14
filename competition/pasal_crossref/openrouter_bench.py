@@ -272,6 +272,7 @@ def main() -> None:
         "--models",
         nargs="+",
         default=[
+            "mistralai/ministral-14b-2512",
             "mistralai/mistral-large-2512",
             "deepseek/deepseek-v3.2",
             "anthropic/claude-haiku-4.5",
