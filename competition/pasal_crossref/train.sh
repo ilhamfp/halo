@@ -54,10 +54,10 @@ for fn, exp_sha in expected.items():
 PY
 
 echo "=== [2/5] Stage-1 Halo 1.3.1 SFT LoRA (Muse-Glimmer-30B, r=32, 1 epoch, lr=6e-5, seed=42) ==="
-(cd "${REPO_ROOT}" && torchrun --standalone --nproc_per_node=1 "${REPO_ROOT}/scripts/training/sft.py" "${SCRIPT_DIR}/recipe_sft.yaml")
+(cd "${REPO_ROOT}" && torchrun --standalone --nproc_per_node=1 "${REPO_ROOT}/scripts/training/sft.py" "${SCRIPT_DIR}/recipe_sft.yaml" --report_to=none)
 
 echo "=== [3/5] Streaming Merge of Stage-1 SFT LoRA on Local NVMe ==="
-SFT_DIR="$(python3 -c 'from pathlib import Path; r=Path("/tmp/pasal-meta/sft_ckpt"); c=sorted(r.glob("checkpoint-*"), key=lambda p: int(p.name.split("-")[-1])); print(c[-1] if c else r)')"
+SFT_DIR="$(python3 -c 'import sys; from pathlib import Path; r=Path(sys.argv[1]); c=sorted(r.glob("checkpoint-*"), key=lambda p: int(p.name.split("-")[-1])); print(c[-1] if c else r)' "${STAGE_DIR}/sft_ckpt")"
 (cd "${REPO_ROOT}" && python3 "${REPO_ROOT}/scripts/after_training/merge_peft_adapters.py" \
   --adapter_dir "${SFT_DIR}" \
   --output_dir "${STAGE_DIR}/sft_merged" \
@@ -65,7 +65,7 @@ SFT_DIR="$(python3 -c 'from pathlib import Path; r=Path("/tmp/pasal-meta/sft_ckp
   --streaming)
 
 echo "=== [4/5] Stage-2 Halo 1.3.1 Balanced DPO LoRA (r=16, beta=0.1, lr=4e-6, 1 epoch, seed=42) ==="
-(cd "${REPO_ROOT}" && torchrun --standalone --nproc_per_node=1 "${REPO_ROOT}/scripts/training/preference/dpo.py" "${SCRIPT_DIR}/recipe_dpo.yaml")
+(cd "${REPO_ROOT}" && torchrun --standalone --nproc_per_node=1 "${REPO_ROOT}/scripts/training/preference/dpo.py" "${SCRIPT_DIR}/recipe_dpo.yaml" --report_to=none)
 
 echo "=== [5/5] Stacking Stage-1 (r=32) + Stage-2 (r=16) -> Exact r=48 PEFT Adapter & GPU Parity Verification ==="
 python3 - <<'PY' "${STAGE_DIR}" "${OUT_DIR}" "${REPO_ROOT}" "${BASE_MODEL}" "${BASE_REVISION}"

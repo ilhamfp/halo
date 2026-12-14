@@ -1,10 +1,11 @@
 # PasalCrossRef-Muse: Post-Training Meta Muse-Glimmer-30B with White Circle Halo 1.3.1 for Indonesia's 228,681 Laws
 
 - **Team lead:** `@ilhamfp`
-- **Track:** Meta Post-Training (`ft-meta`) · **Partner tracks claimed:** None (`partner_tracks: []`)
+- **Track:** Meta Post-Training (`ft-meta`) · **Branch:** `pasal-meta-crossref` (`base_commit: b9da225f323f6deb8153d9db6b7fc401abca8b73`) · **Partner tracks claimed:** None (`partner_tracks: []`)
 - **Base model:** `meta-models/Muse-Glimmer-30B` (pinned revision `1297fd7dfeac4598948a5d15886968435c81c2b7`, Apache-2.0, 52-layer multimodal `MuseGlimmerForConditionalGeneration`)
 - **Released adapter (`548.54 MB` exact stacked `r=48` BF16 PEFT, Apache-2.0):** `ilhamfp/Pasal-CrossRef-Muse-Glimmer-30B`
-- **Interactive Space & 487-Law 2026 Explorer:** `https://huggingface.co/spaces/ilhamfp/PasalCrossRef-Muse`
+- **Live Interactive Demos & Explorers:** [Muse Space](https://huggingface.co/spaces/ilhamfp/PasalCrossRef-Muse) · [Flagship 6-Model Explorer](https://huggingface.co/spaces/ilhamfp/PasalCrossRef) · [Pasal.id Rujukan AI Demo](https://pasal.id/rujukan-ai)
+- **Published Launch Post:** https://x.com/ilhamfputra/status/2132339178637811716
 - **Frozen SHA-256-Verified Datasets:** `ilhamfp/PasalCrossRef-Train-ID` (strictly `<=2024`, 0% Meta teachers) · `ilhamfp/PasalCrossRef-Bench-2026` (100% post-cutoff 2026)
 
 ---
@@ -48,9 +49,9 @@ Crucial finding: untouched `Muse-Glimmer-30B` emits `to=self<|message|>` reasoni
 
 ### 2.3 Exact Stacked `r=48` PEFT Recipe on Halo 1.3.1 (1× H200)
 `MuseGlimmerForConditionalGeneration` is a 52-layer multimodal composite (`~60 GB` BF16). Three Halo 1.3.1 constraints shaped our clean single-GPU pipeline (`train.sh`, `recipe_sft.yaml`, `recipe_dpo.yaml`):
-1. **Language-only regex targeting (`728` tensors, `0` vision/projector parameters):** `.*language_model\.layers\.\d+\.(self_attn\.(original_attention\.)?(q_proj|k_proj|v_proj|o_proj)|mlp\.(gate_proj|up_proj|down_proj))` keeps vision weights frozen and avoids `use_liger_kernel` / `use_chunked_dpo_logprobs` incompatibilities on multimodal composites.
+1. **Language-only regex targeting (`364` LM projections / `728` LoRA A/B tensors, `0` vision/projector parameters):** `.*language_model\.layers\.\d+\.(self_attn\.(original_attention\.)?(q_proj|k_proj|v_proj|o_proj)|mlp\.(gate_proj|up_proj|down_proj))` keeps vision weights frozen and avoids `use_liger_kernel` / `use_chunked_dpo_logprobs` incompatibilities on multimodal composites.
 2. **Local NVMe streaming merge between SFT and DPO:** Because Halo's `dpo.py` rejects raw adapter directories (`reject_adapter_directory`), we ran `scripts/after_training/merge_peft_adapters.py --streaming` locally on NVMe (`162.5s`) before launching Stage-2 PEFT DPO (`ref_model=None`, zero duplicate GPU copy).
-3. **Algebraically exact `r=32 + r=16 → r=48` stacking (`548.54 MB`, `max_delta = 0.0`):** Because both LoRA stages target the exact same 728 matrices with identical scaling (`alpha/r = 2.0`), concatenating `A = cat([A_sft, A_dpo], dim=0)` and `B = cat([B_sft, B_dpo], dim=1)` in BF16 produces a single stock-PEFT `r=48, alpha=96` adapter (`575,188,288` bytes = **548.54 MB**, **109× smaller** than a 60 GB full merge) verified on GPU (`max_delta_abs_diff = 0.0`, `max_weight_abs_diff = 2.44e-4` BF16 rounding, `top1_token_match = true`, `logits_finite = true`).
+3. **Algebraically exact `r=32 + r=16 → r=48` stacking (`548.54 MB`, `max_delta = 0.0`):** Because both LoRA stages target the exact same 364 linear projections (728 LoRA A/B tensors) with identical scaling (`alpha/r = 2.0`), concatenating `A = cat([A_sft, A_dpo], dim=0)` and `B = cat([B_sft, B_dpo], dim=1)` in BF16 produces a single stock-PEFT `r=48, alpha=96` adapter (`575,188,288` bytes = **548.54 MB**, **109× smaller** than a 60 GB full merge) verified on GPU (`max_delta_abs_diff = 0.0`, `max_weight_abs_diff = 2.44e-4` BF16 rounding, `top1_token_match = true`, `logits_finite = true`).
 
 **Single unbroken training run (`sb-KwMZZ0LIxheRjPdA6li4fP`, `141.5 min`, `$15.07` all-in):**
 - **Stage-1 SFT (`recipe_sft.yaml`):** 1.0 epoch, 95 steps (`bs=2, ga=16, packing=true, max_length=4096, cosine lr=6e-5, r=32, alpha=64`), `5,150.7s`, final `loss=0.003144`, `mean_token_accuracy=0.9988`, `794,006` unmasked output tokens.
@@ -85,9 +86,9 @@ All three Muse-Glimmer-30B arms (`tuned`, `sft_stage1`, `base_zs`) ran sequentia
 - **Per-seed stability of `tuned` on `test_gold`:** `88.92%` (seed 42), `89.52%` (seed 43), `89.52%` (seed 44) — `std = 0.35 pp`.
 - **Firecrawl live-verified subset of `test_gold` (`204` items × 3 seeds = `612` evals):** `base_zs` **87.25%** → `sft_stage1` **85.62%** → **`tuned` 90.03%** (`+2.78 pp`).
 - **Truncation & token compression (`587 × 3 = 1,761` prompts/arm):**
-  - `base_zs`: `3,795.07s`, `1,217,523` output tokens (`815.8` mean tok/item on test), **`1,761/1,761` reasoned**, **`90` length truncations** (`63` test, `23` reserve, `4` live PDF), `93.7%` test RawJSON.
-  - `sft_stage1`: `1,833.68s`, `398,773` output tokens, `0` reasoned, **`0` truncations**, `100.0%` test RawJSON.
-  - **`tuned`**: **`1,907.55s` (`1.99×` faster)**, **`395,548` output tokens (`3.08×` fewer)**, `0` reasoned, **`0` truncations**, **`100.0%` test & reserve RawJSON** (`99.3%` live PDF).
+  - `base_zs`: `3,795.07s`, `1,217,523` output tokens (`691.4` mean tok/prompt across all 1,761 runs), **`1,761/1,761` reasoned**, **`90` length truncations** (`63` test, `23` reserve, `4` live PDF), `93.7%` test RawJSON.
+  - `sft_stage1`: `1,833.68s`, `398,773` output tokens (`226.4` mean tok/prompt), `0` reasoned, **`0` truncations**, `100.0%` test RawJSON.
+  - **`tuned`**: **`1,907.55s` (`1.99×` faster)**, **`395,548` output tokens (`224.6` mean tok/prompt, `3.08×` fewer)**, `0` reasoned, **`0` truncations**, **`100.0%` test & reserve RawJSON** (`99.3%` live PDF).
 
 ### 3.3 Paired 95% Law-Family Cluster Bootstrap CIs (`B=5,000`, seed `2026`)
 
