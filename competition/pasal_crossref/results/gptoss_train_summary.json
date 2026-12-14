@@ -1,0 +1,50 @@
+{
+  "run_name": "full_v1",
+  "mode": "full",
+  "train_base_model": "unsloth/gpt-oss-20b-BF16",
+  "train_base_revision": "cc89b3e7fd423253264883a80a4fa5abc619649f",
+  "eval_base_model": "openai/gpt-oss-20b",
+  "sft_seconds": 9506.1,
+  "merge_seconds": 62.5,
+  "dpo_seconds": 1807.5,
+  "openai_load_seconds": 27.9,
+  "total_seconds": 11500.4,
+  "sft_adapter_sha256": "327f4212f8f71698880d62b6c68e924b27a47e5124396ab3e49254c563741476",
+  "dpo_adapter_sha256": "861424df3f910d9d6525a90120f91d4e9ced4fb1a564fd1e23c177cee2db3f3e",
+  "stacked_adapter": {
+    "r": 48,
+    "lora_alpha": 96,
+    "n_tensors": 192,
+    "size_bytes": 47801648,
+    "size_mb": 45.59,
+    "sha256": "266a1ddff13b094aeb5b79093c0701d6117eefa67212459fd9ea51fbcb7d619a"
+  },
+  "gpu_parity_checked_matrices": 96,
+  "gpu_parity_bf16_max_weight_diff": 0.00390625,
+  "gpu_parity_bf16_max_logit_diff": 0.0625,
+  "exact_lora_delta_fp32_max_abs_diff": 9.313e-10,
+  "sinks_base_head": [
+    2.51562,
+    0.55859,
+    1.71875,
+    0.91016
+  ],
+  "sinks_sft_merged_head": [
+    2.51562,
+    0.55859,
+    1.71875,
+    0.91016
+  ],
+  "openai_peft_probe_logits_head": [
+    8.3125,
+    15.1875,
+    4.625,
+    3.01562,
+    5.03125,
+    5.59375,
+    11.8125,
+    7.90625
+  ],
+  "reload_verified": true,
+  "target_model_repo": null
+}

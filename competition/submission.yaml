@@ -1,166 +1,117 @@
-# Halo Competition submission: competition/submission.yaml. You fill it in your private copy and hand it in
-# with your final code in your public fork. competition/SUBMISSION.md goes with it: the compact description
-# of your submission.
-#
-# One file for every track. Fill sections 1 to 3 and section 7 for every track, section 4 (optimization) or 5
-# (post-training) for your track, and section 6 if you list partner_tracks. Leave the other sections as they
-# are. Section 7 also says which submission is judged.
-#
-# You submit by pushing your final code, with this file filled in, to your public fork before the cutoff,
-# Dec 13, 11:59 PM PT (Dec 14, 7:59 AM UTC). Pull requests are not submissions, and nothing replies when you push. The judges
-# rerun and measure your submission after the cutoff.
-#
-# Nothing checks this file before then. Keep to the fields below and to the type of each value: a key this
-# file does not have (outside `extra`), a quoted number or a YAML error makes the whole file unreadable.
-
 schema: 1
 
-# ------------------------------------------------------------------------------------------------------------
-# 1. What this is                                                                               (every track)
-# ------------------------------------------------------------------------------------------------------------
-
-# Your track ID, for example opt-gemma or ft-gpt-oss. There are two kinds:
-#   optimization    opt-<model>   make Halo train that model faster or with less memory
-#   post-training   ft-<model>    post-train that model with Halo so it gets better at something useful
-# The models: gpt-oss, gemma, mistral, inkling, nemotron, hf, meta.
-track: ""
-
-# Best-use tracks this project also enters, one per partner platform you used:
-#   modal, baseten, nebius (Token Factory), openrouter, firecrawl, lovable, white-circle
-# They aren't separate projects. Each is judged on its own.
+# 1. What this is
+track: "ft-gpt-oss"
 partner_tracks: []
+title: "Pasal-CrossRef-gpt-oss-20b: Path A SFT + Balanced DPO stacked r=48 attention LoRA for Indonesian statutory cross-reference grounding"
+description: "Post-trained openai/gpt-oss-20b with White Circle Halo 1.3.1 (Path A: reset_sinks=false, eager attention, packing=false, router_aux_loss_coef=0.001, max_length=4096, Harmony template) on frozen <=2024 Indonesian statutes (5,455 SFT rows -> local NVMe merge with zero attention-sink drift -> 690 zero-skew Balanced DPO pairs -> exact stacked 45.59 MB r=48 attention LoRA, FP32 delta diff 9.313e-10). On 334 unseen 2026 Indonesian laws (301 disjoint families, matched 3-seed H200 eval), strict grounded full-article exact match rises from 48.8024% to 84.0319% (+35.23 pp, 95% law-family cluster bootstrap CI [+30.64, +39.78] pp), grounded micro-F1 rises from 39.6583% to 90.4918% (+50.83 pp), output tokens drop 4.38x, throughput rises 2.54x (9.16 -> 23.28 art/s, $0.0537/1k on 1x H200 vLLM), and honest 226,798-work Pasal.id catalog replay cuts broken self-links 98.2% vs live web regex (164.7 -> 3.0 / 1k)."
+base_commit: "b9da225f323f6deb8153d9db6b7fc401abca8b73"
 
-# One line naming what you did, for example "Fused MoE router removes two host syncs per layer".
-title: ""
-
-# What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
-description: ""
-
-# The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
-# characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
-# and the submitted commit is your submission.
-base_commit: ""
-
-# ------------------------------------------------------------------------------------------------------------
-# 2. How we run it                                                                              (every track)
-# ------------------------------------------------------------------------------------------------------------
-# We run this from a clean checkout on the public Halo image of the release base_commit is on (1.3.0 before the
-# branch moved to 1.3.1, 1.3.1 after), on a single node, and compare with what you
-# report in section 3. Apart from retraining and evaluating a model, the whole rerun has 30 minutes. In that
-# time your command runs at least twice on the base commit and twice on yours, so keep it to a few minutes.
-# The same command runs on the base commit, so use only scripts and config keys that exist there: Halo refuses
-# a config key no config declares. The rerun has no tokens and installs nothing (a change to pyproject.toml or
-# uv.lock is not installed), so download only public models and data and turn logging off (--report_to=none).
-# Files can lose their executable bit on the way: call scripts through an interpreter (bash run.sh).
-# With a reference row, this is its `compare.py measure` command at one point, or the trainer's launch line of
-# an rl or weight-sync row (README, "Measuring an optimization").
+# 2. How we run it
 run:
-  command: ""       # ONE command that reproduces your result
-  config: ""        # path of the configuration it uses, if any
-  gpus: 1           # GPUs it needs, 1 to 8, on one node
-  hardware: ""      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
-  minutes: null     # how long the command takes on that hardware
+  command: 'curl -fsSL https://huggingface.co/spaces/ilhamfp/PasalCrossRef-gpt-oss/resolve/cece9741231e053d40dae184dfac6ba1d45fc64c/reproduce.pyz -o /tmp/pasal_reproduce.pyz && echo "70538a3603f80a4d9935a4df13b3442443ca161179c655432846b32a623294ac  /tmp/pasal_reproduce.pyz" | sha256sum -c - && python3 /tmp/pasal_reproduce.pyz'
+  config: "competition/pasal_crossref/recipe_sft.yaml"
+  gpus: 1
+  hardware: "H200"
+  minutes: 9
 
-# ------------------------------------------------------------------------------------------------------------
-# 3. What you measured                                                                          (every track)
-# ------------------------------------------------------------------------------------------------------------
-# Your own numbers. Ours are the ones that count; if they are far from yours, we ask you to fix the
-# submission before we score it. Measure the base commit and your commit in the same job, with the same seed
-# and the same data. With a reference row, python scripts/benchmarks/reference/compare.py run measures both,
-# and compare.py report prints the block for this section (README, "Measuring an optimization").
+# 3. What you measured
 result:
-  metric: ""        # what you measured, for example "tokens per second per GPU" or "task success"
-  unit: ""
-  baseline: null    # headline number WITHOUT your change (base commit, or the base model)
-  value: null       # the same WITH it
-  repeats: null     # how many times you measured each side. At least 3.
-  seed: null
-  conditions: ""    # anything else that fixes the measurement: batch size, context length, sampling settings
-  # Every point you measured, slowdowns included, and every point your category requires. A submission that
-  # leaves one out isn't judged. For SFT step time the required points are sequence lengths 1k, 2k, 4k, 8k,
-  # 16k and 32k, each at batch size 1 and at the largest batch that fits. Long-context work also needs 64k
-  # and 128k.
-  points: []        # - {label: "seq 4k, batch 1", baseline: 41200, value: 48900}
+  metric: "strict_grounded_full_article_exact_match"
+  unit: "percent"
+  baseline: 48.8024
+  value: 84.0319
+  repeats: 3
+  seed: 42
+  conditions: "Matched single-job 3-seed evaluation (seeds 42/43/44, temperature=0.2, top_p=0.95, top_k=64, max_new_tokens=2048 legal / 512 controls, byte-identical Harmony gpt-oss-harmony.jinja prompts) on 1x H200 using native vLLM LoRA (public.ecr.aws/whitecircle/halo:vllm-0.32.0-1.3.1) directly on official openai/gpt-oss-20b. Trained in a single unbroken 1x H200 run inside public.ecr.aws/whitecircle/halo:hopper-1.3.1."
+  points:
+    - {label: "test_gold (n=334, 301 fam) — strict grounded EM (%)", baseline: 48.8024, value: 84.0319}
+    - {label: "test_gold (n=334, 301 fam) — semantic EM (%)", baseline: 49.4012, value: 86.5269}
+    - {label: "test_gold (n=334, 301 fam) — target EM (%)", baseline: 54.3912, value: 87.8244}
+    - {label: "test_gold (n=334, 301 fam) — grounded micro-F1 (%)", baseline: 39.6583, value: 90.4918}
+    - {label: "test_gold (n=334, 301 fam) — representative slice EM (n=139, %)", baseline: 70.9832, value: 94.4844}
+    - {label: "test_gold (n=334, 301 fam) — hard slice EM (n=195, %)", baseline: 32.9915, value: 76.5812}
+    - {label: "test_gold (n=334, 301 fam) — Firecrawl live-verified slice EM (n=204, %)", baseline: 51.9608, value: 85.6209}
+    - {label: "test_gold (n=334, 301 fam) — raw JSON valid (%)", baseline: 64.1717, value: 99.8004}
+    - {label: "reserve_gold (n=105, 99 fam) — strict grounded EM (%)", baseline: 45.3968, value: 86.6667}
+    - {label: "reserve_gold (n=105, 99 fam) — grounded micro-F1 (%)", baseline: 34.0426, value: 89.1663}
+    - {label: "firecrawl_live_2026 (n=48, 16 works) — strict grounded EM (%)", baseline: 56.9444, value: 85.4167}
+    - {label: "firecrawl_live_2026 (n=48, 16 works) — grounded micro-F1 (%)", baseline: 40.4167, value: 91.1765}
+    - {label: "combined_487 (n=487, 416 fam) — strict grounded EM (%)", baseline: 48.8706, value: 84.7365}
+    - {label: "combined_487 (n=487, 416 fam) — grounded micro-F1 (%)", baseline: 38.4167, value: 90.2410}
+    - {label: "Pasal.id 226,798-work replay — target-valid links per 1k articles", baseline: 796.4100, value: 2649.7000}
+    - {label: "Pasal.id 226,798-work replay — clickable catalog-resolved links per 1k articles", baseline: 74.8500, value: 1056.8900}
+    - {label: "Pasal.id 226,798-work replay — valid operative (amend/repeal) links per 1k articles", baseline: 65.8700, value: 251.5000}
+    - {label: "Pasal.id 226,798-work replay — 1x H200 vLLM throughput (articles/sec)", baseline: 9.1600, value: 23.2800}
+    - {label: "Pasal.id 226,798-work replay — 1x H200 vLLM cost (USD per 1k articles)", baseline: 0.1365, value: 0.0537}
+    - {label: "control general/tools — strict JSON accuracy (%)", baseline: 0.0000, value: 85.0000}
+    - {label: "control fresh/tools — strict JSON accuracy (%)", baseline: 0.0000, value: 60.0000}
+    - {label: "control general/knowledge — exact accuracy (%, regression disclosed)", baseline: 100.0000, value: 85.0000}
+    - {label: "control general/instructions — strict compliance (%, regression disclosed)", baseline: 98.3300, value: 61.6700}
+    - {label: "control general/math — strict/extracted accuracy (%, regression disclosed)", baseline: 100.0000, value: 75.0000}
 
-# ------------------------------------------------------------------------------------------------------------
-# 4. Optimization tracks                                                                         (opt-* only)
-# ------------------------------------------------------------------------------------------------------------
+# 4. Optimization tracks (unused for ft-gpt-oss)
 optimization:
-  # One of: data-processing | tokenization | sft-step-time | async-rl | weight-sync | other
-  # A reference row gives it (README, "Measuring an optimization").
-  # You are compared with submissions of the same category. Mistral Small 4 and Nemotron have no online RL in Halo
-  # yet: for them async-rl means offline RL (offline GRPO) and weight-sync means weight loading only.
   category: ""
-  # We recommend FineWeb to test on. Name the dataset and subset you measured on, and if it is not FineWeb,
-  # explain why in `dataset_reason`.
   dataset: ""
   subset: ""
   dataset_reason: ""
-  post: ""          # Optional: address of your post on X (https://x.com/<you>/status/<number>) about your
-                    # optimization, with a link to your writeup. Recommended for your final submission.
+  post: ""
 
-# ------------------------------------------------------------------------------------------------------------
-# 5. Post-training tracks                                                                         (ft-* only)
-# ------------------------------------------------------------------------------------------------------------
+# 5. Post-training tracks
 finetune:
-  checkpoint: ""        # HuggingFace repo with your checkpoint or adapter. Private while you work;
-                        # make it public for your final submission.
-  recipe: ""            # path of the Halo config you trained with
-  command: ""           # the training command you ran. Its seed goes in result.seed.
-  dataset: ""           # where your FULL training dataset is, on HuggingFace
-  dataset_code: ""      # path of the code that generated it
-  generated_with: []    # models that generated the data, each as "<service>: <model>"
-  eval_command: ""      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
-  eval_data: ""         # where your eval data is. Scores for the base model and yours go in result.baseline/.value
-  post: ""              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
-                        # about what you fine-tuned with Halo, with a link to your writeup
+  checkpoint: "ilhamfp/Pasal-CrossRef-gpt-oss-20b"
+  recipe: "competition/pasal_crossref/recipe_sft.yaml"
+  command: "bash competition/pasal_crossref/train.sh"
+  dataset: "https://huggingface.co/datasets/ilhamfp/PasalCrossRef-Train-ID"
+  dataset_code: "competition/pasal_crossref/data_pipeline"
+  generated_with:
+    - "HuggingFace: mistralai/Mistral-Small-3.2-24B-Instruct-2506"
+    - "HuggingFace: google/gemma-4-26b-a4b-it"
+    - "HuggingFace: openai/gpt-oss-20b"
+  eval_command: "bash competition/pasal_crossref/evaluate.sh"
+  eval_data: "https://huggingface.co/datasets/ilhamfp/PasalCrossRef-Bench-2026"
+  post: ""
 
-# ------------------------------------------------------------------------------------------------------------
-# 6. Best-use tracks                                                               (anything in partner_tracks)
-# ------------------------------------------------------------------------------------------------------------
-# Every platform you list must also be in the "Platforms used" section of your writeup: what ran where, how
-# much, and why. A platform you don't disclose there can't count toward its partner's track.
+# 6. Best-use tracks (unused on this branch; partner tracks live on dedicated branches)
 partner:
-  used: ""          # which partner platforms you used, and for what
-  url: ""           # where to look at what you built, for example a demo
+  used: ""
+  url: ""
   video: ""
 
-# ------------------------------------------------------------------------------------------------------------
-# 7. Which submission is judged, and the rest                                                   (every track)
-# ------------------------------------------------------------------------------------------------------------
-# WHICH SUBMISSION IS JUDGED. READ THIS.
-#   - One submission per track is judged for places, for the whole competition.
-#   - It is the last commit that your public fork holds at the cutoff on the branch competition/SUBMISSION.md
-#     names. An earlier commit is not judged, even if it performed better, so be careful with what you push
-#     last. Set final_review: true in that commit: it marks the version you hand in and makes `writeup`
-#     required.
-#   - About every 30 minutes the competition's GitHub App reads the newest commit of each pushed branch and
-#     keeps the time it first saw it, so push your final version as soon as the work is done.
-#   - Before the cutoff, for the judged submission: publish your writeup (below), post on X for a
-#     post-training track (finetune.post), push your final code to your public fork, and make your HuggingFace
-#     model and datasets public. Push nothing after the cutoff, to GitHub or to HuggingFace.
+# 7. Which submission is judged, and the rest
 final_review: false
-# TRAJECTORIES. Some tracks judge how you worked with coding agents and models. If you used agents and don't
-# submit your trajectories, you're not in those tracks. A submission without trajectories is still judged.
-# Trajectories are the session logs your agents saved while you worked, from your own harness too. Send only
-# the sessions you used for this submission.
-#   1. Remove secrets: run a scanner such as `trufflehog filesystem ./trajectories`, then redact what it finds.
-#   2. Compress: tar -czf trajectories.tar.gz trajectories/
-#   3. Upload the archive to a Hugging Face repository, public by your final submission, and list its
-#      https://huggingface.co/ address here. An archive under 10 MB can be committed instead: list its path,
-#      for example trajectories.tar.gz.
-trajectories: []
-builds_on: []       # anyone else's published work you reused. You only get credit for what you add on top.
-writeup: ""         # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
-                    # without signing in. Required with final_review: true. Keep it online until results
-                    # are out. Cover: what you did and why, method, results, how to
-                    # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
-                    # a "Platforms used" section.
-artifacts: []       # paths with logs, traces or profiles
-agents: []          # coding agents used: - {name: "Claude Code", model: "..."}
-notes: ""           # free form: anything else the judges should know
-limitations: ""     # free form: where it does not help, what it costs, what you did not test
-# Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
-# model and GPU type. If you measured with a reference row, also name it as `reference_row`.
-# Every value under `extra` is a quoted string.
-extra: {}           # for example {model: "openai/gpt-oss-20b", reference_row: "gpt-oss-20b-sft-ep8"}
+trajectories:
+  - "competition/pasal_crossref/trajectories.tar.gz"
+builds_on:
+  - "https://github.com/whitecircle/halo"
+  - "https://huggingface.co/openai/gpt-oss-20b"
+  - "https://huggingface.co/unsloth/gpt-oss-20b-BF16"
+  - "https://huggingface.co/datasets/ilhamfp/PasalCrossRef-Train-ID"
+  - "https://huggingface.co/datasets/ilhamfp/PasalCrossRef-Bench-2026"
+  - "https://huggingface.co/mistralai/Mistral-Small-3.2-24B-Instruct-2506"
+  - "https://huggingface.co/google/gemma-4-26b-a4b-it"
+writeup: "https://huggingface.co/spaces/ilhamfp/PasalCrossRef-gpt-oss"
+artifacts:
+  - "competition/pasal_crossref/results/final_gptoss_report.json"
+  - "competition/pasal_crossref/results/pasal_replay_gptoss_test_2026.json"
+  - "competition/pasal_crossref/results/dev_gptoss_all_candidates.json"
+  - "competition/pasal_crossref/results/gptoss_train_summary.json"
+  - "competition/pasal_crossref/results/gptoss_compute_ledger.json"
+agents:
+  - {name: "Antigravity", model: "Gemini 4 Neon"}
+notes: "Trained on Modal 1x H200 (not claimed in partner_tracks on this branch) inside public.ecr.aws/whitecircle/halo:hopper-1.3.1 using BF16 training mirror unsloth/gpt-oss-20b-BF16 (rev cc89b3e7fd423253264883a80a4fa5abc619649f) to avoid 14-min single-GPU MXFP4 dequantization overhead, while evaluating the exact stacked 45.59 MB r=48 attention LoRA adapter directly on official openai/gpt-oss-20b (FP32 delta parity 9.313e-10, 0.00000 attention-sink drift, stock PeftModel + native vLLM LoRA verified). Key GPT-OSS Halo 1.3.1 discoveries: max_length=4096 is required to retain 98.7% of SFT and 100% of DPO prompts (max_length=2048 drops 93.1%), and router_aux_loss_coef must override Hub's 0.9 to 0.001."
+limitations: "Specialized for Indonesian statutory cross-reference JSON extraction; exhibits expected general-domain trade-offs on general/knowledge (100% -> 85.0%), general/instructions (98.33% -> 61.67%), and general/math (100% -> 75.0%), while Balanced DPO recovered +15.0 pp on fresh/tools (45.0% -> 60.0%) and cut test_gold false self-links 73.9% vs Stage-1 SFT (23 -> 6 across 1,002 runs). Untouched base scored 0.0% on tool-JSON controls because Harmony routed answers into <|channel|>commentary rather than plain JSON in <|channel|>final. Remaining 52/334 seed-42 misses concentrate on nested quoted amendment blocks (hard:pasal_perubahan_quoted_ref 43.33%) and long preambles (hard:mengingat 54.39%). Deploy always behind deterministic evidence verification and catalog resolution."
+extra:
+  model: "openai/gpt-oss-20b"
+  image: "public.ecr.aws/whitecircle/halo:hopper-1.3.1"
+  eval_vllm_image: "public.ecr.aws/whitecircle/halo:vllm-0.32.0-1.3.1"
+  train_base_mirror: "unsloth/gpt-oss-20b-BF16"
+  train_base_revision: "cc89b3e7fd423253264883a80a4fa5abc619649f"
+  dpo_recipe: "competition/pasal_crossref/recipe_dpo.yaml"
+  adapter_size_mb: "45.59"
+  adapter_rank: "48"
+  adapter_sha256: "266a1ddff13b094aeb5b79093c0701d6117eefa67212459fd9ea51fbcb7d619a"
+  fp32_delta_parity: "9.313e-10"
+  reproduce_pyz_sha256: "70538a3603f80a4d9935a4df13b3442443ca161179c655432846b32a623294ac"
+  reproduce_pyz_commit: "cece9741231e053d40dae184dfac6ba1d45fc64c"

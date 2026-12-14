@@ -1,0 +1,63 @@
+{
+  "track": "ft-gpt-oss",
+  "base_model": "openai/gpt-oss-20b",
+  "train_base_mirror": "unsloth/gpt-oss-20b-BF16",
+  "train_base_revision": "cc89b3e7fd423253264883a80a4fa5abc619649f",
+  "adapter_repo": "ilhamfp/Pasal-CrossRef-gpt-oss-20b",
+  "hardware": "Modal 1x NVIDIA H200 (141 GB HBM3e)",
+  "rate_usd_per_gpu_hour_est": 6.39,
+  "runs": [
+    {
+      "stage": "smoke_v1",
+      "description": "10-step SFT + NVMe merge + 4-step DPO + stacked r=48 export + openai/gpt-oss-20b PeftModel reload check",
+      "image": "public.ecr.aws/whitecircle/halo:hopper-1.3.1",
+      "gpu": "1x H200",
+      "wall_seconds": 960.2,
+      "estimated_usd": 1.7043,
+      "status": "passed"
+    },
+    {
+      "stage": "full_v1",
+      "description": "Single unbroken training run: Stage-1 SFT (r=32, 2 ep, 674 steps, 9,506.1s) + NVMe merge (62.5s, 0.00000 sink drift) + Stage-2 Balanced DPO (r=16, 1 ep, 87 steps, 1,807.5s) + exact stacked r=48 export (45.59 MB, FP32 delta parity 9.313e-10) + openai/gpt-oss-20b reload (27.9s)",
+      "image": "public.ecr.aws/whitecircle/halo:hopper-1.3.1",
+      "gpu": "1x H200",
+      "wall_seconds": 11541.6,
+      "estimated_usd": 20.4859,
+      "status": "passed"
+    },
+    {
+      "stage": "dev_selection_v1_aborted",
+      "description": "Initial HF transformers eager generate() attempt on dev_gold (aborted when workspace spend cap paused; replaced by Halo vLLM image)",
+      "image": "public.ecr.aws/whitecircle/halo:hopper-1.3.1",
+      "gpu": "1x H200",
+      "wall_seconds": 1620.17,
+      "estimated_usd": 2.8757,
+      "status": "aborted_replaced_by_vllm"
+    },
+    {
+      "stage": "dev_vllm_v1",
+      "description": "Dev-only candidate selection across 4 arms (base_zs, sft_ep1, sft_ep2, sft_ep2_dpo) on dev_gold (n=212) + 100 controls x 3 seeds using native vLLM LoRA on openai/gpt-oss-20b",
+      "image": "public.ecr.aws/whitecircle/halo:vllm-0.32.0-1.3.1",
+      "gpu": "1x H200",
+      "wall_seconds": 550.22,
+      "estimated_usd": 0.9766,
+      "status": "passed"
+    },
+    {
+      "stage": "eval_2026_vllm_v1",
+      "description": "Final matched single-job 3-seed 2026 evaluation (base_zs, sft_stage1, tuned) on 487 unseen 2026 articles + 100 controls (5,283 total generations, 100% prompt SHA parity)",
+      "image": "public.ecr.aws/whitecircle/halo:vllm-0.32.0-1.3.1",
+      "gpu": "1x H200",
+      "wall_seconds": 484.74,
+      "estimated_usd": 0.8604,
+      "status": "passed"
+    }
+  ],
+  "totals": {
+    "total_gpu_seconds": 15156.93,
+    "total_gpu_minutes": 252.62,
+    "total_estimated_usd": 26.9029,
+    "reproducible_pipeline_only_gpu_minutes": 200.44,
+    "reproducible_pipeline_only_usd": 21.3463
+  }
+}

@@ -1,0 +1,64 @@
+# Halo 1.3.1 SFT LoRA V3 recipe for Pasal-CrossRef-gpt-oss-20b (ft-gpt-oss track)
+# Path A (Hopper): preserves live pretrained attention sinks (reset_sinks: false) via eager attention
+# Runs on 1x H200 (141 GB) inside public.ecr.aws/whitecircle/halo:hopper-1.3.1
+
+model_name_or_path: unsloth/gpt-oss-20b-BF16
+model_revision: cc89b3e7fd423253264883a80a4fa5abc619649f
+output_dir: /tmp/pasal_gptoss/sft_ckpt
+seed: 42
+data_seed: 42
+
+# --- GPT-OSS MoE & Live-Sink Safety Guardrails ---
+moe_balancing: aux_loss
+model_init_kwargs:
+  output_router_logits: true
+  router_aux_loss_coef: 0.001
+reset_sinks: false
+attn_implementation: eager
+use_liger_kernel: true
+use_grouped_gemm: true
+expert_parallel_size: 1
+
+# --- Dataset (staged & SHA-256 verified from ilhamfp/PasalCrossRef-Train-ID) ---
+dataset:
+  - /tmp/pasal_gptoss/train_v3_5k.jsonl
+conversation_field: messages
+chat_template: jinja-templates/gpt-oss/gpt-oss-harmony.jinja
+force_chat_template: true
+assistant_message_template: "<|start|>assistant"
+train_on_completions_only: true
+packing: false
+max_length: 4096
+eval_strategy: "no"
+
+# --- Attention-Only LoRA (r=32, clean stock PeftModel loading on openai/gpt-oss-20b) ---
+use_peft: true
+lora_r: 32
+lora_alpha: 64
+lora_dropout: 0.0
+lora_target_modules:
+  - q_proj
+  - k_proj
+  - v_proj
+  - o_proj
+
+# --- Optimization ---
+num_train_epochs: 2.0
+per_device_train_batch_size: 1
+gradient_accumulation_steps: 16
+gradient_checkpointing: true
+gradient_checkpointing_kwargs:
+  use_reentrant: true
+learning_rate: 1.0e-04
+lr_scheduler_type: cosine
+warmup_steps: 25
+weight_decay: 0.01
+max_grad_norm: 1.0
+optim: adamw_torch_fused
+logging_steps: 5
+logging_first_step: true
+save_strategy: epoch
+save_total_limit: 2
+save_only_model: true
+report_to: none
+dataloader_num_workers: 2
