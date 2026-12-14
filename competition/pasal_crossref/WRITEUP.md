@@ -2,9 +2,13 @@
 
 - **Team lead:** `@ilhamfp`
 - **Track:** Nemotron Post-Training (`ft-nemotron`) + Best Use of Nebius (`nebius`: Nebius Token Factory + Tavily)
+- **Branch:** `pasal-nemotron-crossref`
 - **Base model:** `nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16` (`model_type: nemotron_h`, 31.6B total / 3B active, 23 Mamba-2 + 23 MoE + 6 Attention layers)
 - **Released adapter (Apache-2.0, 53.2 MB exact stacked PEFT):** https://huggingface.co/ilhamfp/Pasal-CrossRef-Nemotron-3.5-Lightning
-- **Interactive Space & 487-Article 2026 Explorer:** https://huggingface.co/spaces/ilhamfp/PasalCrossRef-Nemotron
+- **Interactive Track Space & 487-Article 2026 Explorer:** https://huggingface.co/spaces/ilhamfp/PasalCrossRef-Nemotron
+- **Flagship Cross-Track Explorer:** https://huggingface.co/spaces/ilhamfp/PasalCrossRef
+- **Live Production Demo on Pasal.id:** https://pasal.id/rujukan-ai
+- **X Post:** https://x.com/ilhamfputra/status/2132339178637811716
 - **Training & Benchmark Datasets:** `ilhamfp/PasalCrossRef-Train-ID` (strictly `<=2024`, 0% Nemotron teachers) · `ilhamfp/PasalCrossRef-Bench-2026` (100% post-cutoff 2026)
 
 ---
@@ -61,11 +65,11 @@ We verified via a 10-step smoke test (`6b1ec4df83f78225c4a2ca3e`) and full singl
 
 | Arm (`eval_dev_nemotron_v1`, seed 42) | RawJSON | GrndEM | SemEM | TgtEM | GrndF1 | RepEM | HardEM | FSelf |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| `base_zs` (Untouched Nemotron-3.5-Lightning) | 99.1% | 32.08% | 33.49% | 36.32% | 41.86% | 51.04% | 16.38% | 28 |
-| Nebius `Nemotron-3.5-Super-VL` (120B, 4× larger) | 100.0% | 66.51% | 68.40% | 71.23% | 75.59% | 77.08% | 57.76% | 4 |
-| `sft_ep1` (Stage-1 SFT ep1 + bias) | 100.0% | 71.23% | 74.06% | 79.25% | 82.97% | 91.67% | 54.31% | 0 |
-| `sft_ep2` (Stage-1 SFT ep2 + bias) | 100.0% | 78.30% | 80.19% | 83.49% | 86.04% | 92.71% | 66.38% | 0 |
-| `sft_dpo_bias` (Stacked SFT+DPO + router bias) | 100.0% | 78.77% | 80.66% | 85.85% | 88.31% | 93.75% | 66.38% | 0 |
+| `base_zs` (Untouched Nemotron-3.5-Lightning) | 99.1% | 32.08% | 33.49% | 37.26% | 41.86% | 51.04% | 16.38% | 28 |
+| Nebius `Nemotron-3.5-Super-VL` (120B, 4× larger) | 97.6% | 66.51% | 69.34% | 72.17% | 74.51% | 75.00% | 59.48% | 3 |
+| `sft_ep1` (Stage-1 SFT ep1 + bias) | 100.0% | 71.23% | 74.53% | 76.89% | 82.97% | 87.50% | 57.76% | 0 |
+| `sft_ep2` (Stage-1 SFT ep2 + bias) | 100.0% | 78.30% | 81.60% | 84.43% | 86.04% | 89.58% | 68.97% | 0 |
+| `sft_dpo_bias` (Stacked SFT+DPO + router bias) | 99.5% | 78.77% | 82.08% | 84.43% | 88.31% | 91.67% | 68.10% | 0 |
 | **`sft_dpo_pure_peft` (Pure stock `PeftModel`, native router)** | **100.0%** | **82.55%** | **83.96%** | **87.74%** | **89.41%** | **94.79%** | **72.41%** | **3** |
 
 ### 3.2 Matched 3-Seed Unseen 2026 Evaluation (`487` Articles / `416` Disjoint Families)
@@ -120,15 +124,15 @@ Replayed offline against Pasal.id's unchanged `WorkIndex.resolve()` loaded with 
 
 ### 3.5 Best Use of Nebius (`partner_tracks: [nebius]`): Token Factory + Tavily
 1. **Nebius Token Factory Cross-Scale Verification & Selective Escalation:**
-   - Logged **2,097 / 2,097 HTTP 200** calls (**0 errors**, **0 retries**, **6.93M tokens**, **~$3.58 est. total**) across `nvidia/Nemotron-3.5-Super-VL` (699 reqs, ~$1.49), `deepseek-ai/DeepSeek-V4.1-Flash-1017` (699 reqs, ~$0.67), and `zai-org/GLM-5.4` (699 reqs, ~$1.42).
-   - Pre-registered exclusively on 2025 `dev_gold` (`n=212`, ZERO 2026 tuning): escalate ONLY clauses where `section == pasal_perubahan` or any deterministic quote-grounding gate fails (`14.6%` on dev; `17.1%` on `test_gold`; `12.4%` on `reserve_gold`; `12.5%` on `firecrawl_live`).
+   - Logged **2,097 / 2,097 HTTP 200** calls (**0 errors**, **0 retries**, **6.92M tokens** (`6,918,527`), **~$3.57 est. total**) across `nvidia/Nemotron-3.5-Super-VL` (699 reqs, ~$1.49), `deepseek-ai/DeepSeek-V4.1-Flash-1017` (699 reqs, ~$0.67), and `zai-org/GLM-5.4` (699 reqs, ~$1.42).
+   - Pre-registered exclusively on 2025 `dev_gold` (`n=212`, ZERO 2026 tuning): escalate ONLY clauses where `section == pasal_perubahan` or any deterministic quote-grounding gate fails (`14.6%` on dev; `17.1%` on `test_gold`; `12.4%` on `reserve_gold`; `12.5%` on `firecrawl_live`; `15.6%` across all 487).
    - **2026 Held-Out Selective Escalation Results (retaining 82.9%–87.6% of articles 100% locally):**
-     - `Ours + Nebius DeepSeek-V4.1-Flash`: `test_gold` **80.84% → 87.13%** (**+6.29 pp**, 25W/4L — beats 100%-cloud DeepSeek-V4.1-Flash 84.73% at 17.1% of cloud traffic!), `reserve_gold` **82.86% → 88.57%** (`+5.71 pp`, 6W/0L), `firecrawl_live` **85.42% → 91.67%** (`+6.25 pp`, 3W/0L). Cross-model agreement precision: **98.01%–100.00%**; local error capture recall: **92.2%–100.0%**.
-     - `Ours + Nebius GLM-5.4`: `test_gold` **80.84% → 88.32%** (**+7.49 pp**, 27W/2L), `reserve_gold` **82.86% → 86.67%** (`+3.81 pp`, 4W/0L). Agreement precision: **97.56%–98.11%**.
+     - `Ours + Nebius DeepSeek-V4.1-Flash`: `test_gold` **80.84% → 87.13%** (**+6.29 pp**, 25W/4L, **93.09% F1** — beats 100%-cloud DeepSeek-V4.1-Flash 84.73% at 17.1% of cloud traffic!), `reserve_gold` **82.86% → 88.57%** (`+5.71 pp`, 6W/0L), `firecrawl_live` **85.42% → 91.67%** (`+6.25 pp`, 3W/0L), combined 487 **87.89%** (6 broken self-links). Cross-model agreement precision: **98.01%–100.00%**; local error capture recall: **92.2%–100.0%**.
+     - `Ours + Nebius GLM-5.4`: `test_gold` **80.84% → 88.32%** (**+7.49 pp**, 27W/2L, **93.29% F1**, **0** broken self-links), `reserve_gold` **82.86% → 86.67%** (`+3.81 pp`, 4W/0L, **0** broken self-links), `firecrawl_live` **85.42% → 85.42%** (1W/1L, **0** broken self-links), combined 487 **87.68%** with **0 broken self-links across all 487 unseen 2026 articles**. Agreement precision: **97.56%–98.11%**.
      - Even escalating only 17.1% to the weaker 120B sibling (`Nemotron-3.5-Super-VL`, 67.07% standalone) lifts `test_gold` **80.84% → 83.23%** (`+2.40 pp`, 13W/5L) and `reserve_gold` **82.86% → 85.71%** (`+2.86 pp`, 3W/0L).
 2. **Tavily Official `*.go.id` Last-Mile Citation Resolver (`tavily_resolve.py`):**
    - Against Pasal.id's 228,681-work catalog on `test_gold`, 344/500 grounded external mentions resolve immediately, while 43 mentions across 29 unique statutes return `not_found`.
-   - Using strict pre-`tentang` header matching + URL slug conflict guards restricted to `include_domains: ["go.id"]`, Tavily live-resolves **14/29 unique statutes (18/43 mentions, 41.9% recovery)** in **8.3 seconds** using **29 Tavily credits** with **14/14 (100%) verified official URLs** across `peraturan.bpk.go.id` (8), `jdih.kemenkeu.go.id` (4), `ojk.go.id` (1), and `jdih.sukoharjokab.go.id` (1) — including brand-new 2026 `PMK No. 60 Tahun 2026`, `POJK No. 40 Tahun 2024`, and historical `UU No. 17 Tahun 1950`.
+   - Using strict pre-`tentang` header matching + URL slug conflict guards restricted to `include_domains: ["go.id"]`, Tavily live-resolves **14/29 unique statutes (18/43 mentions, 41.9% recovery)** in **8.35 seconds** using **29 Tavily credits** with **14/14 (100%) verified official URLs** across `peraturan.bpk.go.id` (8), `jdih.kemenkeu.go.id` (4), `ojk.go.id` (1), and `jdih.sukoharjokab.go.id` (1) — including brand-new 2026 `PMK No. 60 Tahun 2026`, `POJK No. 40 Tahun 2024`, and historical `UU No. 17 Tahun 1950`.
 
 ---
 
@@ -146,8 +150,8 @@ Replayed offline against Pasal.id's unchanged `WorkIndex.resolve()` loaded with 
 | Platform | Claimed in `partner_tracks`? | What Ran There, How Much, and Why |
 |---|---|---|
 | **White Circle Halo 1.3.1** (`public.ecr.aws/whitecircle/halo:hopper-1.3.1`) | Framework | Ran 100% of Nemotron-3.5-Lightning training (`sft.py`, `merge_peft_adapters.py --streaming`, `dpo.py` with `ep=1`, `use_grouped_gemm: true`) and matched 3-seed evaluation. |
-| **Nebius Token Factory** (`https://api.tokenfactory.us-north1.nebius.com/v1/`) | **Yes (`nebius`)** | Ran 2,097 HTTP 200 requests (0 errors, 6.93M tokens, ~$3.58 est.) across `nvidia/Nemotron-3.5-Super-VL`, `deepseek-ai/DeepSeek-V4.1-Flash-1017`, and `zai-org/GLM-5.4` for cross-scale Nemotron benchmarking, disagreement auditing, and dev-calibrated selective hard-clause escalation. |
-| **Tavily Search API** | **Yes (`nebius`)** | Ran 29 live official `*.go.id` searches on `test_gold` (29 credits, 8.3s; plus 32 credits dev validation) recovering 14/29 unindexed statutes (41.9% of unindexed mentions) to verified government portals. |
+| **Nebius Token Factory** (`https://api.tokenfactory.us-north1.nebius.com/v1/`) | **Yes (`nebius`)** | Ran 2,097 HTTP 200 requests (0 errors, 6.92M tokens, ~$3.57 est.) across `nvidia/Nemotron-3.5-Super-VL`, `deepseek-ai/DeepSeek-V4.1-Flash-1017`, and `zai-org/GLM-5.4` for cross-scale Nemotron benchmarking, disagreement auditing, and dev-calibrated selective hard-clause escalation. |
+| **Tavily Search API** | **Yes (`nebius`)** | Ran 29 live official `*.go.id` searches on `test_gold` (29 credits, 8.35s; plus 32 credits dev validation) recovering 14/29 unindexed statutes (41.9% of unindexed mentions) to verified government portals. |
 | **Hugging Face Jobs** (1× H200) | No | Ran 10-step smoke tests (`6b1ec4df83f78225c4a2ca3e`), the full unbroken 81.3-min single-job SFT + Balanced DPO training (`6b1ec6f9cc12545d6566d221`), Gate 1 5-arm `dev_gold` selection (`6b1eda7683f78225c4a2dec7`), and the 3.0× `torch._grouped_mm` decode benchmark (`6b1ee8bc83f78225c4a2eae2`). |
 | **Modal** (1× H200 Sandbox) | **No** *(explicitly NOT claimed)* | Used strictly as overflow 1× H200 compute after HF Jobs pre-paid credits ran out, running the single-job matched 3-seed 2026 evaluation (`sb-3zMMfJTA6ENK3R2cXCT7sd`, `6,099.9s`, `~$7.69`) inside the identical `public.ecr.aws/whitecircle/halo:hopper-1.3.1` image. Full ledger in `results/nemotron_compute_ledger.json`. |
 
@@ -165,7 +169,7 @@ MODEL_ID=nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16 bash competition/pasa
 
 # 3. Run Nebius Token Factory verification & Tavily official .go.id resolution
 python3 competition/pasal_crossref/nebius_verify.py --gold test=test_gold.jsonl --model nvidia/Nemotron-3.5-Super-VL --out-dir /tmp/nebius_out
-python3 competition/pasal_crossref/nebius_escalation_audit.py --gold test=test_gold.jsonl --local-preds /tmp/tuned.jsonl --verifier-preds /tmp/nebius_ds.jsonl --out /tmp/esc.json
+python3 competition/pasal_crossref/nebius_escalation_audit.py --gold test=test_gold.jsonl --local-preds /tmp/tuned.jsonl --verifier-preds /tmp/nebius_ds.jsonl --verifier-name deepseek-ai/DeepSeek-V4.1-Flash-1017 --out /tmp/esc.json
 python3 competition/pasal_crossref/tavily_resolve.py --gold test_gold.jsonl --preds /tmp/tuned.jsonl --pasal-repo <PASAL_REPO> --catalog-jsonl <SLIM_CATALOG> --out /tmp/tavily.json
 ```
 

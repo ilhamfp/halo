@@ -1,7 +1,7 @@
 """Tavily official `.go.id` last-mile citation resolver for PasalCrossRef (partner_tracks: [nebius]).
 
 When PasalCrossRef-Nemotron extracts a valid, evidence-grounded external citation whose target
-statute is not yet indexed in Pasal.id's static 226,798-work catalog (`reason="not_found"`),
+statute is not yet indexed in Pasal.id's static 228,681-work catalog (`reason="not_found"`),
 this module resolves the citation live against official Indonesian government portals (`*.go.id`)
 via Tavily Search API with deterministic (type, number, year) verification and full API receipt logging.
 """
