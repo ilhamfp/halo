@@ -1,6 +1,10 @@
 """Unit tests for PasalCrossRef V3 scorer, baselines, replay, and evidence gates."""
 import json
+import sys
 import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from baselines import run_prod_extract_citations, run_upgraded_regex
 from pasal_replay import replay_predictions

@@ -3,7 +3,9 @@
 - **Team Lead:** `@ilhamfp`
 - **Track:** `ft-gpt-oss` (`openai/gpt-oss-20b`) · **Branch:** `pasal-gpt-oss-crossref`
 - **Interactive Space Writeup & 487-Law Explorer:** [https://huggingface.co/spaces/ilhamfp/PasalCrossRef-gpt-oss](https://huggingface.co/spaces/ilhamfp/PasalCrossRef-gpt-oss)
+- **Flagship 6-Model Explorer & Live Demo:** [https://huggingface.co/spaces/ilhamfp/PasalCrossRef](https://huggingface.co/spaces/ilhamfp/PasalCrossRef) · [https://pasal.id/rujukan-ai](https://pasal.id/rujukan-ai)
 - **Released Adapter (45.59 MB, Apache-2.0):** [https://huggingface.co/ilhamfp/Pasal-CrossRef-gpt-oss-20b](https://huggingface.co/ilhamfp/Pasal-CrossRef-gpt-oss-20b)
+- **X Launch Post:** [https://x.com/ilhamfputra/status/2132339178637811716](https://x.com/ilhamfputra/status/2132339178637811716)
 - **Frozen Datasets:** [ilhamfp/PasalCrossRef-Train-ID](https://huggingface.co/datasets/ilhamfp/PasalCrossRef-Train-ID) (`<=2024`) · [ilhamfp/PasalCrossRef-Bench-2026](https://huggingface.co/datasets/ilhamfp/PasalCrossRef-Bench-2026) (`2025 dev` + `487 unseen 2026` + `100 controls`)
 
 ---
@@ -60,7 +62,7 @@ Fine-tuning `openai/gpt-oss-20b` cleanly on a single Hopper GPU (`H200`) require
 ### Training Dynamics (Single Unbroken Modal 1× H200 Run — `192.4 min`, `$20.49`)
 - **Stage-1 SFT** (`recipe_sft.yaml`, 2 epochs = `674` steps, `bs=1, grad_accum=16`, `lr=1e-4`, cosine schedule, `9,506.1s`): training loss dropped `7.9962 -> 0.0077`, mean token accuracy rose `12.64% -> 99.90%`.
 - **Local NVMe Merge** (`merge_peft_adapters.py`, `62.5s`): zero attention-sink drift verified.
-- **Stage-2 Balanced DPO** (`recipe_dpo.yaml`, 1 epoch = `87` steps, `bs=1, grad_accum=8`, `beta=0.1`, `lr=4e-6`, `1,807.5s`): `rewards/accuracies` reached `92.5%` (step 85) / `90.0%` final, `rewards/margins = +0.1434`, `mean_token_accuracy = 99.83%`.
+- **Stage-2 Balanced DPO** (`recipe_dpo.yaml`, 1 epoch = `87` steps, `bs=1, grad_accum=8`, `beta=0.1`, `lr=4e-6`, `1,807.5s`): `rewards/accuracies` reached `92.5%` (steps 80 & 85, final logged step), `rewards/margins = +0.1434`, `mean_token_accuracy = 99.83%`.
 
 ---
 
@@ -89,7 +91,7 @@ All neural arms (`base_zs`, `sft_stage1`, `tuned`) ran in one single matched H20
 
 | Split / Arm | GrndEM | SemEM | TgtEM | GrndF1 | RepEM | HardEM | RawJSON | FSelf |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| `test_gold` / `prod_extract_citations` | 16.1677% | 16.1677% | 17.0659% | 0.8803% | — | — | 100.00% | 0 |
+| `test_gold` / `prod_extract_citations` | 16.1677% | 16.1677% | 17.0659% | 0.8803% | 27.3381% | 8.2051% | 100.00% | 0 |
 | `test_gold` / `prod_web_crossref` | 21.8563% | 21.8563% | 23.9521% | 13.1661% | 35.2518% | 12.3077% | 100.00% | 55 |
 | `test_gold` / `upgraded_regex_v3` | 72.4551% | 72.4551% | 74.8503% | 84.9587% | 89.9281% | 60.0000% | 100.00% | 0 |
 | `test_gold` / `base_zs` (3 seeds) | 48.8024% | 49.4012% | 54.3912% | 39.6583% | 70.9832% | 32.9915% | 64.17% | 0 |
