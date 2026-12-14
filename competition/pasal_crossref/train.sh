@@ -5,7 +5,18 @@
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-REPO_ROOT="$(cd "${SCRIPT_DIR}/../.." && pwd)"
+if [[ -n "${REPO_ROOT:-}" ]]; then
+    :
+elif [[ -f "${SCRIPT_DIR}/../../scripts/training/sft.py" ]]; then
+    REPO_ROOT="$(cd "${SCRIPT_DIR}/../.." && pwd)"
+elif [[ -f "/workspace/scripts/training/sft.py" ]]; then
+    REPO_ROOT="/workspace"
+elif [[ -f "$(pwd)/scripts/training/sft.py" ]]; then
+    REPO_ROOT="$(pwd)"
+else
+    echo "ERROR: Could not locate Halo scripts/training/sft.py (set REPO_ROOT=/path/to/halo)" >&2
+    exit 1
+fi
 DATASET_REPO="${DATASET_REPO:-ilhamfp/PasalCrossRef-Train-ID}"
 OUT_DIR="${OUT_DIR:-/tmp/pasal-crossref/output}"
 STAGE_DIR="/tmp/pasal-crossref"
@@ -51,7 +62,7 @@ for fn, exp_sha in expected.items():
 PY
 
 echo "=== [2/5] Stage-1 Halo 1.3.1 SFT LoRA on google/gemma-4-E4B-it (r=64, 2 epochs, lr=1e-4, sdpa, seed=42) ==="
-torchrun --standalone --nproc_per_node=1 "${REPO_ROOT}/scripts/training/sft.py" "${SCRIPT_DIR}/recipe_sft.yaml"
+torchrun --standalone --nproc_per_node=1 "${REPO_ROOT}/scripts/training/sft.py" "${SCRIPT_DIR}/recipe_sft.yaml" --report_to=none
 
 echo "=== [3/5] Merging Stage-1 SFT LoRA locally on NVMe for Stage-2 Halo Balanced DPO ==="
 SFT_DIR="$(python3 -c '
@@ -72,7 +83,7 @@ python3 "${REPO_ROOT}/scripts/after_training/merge_peft_adapters.py" \
     --dtype bfloat16
 
 echo "=== [4/5] Stage-2 Halo 1.3.1 Balanced DPO LoRA (r=32, beta=0.1, lr=4e-6, 1 epoch, sdpa, seed=42) ==="
-torchrun --standalone --nproc_per_node=1 "${REPO_ROOT}/scripts/training/preference/dpo.py" "${SCRIPT_DIR}/recipe_dpo.yaml"
+torchrun --standalone --nproc_per_node=1 "${REPO_ROOT}/scripts/training/preference/dpo.py" "${SCRIPT_DIR}/recipe_dpo.yaml" --report_to=none
 
 echo "=== [5/5] Mathematically stacking Stage-1 (r=64) + Stage-2 (r=32) -> exact r=96 PEFT adapter & verifying on GPU ==="
 DPO_DIR="$(python3 -c '

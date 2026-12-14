@@ -19,6 +19,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import shlex
 import subprocess
 import time
 from datetime import datetime, timezone
@@ -279,18 +280,20 @@ def main() -> None:
     _upload_code(vol)
 
     if args.cmd == "train":
-        cmd = ["bash", "-lc", f"OUT_DIR=/mnt/work/runs/{args.run_name} bash /mnt/work/code/train.sh"]
+        out_run = shlex.quote(f"/mnt/work/runs/{args.run_name}")
+        cmd = ["bash", "-lc", f"REPO_ROOT=/workspace OUT_DIR={out_run} bash /mnt/work/code/train.sh"]
         _run_sandbox("pasal-gemma-crossref-train", HALO_IMAGE, cmd, vol, args.timeout, args.out_dir, f"train_{args.run_name}")
     elif args.cmd == "eval":
         parts = []
         for spec in args.arm:
             name, mid = spec.split("=", 1)
-            splits_s = " ".join(args.splits)
+            splits_s = " ".join(shlex.quote(s) for s in args.splits)
             seeds_s = " ".join(str(s) for s in args.seeds)
+            out_eval = shlex.quote(f"/mnt/work/evals/{args.job_name}/{name}")
             parts.append(
-                f"python3 /mnt/work/code/eval_repro.py --model {mid} --splits {splits_s} --seeds {seeds_s} "
+                f"python3 /mnt/work/code/eval_repro.py --model {shlex.quote(mid)} --splits {splits_s} --seeds {seeds_s} "
                 f"--batch-size 32 --max-new-tokens 2048 --temperature 0.2 --top-p 0.95 --top-k 64 "
-                f"--out-dir /mnt/work/evals/{args.job_name}/{name}"
+                f"--out-dir {out_eval}"
             )
         _run_sandbox("pasal-gemma-crossref-eval", HALO_IMAGE, ["bash", "-lc", " && ".join(parts)], vol, args.timeout, args.out_dir, f"eval_{args.job_name}")
     else:

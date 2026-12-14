@@ -2,6 +2,12 @@
 import json
 import unittest
 
+import sys
+from pathlib import Path
+_DIR = str(Path(__file__).resolve().parent)
+if _DIR not in sys.path:
+    sys.path.insert(0, _DIR)
+
 from baselines import run_prod_extract_citations, run_upgraded_regex
 from pasal_replay import replay_predictions
 from scorer import aggregate_scores, canonical_tuple, check_evidence, paired_family_bootstrap_ci, score_item

@@ -3,11 +3,12 @@
 > *"We operate an Indonesian legal information platform. We took a real production data-processing problem, built a frozen zero-leakage evaluation from actual 2026 legislation, and used White Circle Halo 1.3.1 on Modal 1× H200 GPUs to turn `google/gemma-4-E4B-it` into a compact 399 MB stacked LoRA adapter that beats 6.5× larger Gemma-4-26B and serves at 19.3 articles/sec."*
 
 **Track:** Gemma Post-Training (`ft-gemma`) + Best Use of Modal (`modal`)  
-**Team Lead:** `@ilhamfp` · **Platform:** [Pasal.id](https://pasal.id)  
+**Team lead: @ilhamfp** · **Branch:** `pasal-gemma-crossref` · **Platform:** [Pasal.id](https://pasal.id)  
 **Base Model:** [`google/gemma-4-E4B-it`](https://huggingface.co/google/gemma-4-E4B-it) (Gemma Terms of Use)  
 **Released Stacked `r=96` LoRA Adapter (`399.3 MiB` BF16):** [`ilhamfp/Pasal-CrossRef-Gemma-4-E4B`](https://huggingface.co/ilhamfp/Pasal-CrossRef-Gemma-4-E4B)  
 **Datasets:** [`ilhamfp/PasalCrossRef-Train-ID`](https://huggingface.co/datasets/ilhamfp/PasalCrossRef-Train-ID) (`<=2024`) · [`ilhamfp/PasalCrossRef-Bench-2026`](https://huggingface.co/datasets/ilhamfp/PasalCrossRef-Bench-2026) (`487` post-cutoff 2026 items + `100` general controls)  
-**Interactive Space & Visual Walkthrough:** [`https://huggingface.co/spaces/ilhamfp/PasalCrossRef-Gemma`](https://huggingface.co/spaces/ilhamfp/PasalCrossRef-Gemma)  
+**Interactive Track Space:** [`https://huggingface.co/spaces/ilhamfp/PasalCrossRef-Gemma`](https://huggingface.co/spaces/ilhamfp/PasalCrossRef-Gemma) · **Flagship Explorer:** [`https://huggingface.co/spaces/ilhamfp/PasalCrossRef`](https://huggingface.co/spaces/ilhamfp/PasalCrossRef)  
+**Live Modal-Backed Web Demo:** [`https://pasal.id/rujukan-ai`](https://pasal.id/rujukan-ai) ([EN](https://pasal.id/en/rujukan-ai)) · **X Post:** [`https://x.com/ilhamfputra/status/2132339178637811716`](https://x.com/ilhamfputra/status/2132339178637811716)  
 **Halo Base Commit & Image:** `b9da225f323f6deb8153d9db6b7fc401abca8b73` · `public.ecr.aws/whitecircle/halo:hopper-1.3.1` & `halo:vllm-0.32.0-1.3.1`
 
 ---
@@ -121,8 +122,8 @@ Base `google/gemma-4-E4B-it` and our uploaded Hub adapter `ilhamfp/Pasal-CrossRe
 ### Zero-Circularity Label-Source & Per-Stratum Breakdown (`test_gold`, 3 seeds)
 - `triple_consensus` (`118 × 3 = 354` runs): **100.00% GrndEM / 100.00% F1**!
 - `blinded_adj:pick_cand` (`155 × 3 = 465` runs): **93.55% GrndEM / 95.48% SemEM / 97.34% F1**!
-- `blinded_adj:custom` (`61 × 3 = 183` runs — items where all three 20B–26B teachers scored 0% EM): **40.98% GrndEM / 48.63% SemEM / 75.01% F1** despite 0% adjudicator labels in training!
-- **Per-stratum highlights (`test_gold`):** `representative` (139): `42.9% →` **97.1%** · `hard:generic_deleg` (16): `25.0% →` **100.0%** · `hard:savings_clause` (18): `22.2% →` **100.0%** · `hard:operative_repeal` (24): `25.0% →` **95.8%** (+15.2 pp above Qwen3-4B!) · `hard:pasal_perubahan` (15): `20.0% →` **86.7%** (+8.9 pp above Qwen3-4B!) · `hard:coord_list` (27): `33.3% →` **86.4%** · `hard:tidak_berlaku_only` (17): `27.5% →` **84.3%** (+15.7 pp above Qwen3-4B!) · `hard:amend_chain` (19): `24.6% →` **73.7%** · `hard:range` (20): `25.0% →` **68.3%** · `hard:mengingat` (19): `15.8% →` **63.2%** · `hard:pasal_perubahan_quoted_ref` (20): `15.0% →` **28.3%**.
+- `blinded_adj:custom` (`61 × 3 = 183` runs — hard non-consensus items where all three 20B–26B teachers score `0.0–4.9%` EM [`GPT-OSS` `0.0%`, `Gemma-26B` `3.3%`, `Mistral-24B` `4.9%`] and untouched `Gemma-4-E4B` scores `6.56%`): **40.98% GrndEM / 48.63% SemEM / 75.01% F1** (`+34.4 pp` over base, `+36.1–41.0 pp` over teachers) despite 0% adjudicator labels in training!
+- **Per-stratum highlights (`test_gold`, matched base → tuned):** `representative` (139): `42.9% →` **97.1%** · `hard:generic_deleg` (16): `4.2% →` **100.0%** · `hard:savings_clause` (18): `27.8% →` **100.0%** · `hard:operative_repeal` (24): `25.0% →` **95.8%** (+15.3 pp above Qwen3-4B!) · `hard:pasal_perubahan` (15): `51.1% →` **86.7%** (+8.9 pp above Qwen3-4B!) · `hard:coord_list` (27): `21.0% →` **86.4%** · `hard:tidak_berlaku_only` (17): `13.7% →` **84.3%** (+15.7 pp above Qwen3-4B!) · `hard:amend_chain` (19): `19.3% →` **73.7%** · `hard:range` (20): `30.0% →` **68.3%** · `hard:mengingat` (19): `50.9% →` **63.2%** · `hard:pasal_perubahan_quoted_ref` (20): `0.0% →` **28.3%**.
 
 ---
 
@@ -153,7 +154,7 @@ Replayed through Pasal.id's unchanged `WorkIndex.resolve()` over **226,798 works
 
 ## 6. General Capability Controls & Candid Limitations
 
-- **100 Unrelated General Controls (0% prompt overlap, 3 seeds):** `general/tools` **100.0%** (base 100.0%), `fresh/tools` **95.0%** (base 100.0%, `-5.0 pp`), `general/instructions` **90.0%** (base 86.7%, **+3.3 pp**), `general/knowledge` **91.7%** (base 86.7%, **+5.0 pp**), `general/math` **70.0% strict / 70.0% extracted** (base `70.0% / 70.0%`, **0.0 pp zero forgetting** — far superior retention vs `Qwen3-4B`!).
+- **100 Unrelated General Controls (0% prompt overlap, 3 seeds, 300 graded runs):** Overall across all 5 buckets rises **`88.67% → 89.33%` (`+0.67 pp`)** — `general/tools` **100.0%** (base 100.0%), `general/instructions` **90.0%** (base 86.7%, **+3.3 pp**), `general/knowledge` **91.7%** (base 86.7%, **+5.0 pp**), `general/math` **70.0% strict / 70.0% extracted** (base `70.0% / 70.0%`, **0.0 pp zero forgetting** — far superior retention vs `Qwen3-4B`!), and `fresh/tools` **95.0%** (base 100.0%, `-5.0 pp`, 3/60 misses).
 - **Remaining errors (`test_gold` seed 42: `45/334` misses):** `28` missed/extra target (concentrated in `hard:pasal_perubahan_quoted_ref` and long `mengingat`/`range` lists), `8` verbatim evidence-quote shortenings (`88.52%` SemEM vs `86.23%` GrndEM), `6` false self-link items (`15.0/1k` — all inside nested quoted `Pasal I` blocks, down `-90.9%` vs prod web's `164.7/1k`), `2` relation-only, `1` invalid JSON.
 - **Adapter size note:** Stacking `r=64` SFT + `r=32` DPO across all 258 `language_model` attention+MLP projections of Gemma-4-E4B (42 layers, `intermediate_size=10240`) yields `209.3M` LoRA parameters = **`399.26 MiB` (`418.7 MB`)** in BF16 — 40× smaller than the 16.0 GB full BF16 weights and well within HF's 100 GB storage budget.
 - **Evaluation limitation:** Independent Indonesian lawyer IAA has not yet been completed on held-out gold labels (a stratified 40-item blind human audit sheet is prepared for owner review). Always keep deterministic `check_evidence()` gating enabled in production and route flagged `pasal_perubahan_quoted_ref` clauses to human review.
@@ -162,9 +163,10 @@ Replayed through Pasal.id's unchanged `WorkIndex.resolve()` over **226,798 works
 
 ## 7. Platforms Used & Exact Reproducibility
 
-- **Modal 1× NVIDIA H200 (141 GB SXM) — 100% of GPU compute (`partner_tracks: [modal]`):**
-  - `10` total Sandboxes (`7` completed, `3` early smoke/image-builder diagnostics), **`270.93` total GPU minutes (`$22.53` GPU-only / `$28.85` all-in @ `$0.001386/s` H200 + CPU + RAM)**; `256.64` completed GPU minutes (`$27.33` all-in). Full itemized receipt ledger with every Modal Sandbox ID (`sb-...`) in [results/modal_cost_ledger.json](results/modal_cost_ledger.json).
-  - Powered 5-step smoke validation, single-job 66.9-min Halo 1.3.1 SFT+Merge+DPO+Stack training (`sb-6jzrRddlYvHf95BbOYSu0X`, `$7.13`), 2025 dev 3-arm selection (`sb-fDjJQflimDTjG4jz32Re4N`), official matched 3-seed 2026 evaluation (`sb-PZd2t7BJ8kP9gFo4w55zi2`), Stage-1 SFT 2026 ablation (`sb-GQXVBScBOA6Noej0pt3If0`), and both Modal vLLM serving benchmarks (`sb-A1ZjF8GTyYhzzk8FvNO5jd` LoRA & `sb-Hb2qmIox8wIm2ERoH000F8` NVMe-folded merged).
+- **Modal (`partner_tracks: [modal]`) — 100% of GPU compute + live serverless web deployment:**
+  - `10` total `1× NVIDIA H200 (141 GB SXM)` Sandboxes with Modal Volume v2 (`pasal-gemma-crossref-vol`, zero custom Docker builds via official Halo ECR containers): `7` completed, `3` early smoke/diagnostic, **`270.93` total GPU minutes (`$22.53` GPU-only / `$28.85` all-in @ `$0.001386/s` H200 + CPU + RAM)**; `256.64` completed GPU minutes (`$27.33` all-in). Full itemized receipt ledger with every Modal Sandbox ID (`sb-...`) in [results/modal_cost_ledger.json](results/modal_cost_ledger.json).
+  - Powered 5-step smoke validation (`sb-hDcn8sJ8mB650nmWgQgC56`), single-job 66.9-min Halo 1.3.1 SFT+Merge+DPO+Stack training (`sb-6jzrRddlYvHf95BbOYSu0X`, **`$7.13`** all-in), 2025 dev 3-arm selection (`sb-fDjJQflimDTjG4jz32Re4N`), official matched 3-seed 2026 evaluation (`sb-PZd2t7BJ8kP9gFo4w55zi2`), Stage-1 SFT 2026 ablation (`sb-GQXVBScBOA6Noej0pt3If0`), and both Modal vLLM serving benchmarks (`sb-A1ZjF8GTyYhzzk8FvNO5jd` LoRA & `sb-Hb2qmIox8wIm2ERoH000F8` NVMe-folded merged, **`19.34 articles/sec`**, **`$0.0717/1k` GPU-only / `$0.0918/1k` all-in**).
+  - **Live serverless production deployment:** Modal serverless **L40S** vLLM inference powers our live Pasal.id web application at [pasal.id/rujukan-ai](https://pasal.id/rujukan-ai) ([EN](https://pasal.id/en/rujukan-ai)), connecting Halo training on Modal H200 Sandboxes directly to live user-facing Indonesian legal citation extraction.
   - Self-contained Modal runner included at [modal_runner.py](modal_runner.py).
 - **White Circle Halo 1.3.1 (`hopper-1.3.1` & `vllm-0.32.0-1.3.1`):** Official training scripts, `#411` Gemma-4 audio-tower fix, and vLLM serving container.
 - **Hugging Face Hub:** Hosts frozen shared datasets (`PasalCrossRef-Train-ID`, `PasalCrossRef-Bench-2026`), base model (`google/gemma-4-E4B-it`), compact stacked `r=96` LoRA adapter (`ilhamfp/Pasal-CrossRef-Gemma-4-E4B`), and static interactive Space (`ilhamfp/PasalCrossRef-Gemma`).
