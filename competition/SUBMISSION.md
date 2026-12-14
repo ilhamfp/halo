@@ -18,7 +18,7 @@
 
 ## What changed and why
 
-We build **[Pasal.id](https://pasal.id)**, an Indonesian legal search platform indexing **226,798 public regulations** where articles constantly cite, amend, or repeal other statutes. Pasal.id's production web regex (`crossref.ts`) missed over half of valid links, emitted **164.7 broken self-links per 1,000 articles** on quoted amendments and external references, and detected **0.0** operative repeal/amendment links.
+We operate **[Pasal.id](https://pasal.id)**, a live production Indonesian legal platform serving **tens of thousands of daily visitors** browsing **226,798 public regulations** where articles constantly cite, amend, or repeal other statutes. Pasal.id's production web regex (`crossref.ts`) missed over half of valid links, emitted **164.7 broken self-links per 1,000 articles** on quoted amendments and external references, and detected **0.0** operative repeal/amendment links.
 
 ![What a legal cross-reference looks like across Pasal.id's 226,798 laws](pasal_crossref/assets/fig1_problem_pdf_web.png)
 

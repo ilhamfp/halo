@@ -11,7 +11,7 @@
 
 ## Plain-English Overview (Start Here)
 
-Every Indonesian statute—from national Acts (`UU`) and Government Regulations (`PP`) down to Ministerial (`Permen`) and Regional (`Perda`/`Perbup`) decrees—constantly points to, amends, or repeals other statutes. On **[Pasal.id](https://pasal.id)**, we maintain a searchable public catalog of **226,798 Indonesian regulations**. Turning statutory cross-references into trustworthy clickable links (and warning readers when a clause has been amended or repealed) is the core graph problem of Indonesian legal search.
+Every Indonesian statute—from national Acts (`UU`) and Government Regulations (`PP`) down to Ministerial (`Permen`) and Regional (`Perda`/`Perbup`) decrees—constantly points to, amends, or repeals other statutes. We operate **[Pasal.id](https://pasal.id)**, a live production Indonesian legal platform serving **tens of thousands of daily visitors** browsing **226,798 public regulations**. Turning statutory cross-references into trustworthy clickable links (and warning readers when a clause has been amended or repealed) is the core graph problem of Indonesian legal search.
 
 ![What a legal cross-reference looks like across Pasal.id's 226,798 laws](assets/fig1_problem_pdf_web.png)
 
