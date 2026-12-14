@@ -15,7 +15,7 @@
 
 ## Plain-English Overview (Start Here)
 
-We operate **[Pasal.id](https://pasal.id)**, an Indonesian legal platform indexing **226,798 public regulations**. Indonesian laws constantly reference, amend, and repeal one another. Our legacy pattern-matching rules (regex) missed more than half of valid citations, created **165 broken self-links per 1,000 articles**, and detected **zero** repeal or amendment links.
+We operate **[Pasal.id](https://pasal.id)**, a live production Indonesian legal platform serving **tens of thousands of daily visitors** browsing **226,798 public regulations**. Indonesian laws constantly reference, amend, and repeal one another. Our legacy pattern-matching rules (regex) missed more than half of valid citations, created **165 broken self-links per 1,000 articles**, and detected **zero** repeal or amendment links.
 
 Running **White Circle Halo 1.3.1** end-to-end on **Modal 1× H200** GPUs (a single 67-minute run costing **$7.13** all-in), we post-trained **`google/gemma-4-E4B-it`** strictly on laws enacted up to 2024 and mathematically stacked Stage-1 SFT (`r=64`) + Stage-2 Balanced DPO (`r=32`) into **one exact `r=96` PEFT LoRA adapter (`399.3 MiB` BF16 — 40× smaller than 16 GB full weights, `max_delta_abs_diff = 9.31e-10`)**. Tested strictly on **487 unseen 2026 articles** across **416 disjoint law families**, full-article exact match jumped from **31.84% → 86.23%** on `test_gold` (**+54.39 pp**, beating 6.5× larger `Gemma-4-26B` by **+14.07 pp** and hand-tuned regex by **+13.77 pp**) and **87.50%** on live 2026 BPK PDFs—while preserving **zero forgetting** across general instruction, knowledge, and math controls and serving at **19.34 articles/sec (`$0.0717/1k` GPU-only)** on Modal 1× H200 vLLM.
 

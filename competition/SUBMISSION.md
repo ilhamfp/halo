@@ -18,7 +18,7 @@
 
 ## Why `ft-gemma` + `modal` Deserves to Win
 
-We operate **[Pasal.id](https://pasal.id)**, an Indonesian legal platform indexing **226,798 public regulations**. Indonesian statutes constantly cite, amend, and repeal one another, but our legacy web regex missed over half of valid links, emitted **164.7 broken self-links per 1,000 articles**, and found **zero** repeal or amendment links.
+We operate **[Pasal.id](https://pasal.id)**, a live production Indonesian legal platform serving **tens of thousands of daily visitors** browsing **226,798 public regulations** (with live inference running today at **[pasal.id/rujukan-ai](https://pasal.id/rujukan-ai)** on Modal serverless L40S). Indonesian statutes constantly cite, amend, and repeal one another, but our legacy web regex missed over half of valid links, emitted **164.7 broken self-links per 1,000 articles**, and found **zero** repeal or amendment links.
 
 ![What a legal cross-reference looks like across Pasal.id's 226,798 laws](pasal_crossref/assets/fig1_problem_pdf_web.png)
 
