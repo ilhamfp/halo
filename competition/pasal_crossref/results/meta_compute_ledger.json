@@ -1,0 +1,68 @@
+{
+  "track": "ft-meta",
+  "base_model": "meta-models/Muse-Glimmer-30B",
+  "base_revision": "1297fd7dfeac4598948a5d15886968435c81c2b7",
+  "container_image": "public.ecr.aws/whitecircle/halo:hopper-1.3.1",
+  "partner_tracks_claimed": [],
+  "provider_disclosure": "100% of ft-meta GPU compute ran on Modal 1x NVIDIA H200 (141 GiB SXM) Sandboxes using official White Circle Halo 1.3.1 ECR containers; Modal is disclosed transparently and NOT claimed in partner_tracks for ft-meta.",
+  "jobs": [
+    {
+      "stage": "smoke_v1_effort_probe_and_base_dev",
+      "provider": "Modal",
+      "gpu": "1x H200",
+      "sandbox_id": "sb-VepSOlmFpgpU0OSPPcdkGD",
+      "wall_seconds": 1737.88,
+      "est_usd_all_in": 3.0847,
+      "finished_utc": "2026-12-13T16:40:19.874394+00:00",
+      "notes": "Cached Muse-Glimmer-30B on Volume, ran reasoning_effort={none,low,high} 12-item probe, scored base_muse_low on 2025 dev_gold (86.32% EM, 94.3% RawJSON); exited at smoke SFT due to aiohttp version mismatch (fixed in smoke_v2)."
+    },
+    {
+      "stage": "smoke_v2_sft_merge_dpo_stack_parity",
+      "provider": "Modal",
+      "gpu": "1x H200",
+      "sandbox_id": "sb-o9tbKqMF6IEyOHYKTGMoSW",
+      "wall_seconds": 639.94,
+      "est_usd_all_in": 1.1359,
+      "finished_utc": "2026-12-13T16:54:15.828463+00:00",
+      "notes": "End-to-end 5-step SFT r=32 -> streaming merge -> 5-step DPO r=16 -> stacked r=48 PEFT adapter GPU parity smoke test passed."
+    },
+    {
+      "stage": "train_candidate1_muse_v3_ep1_dpo_winner",
+      "provider": "Modal",
+      "gpu": "1x H200",
+      "sandbox_id": "sb-KwMZZ0LIxheRjPdA6li4fP",
+      "wall_seconds": 8492.45,
+      "est_usd_all_in": 15.0738,
+      "finished_utc": "2026-12-13T19:17:08.199276+00:00",
+      "notes": "Winning single unbroken training run: Stage-1 SFT (r=32, lr=6e-5, 1 ep, 5,150.7s) -> NVMe streaming merge (162.5s) -> Stage-2 Balanced DPO (r=16, lr=4e-6, beta=0.1, 1 ep, 2,017.5s) -> exact stacked r=48 adapter (548.54 MB, max_delta=0.0, top1 GPU parity=True) + dev_gold scoring (89.15% EM, 92.95% F1, 100% RawJSON, 0 FSelf)."
+    },
+    {
+      "stage": "train_candidate2_lr2e5_aborted_spend_limit",
+      "provider": "Modal",
+      "gpu": "1x H200",
+      "sandbox_id": "sb-72lPOdBwkgbALvOjU7X1Wk",
+      "wall_seconds": 3185.04,
+      "est_usd_all_in": 5.6533,
+      "finished_utc": "2026-12-13T20:13:17.784233+00:00",
+      "notes": "Secondary low-LR candidate run terminated at Modal workspace spend limit before completion; Candidate 1 had already cleared Gate 1 on dev_gold (89.15% EM / 92.95% F1) and uploaded."
+    },
+    {
+      "stage": "eval_matched_2026_3seed_all_3_arms",
+      "provider": "Modal",
+      "gpu": "1x H200",
+      "sandbox_id": "sb-QzO6QZm56o30QYRgbKL0qT",
+      "wall_seconds": 7631.73,
+      "est_usd_all_in": 13.5460,
+      "finished_utc": "2026-12-14T02:33:00+00:00",
+      "notes": "Single-job matched 3-seed (42/43/44) evaluation of tuned (1,907.6s), sft_stage1 (1,833.7s), and base_zs (3,795.1s) across all 487 unseen 2026 articles + 100 general controls (5,283 total generations, 100% prompt_sha256 parity)."
+    }
+  ],
+  "totals": {
+    "n_jobs": 5,
+    "total_wall_seconds": 21687.04,
+    "total_gpu_minutes": 361.45,
+    "total_est_usd_all_in": 38.4937,
+    "final_train_run_minutes": 141.54,
+    "final_train_run_usd": 15.0738
+  }
+}

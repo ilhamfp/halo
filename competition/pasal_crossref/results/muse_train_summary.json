@@ -1,0 +1,98 @@
+{
+  "run_name": "muse_v3_ep1_dpo",
+  "base_model": "meta-models/Muse-Glimmer-30B",
+  "base_revision": "1297fd7dfeac4598948a5d15886968435c81c2b7",
+  "reasoning_effort": "low",
+  "target_model_repo": "ilhamfp/Pasal-CrossRef-Muse-Glimmer-30B",
+  "sft_seconds": 5150.74,
+  "streaming_merge_seconds": 162.48,
+  "dpo_seconds": 2017.47,
+  "total_seconds": 8437.79,
+  "sft_adapter_sha256": "906d649271dc37b444da68c44c1d5daff5353fb0fcc2f29653d9275259cfb594",
+  "dpo_adapter_sha256": "74b478d4a00578d3d9e822d4a4d122ccb92fab3d4e966e2b1c58485a7c3320ef",
+  "stacked_adapter": {
+    "r1": 32,
+    "alpha1": 64.0,
+    "r2": 16,
+    "alpha2": 32.0,
+    "r_combined": 48,
+    "alpha_combined": 96,
+    "n_tensors": 728,
+    "dtype": "torch.bfloat16",
+    "adapter_bytes": 575188288,
+    "adapter_mb": 548.54,
+    "adapter_sha256": "58689ba31d54ec85b6729ba2f5d1842915aadf55460bd6dabc8e8fdae8b6a97b",
+    "max_delta_abs_diff": 0.0
+  },
+  "gpu_parity": {
+    "max_weight_abs_diff": 0.0002441,
+    "per_layer_weight_max_diff": {
+      "model.language_model.layers.0.mlp.down_proj.weight": 0.0001221,
+      "model.language_model.layers.0.mlp.gate_proj.weight": 0.0001221,
+      "model.language_model.layers.24.mlp.up_proj.weight": 0.0001221,
+      "model.language_model.layers.32.mlp.down_proj.weight": 0.0001221,
+      "model.language_model.layers.4.self_attn.o_proj.weight": 0.0002441,
+      "model.language_model.layers.9.self_attn.v_proj.weight": 0.0001221
+    },
+    "max_logit_abs_diff": 0.625,
+    "mean_logit_abs_diff": 0.117534,
+    "top1_token_match": true,
+    "logits_finite": true,
+    "probe_logits_head": [
+      -16.5,
+      -16.375,
+      -16.125,
+      -16.5,
+      -16.5,
+      -16.75,
+      -16.5,
+      -16.875
+    ]
+  },
+  "sft_dev_meta": {
+    "seeds": [
+      42
+    ],
+    "reasoning_effort": "low",
+    "n_prompts": 312,
+    "n_predictions": 312,
+    "gen_seconds": 546.24,
+    "total_in_tokens": 527335,
+    "total_out_tokens": 55039,
+    "n_reasoned": 0,
+    "n_length_trunc": 0,
+    "temperature": 0.2,
+    "top_p": 0.95,
+    "top_k": 64,
+    "batch_size": 24,
+    "gpu_mem": {
+      "alloc_gib": 55.49,
+      "reserved_gib": 72.86,
+      "max_alloc_gib": 70.28,
+      "total_gib": 139.81
+    }
+  },
+  "dpo_dev_meta": {
+    "seeds": [
+      42
+    ],
+    "reasoning_effort": "low",
+    "n_prompts": 312,
+    "n_predictions": 312,
+    "gen_seconds": 475.05,
+    "total_in_tokens": 527335,
+    "total_out_tokens": 55247,
+    "n_reasoned": 0,
+    "n_length_trunc": 0,
+    "temperature": 0.2,
+    "top_p": 0.95,
+    "top_k": 64,
+    "batch_size": 24,
+    "gpu_mem": {
+      "alloc_gib": 55.49,
+      "reserved_gib": 73.08,
+      "max_alloc_gib": 70.28,
+      "total_gib": 139.81
+    }
+  }
+}

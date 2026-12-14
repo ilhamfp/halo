@@ -1,0 +1,1248 @@
+{
+  "source": "Firecrawl v2 /v2/search + /v2/scrape (native parsers=['pdf']) on peraturan.bpk.go.id — ZERO Pasal.id DB overlap",
+  "laws_harvested": 16,
+  "units_extracted": 48,
+  "sections": {
+    "mengingat": 11,
+    "ketentuan_penutup": 9,
+    "batang_tubuh": 25,
+    "pasal_perubahan": 3
+  },
+  "types": {
+    "UU": 1,
+    "PP": 3,
+    "PERPRES": 2,
+    "PERMEN": 2,
+    "PERGUB": 1,
+    "PERBUP": 4,
+    "PERBAN": 2,
+    "KEPPRES": 1
+  },
+  "tags": {
+    "mengingat": 11,
+    "coord_list": 7,
+    "external_explicit": 16,
+    "savings_clause": 3,
+    "likely_negative": 19,
+    "rel_ayat": 13,
+    "pasal_perubahan": 3,
+    "amend_chain": 11,
+    "pasal_perubahan_quoted_ref": 2,
+    "operative_repeal": 1,
+    "self_pasal": 7,
+    "generic_deleg": 2
+  },
+  "estimated_firecrawl_credits": 202,
+  "sha256": "91a9645a030638868379ec8a76984bdb0221c3e838fc96aba43e93464722f202",
+  "laws": [
+    {
+      "url": "https://peraturan.bpk.go.id/Details/359755/uu-no-27-tahun-2026-pelindungan-ketenagakerjaan",
+      "pdf_url": "https://peraturan.bpk.go.id/Download/425330/UU%20Nomor%2027%20Tahun%202026.pdf",
+      "status": "skipped_already_in_corpus",
+      "triple": [
+        "UU",
+        "27",
+        2026
+      ]
+    },
+    {
+      "url": "https://peraturan.bpk.go.id/Details/350166/uu-no-4-tahun-2026",
+      "pdf_url": "https://peraturan.bpk.go.id/Download/413875/UU%20Nomor%204%20Tahun%202026.pdf",
+      "status": "skipped_already_in_corpus",
+      "triple": [
+        "UU",
+        "4",
+        2026
+      ]
+    },
+    {
+      "url": "https://peraturan.bpk.go.id/Details/337869/uu-no-1-tahun-2026",
+      "pdf_url": "https://peraturan.bpk.go.id/Download/400929/UU%20Nomor%201%20Tahun%202026.pdf",
+      "status": "skipped_already_in_corpus",
+      "triple": [
+        "UU",
+        "1",
+        2026
+      ]
+    },
+    {
+      "url": "https://peraturan.bpk.go.id/Details/350096/uu-no-5-tahun-2026",
+      "pdf_url": "https://peraturan.bpk.go.id/Download/413801/UU%20Nomor%205%20Tahun%202026.pdf",
+      "status": "skipped_already_in_corpus",
+      "triple": [
+        "UU",
+        "5",
+        2026
+      ]
+    },
+    {
+      "url": "https://peraturan.bpk.go.id/Details/349942/uu-no-3-tahun-2026",
+      "pdf_url": "https://peraturan.bpk.go.id/Download/413642/UU%20Nomor%203%20Tahun%202026.pdf",
+      "status": "ok",
+      "type_code": "UU",
+      "number": "3",
+      "year": 2026,
+      "title_id": "UU Nomor 3 Tahun 2026 tentang UU No. 3 Tahun 2026 tentang Pelindungan Saksi dan Korban",
+      "markdown_chars": 73590,
+      "markdown_sha256": "25cda4739a6fe0f3",
+      "units_extracted": 4
+    },
+    {
+      "url": "https://peraturan.bpk.go.id/Details/359756/uu-no-10-tahun-2026-pengaturan-reforma-agraria",
+      "status": "detail_failed",
+      "error": "HTTP 400: Absolute URLs not allowed inside tunnel\n"
+    },
+    {
+      "url": "https://peraturan.bpk.go.id/Details/338666/uu-no-17-tahun-2025",
+      "status": "detail_failed",
+      "error": "HTTP 400: Absolute URLs not allowed inside tunnel\n"
+    },
+    {
+      "url": "https://peraturan.bpk.go.id/Details/234935/uu-no-1-tahun-2023",
+      "status": "detail_failed",
+      "error": "HTTP 400: Absolute URLs not allowed inside tunnel\n"
+    },
+    {
+      "url": "https://peraturan.bpk.go.id/Details/347926/pp-no-7-tahun-2026",
+      "status": "detail_failed",
+      "error": "HTTP 400: Absolute URLs not allowed inside tunnel\n"
+    },
+    {
+      "url": "https://peraturan.bpk.go.id/Details/349409/pp-no-16-tahun-2026",
+      "status": "detail_failed",
+      "error": "HTTP 400: Absolute URLs not allowed inside tunnel\n"
+    },
+    {
+      "url": "https://peraturan.bpk.go.id/Details/246523/uu-no-6-tahun-2023",
+      "status": "detail_failed",
+      "error": "HTTP 400: Absolute URLs not allowed inside tunnel\n"
+    },
+    {
+      "url": "https://peraturan.bpk.go.id/Details/361041/peraturan-lps-no-4-tahun-2026-perubahan-atas-undang-undang-nomor-4-tahun-2023-te",
+      "status": "detail_failed",
+      "error": "HTTP 400: Absolute URLs not allowed inside tunnel\n"
+    },
+    {
+      "url": "https://peraturan.bpk.go.id/Details/348700/pp-no-1-tahun-2026",
+      "status": "detail_failed",
+      "error": "HTTP 400: Absolute URLs not allowed inside tunnel\n"
+    },
+    {
+      "url": "https://peraturan.bpk.go.id/Details/343972/pp-no-3-tahun-2026",
+      "status": "detail_failed",
+      "error": "HTTP 400: Absolute URLs not allowed inside tunnel\n"
+    },
+    {
+      "url": "https://peraturan.bpk.go.id/Details/349943/pp-no-2-tahun-2026",
+      "status": "detail_failed",
+      "error": "HTTP 400: Absolute URLs not allowed inside tunnel\n"
+    },
+    {
+      "url": "https://peraturan.bpk.go.id/Details/347927/pp-no-8-tahun-2026",
+      "pdf_url": "https://peraturan.bpk.go.id/Download/411502/PP%20Nomor%208%20Tahun%202026.pdf",
+      "status": "ok",
+      "type_code": "UU",
+      "number": "8",
+      "year": 2026,
+      "title_id": "UU Nomor 8 Tahun 2026 tentang PERUBAHAN ATAS PERATURAN PEMERINTAH NOMOR 23 TAHUN 2021 TENTANG PENYELENGGARAAN KEHUTANAN",
+      "markdown_chars": 7156,
+      "markdown_sha256": "63bfdf77a047ab05",
+      "units_extracted": 2
+    },
+    {
+      "url": "https://peraturan.bpk.go.id/Details/348701/pp-no-4-tahun-2026",
+      "pdf_url": "https://peraturan.bpk.go.id/Download/412362/PP%20Nomor%204%20Tahun%202026.pdf",
+      "status": "skipped_already_in_corpus",
+      "triple": [
+        "UU",
+        "4",
+        2026
+      ]
+    },
+    {
+      "url": "https://peraturan.bpk.go.id/Details/351388/pp-no-30-tahun-2026",
+      "pdf_url": "https://peraturan.bpk.go.id/Download/415168/PP%20Nomor%2030%20Tahun%202026.pdf",
+      "status": "ok",
+      "type_code": "UU",
+      "number": "30",
+      "year": 2026,
+      "title_id": "UU Nomor 30 Tahun 2026 tentang JENIS DAN TARIF ATAS JENIS PENERIMAAN NEGARA BUKAN PAJAK",
+      "markdown_chars": 69273,
+      "markdown_sha256": "448b1f6e43a38a92",
+      "units_extracted": 4
+    },
+    {
+      "url": "https://peraturan.bpk.go.id/Details/349944/pp-no-21-tahun-2026",
+      "pdf_url": "https://peraturan.bpk.go.id/Download/413644/PP%20Nomor%2021%20Tahun%202026.pdf",
+      "status": "ok",
+      "type_code": "PP",
+      "number": "21",
+      "year": 2026,
+      "title_id": "PP Nomor 21 Tahun 2026 tentang PERUBAHAN KETIGA ATAS PERATURAN PEMERINTAH NOMOR 36 TAHUN 2023 TENTANG DEVISA HASIL EKSPOR DARI KEGIATAN PENGUSAHAAN, PENGELOLAAN, DAN/ATAU PENGOLAHAN SUMBER DAYA ALAM",
+      "markdown_chars": 15352,
+      "markdown_sha256": "48f34d32cc475cc6",
+      "units_extracted": 3
+    },
+    {
+      "url": "https://peraturan.bpk.go.id/Details/349415/pp-no-20-tahun-2026",
+      "pdf_url": "https://peraturan.bpk.go.id/Download/413101/PP%20Nomor%2020%20Tahun%202026.pdf",
+      "status": "ok",
+      "type_code": "UU",
+      "number": "20",
+      "year": 2026,
+      "title_id": "UU Nomor 20 Tahun 2026 tentang PERUBAHAN ATAS PERATURAN PEMERINTAH NOMOR 55 TAHUN 2022 TENTANG PENYESUAIAN PENGATURAN DI BIDANG PAJAK PENGHASILAN",
+      "markdown_chars": 34317,
+      "markdown_sha256": "4175caf12433f859",
+      "units_extracted": 1
+    },
+    {
+      "url": "https://peraturan.bpk.go.id/Details/349414/pp-no-19-tahun-2026",
+      "status": "detail_failed",
+      "error": "HTTP 400: Absolute URLs not allowed inside tunnel\n"
+    },
+    {
+      "url": "https://peraturan.bpk.go.id/Details/360186/perwali-kota-kupang-no-22-tahun-2026-perubahan-rencana-kerja-pemerintah-daerah-k",
+      "status": "detail_failed",
+      "error": "HTTP 400: Absolute URLs not allowed inside tunnel\n"
+    },
+    {
+      "url": "https://peraturan.bpk.go.id/Details/347924/pp-no-5-tahun-2026",
+      "status": "detail_failed",
+      "error": "HTTP 400: Absolute URLs not allowed inside tunnel\n"
+    },
+    {
+      "url": "https://peraturan.bpk.go.id/Details/349418/perpres-no-17-tahun-2026",
+      "status": "detail_failed",
+      "error": "HTTP 400: Absolute URLs not allowed inside tunnel\n"
+    },
+    {
+      "url": "https://peraturan.bpk.go.id/Details/347930/perpres-no-6-tahun-2026",
+      "status": "detail_failed",
+      "error": "HTTP 400: Absolute URLs not allowed inside tunnel\n"
+    },
+    {
+      "url": "https://peraturan.bpk.go.id/Details/343427/perpres-no-1-tahun-2026",
+      "status": "detail_failed",
+      "error": "HTTP 400: Absolute URLs not allowed inside tunnel\n"
+    },
+    {
+      "url": "https://peraturan.bpk.go.id/Details/348120/perpres-no-13-tahun-2026",
+      "status": "detail_failed",
+      "error": "HTTP 400: Absolute URLs not allowed inside tunnel\n"
+    },
+    {
+      "url": "https://peraturan.bpk.go.id/Details/348119/perpres-no-12-tahun-2026",
+      "status": "detail_failed",
+      "error": "HTTP 400: Absolute URLs not allowed inside tunnel\n"
+    },
+    {
+      "url": "https://peraturan.bpk.go.id/Details/349419/perpres-no-18-tahun-2026",
+      "pdf_url": "https://peraturan.bpk.go.id/Download/413105/Perpres%20No.%2018%20Tahun%202026.pdf",
+      "status": "ok",
+      "type_code": "UU",
+      "number": "18",
+      "year": 2026,
+      "title_id": "UU Nomor 18 Tahun 2026 tentang PERUBAHAN ATAS PERATURAN PRESIDEN NOMOR 152 TAHUN 2024 TENTANG KEMENTERIAN AGAMA",
+      "markdown_chars": 9215,
+      "markdown_sha256": "9ecb21c814f54463",
+      "units_extracted": 2
+    },
+    {
+      "url": "https://peraturan.bpk.go.id/Details/349416/perpres-no-15-tahun-2026",
+      "pdf_url": "https://peraturan.bpk.go.id/Download/413102/Perpres%20No.%2015%20Tahun%202026.pdf",
+      "status": "skipped_already_in_corpus",
+      "triple": [
+        "UU",
+        "15",
+        2026
+      ]
+    },
+    {
+      "url": "https://peraturan.bpk.go.id/Details/349423/perpres-no-22-tahun-2026",
+      "pdf_url": "https://peraturan.bpk.go.id/Download/413109/Perpres%20No.%2022%20Tahun%202026.pdf",
+      "status": "skipped_already_in_corpus",
+      "triple": [
+        "UU",
+        "22",
+        2026
+      ]
+    },
+    {
+      "url": "https://peraturan.bpk.go.id/Details/347928/perpres-no-4-tahun-2026",
+      "pdf_url": "https://peraturan.bpk.go.id/Download/411503/Perpres%20Nomor%204%20Tahun%202026.pdf",
+      "status": "ok",
+      "type_code": "PERPRES",
+      "number": "4",
+      "year": 2026,
+      "title_id": "PERPRES Nomor 4 Tahun 2026 tentang Perpres No. 4 Tahun 2026 tentang Pengendalian Alih Fungsi Lahan ...",
+      "markdown_chars": 23502,
+      "markdown_sha256": "8d262178ae690129",
+      "units_extracted": 4
+    },
+    {
+      "url": "https://peraturan.bpk.go.id/Details/348122/perpres-no-2-tahun-2026",
+      "pdf_url": "https://peraturan.bpk.go.id/Download/411697/Perpres%20Nomor%202%20Tahun%202026.pdf",
+      "status": "skipped_already_in_corpus",
+      "triple": [
+        "UU",
+        "2",
+        2026
+      ]
+    },
+    {
+      "url": "https://peraturan.bpk.go.id/Details/349417/perpres-no-16-tahun-2026",
+      "status": "detail_failed",
+      "error": "HTTP 400: Absolute URLs not allowed inside tunnel\n"
+    },
+    {
+      "url": "https://peraturan.bpk.go.id/Details/349421/perpres-no-20-tahun-2026",
+      "status": "detail_failed",
+      "error": "HTTP 400: Absolute URLs not allowed inside tunnel\n"
+    },
+    {
+      "url": "https://peraturan.bpk.go.id/Details/345185/permendikdasmen-no-6-tahun-2026",
+      "status": "detail_failed",
+      "error": "HTTP 400: Absolute URLs not allowed inside tunnel\n"
+    },
+    {
+      "url": "https://peraturan.bpk.go.id/Details/346040/permenkomdigi-no-9-tahun-2026",
+      "status": "detail_failed",
+      "error": "HTTP 400: Absolute URLs not allowed inside tunnel\n"
+    },
+    {
+      "url": "https://peraturan.bpk.go.id/Details/357188/permenkum-no-14-tahun-2026-tata-cara-pengumuman-perseroan-terbatas-dalam-berita",
+      "status": "detail_failed",
+      "error": "HTTP 400: Absolute URLs not allowed inside tunnel\n"
+    },
+    {
+      "url": "https://peraturan.bpk.go.id/Details/342160/pmk-no-1-tahun-2026",
+      "status": "detail_failed",
+      "error": "HTTP 400: Absolute URLs not allowed inside tunnel\n"
+    },
+    {
+      "url": "https://peraturan.bpk.go.id/Details/357117/permenkum-no-5-tahun-2026-pendaftaran-merek",
+      "pdf_url": "https://peraturan.bpk.go.id/Download/421138/Permenkum%20No%205%20Tahun%202026.pdf",
+      "status": "skipped_already_in_corpus",
+      "triple": [
+        "UU",
+        "5",
+        2026
+      ]
+    },
+    {
+      "url": "https://peraturan.bpk.go.id/Details/345735/permendikdasmen-no-9-tahun-2026",
+      "pdf_url": "https://peraturan.bpk.go.id/Download/409082/Permendikdasmen-no-9-tahun-2026.pdf",
+      "status": "ok",
+      "type_code": "UU",
+      "number": "9",
+      "year": 2026,
+      "title_id": "UU Nomor 9 Tahun 2026 tentang Asesmen Nasional, perlu dilakukan penyesuaian agar",
+      "markdown_chars": 7659,
+      "markdown_sha256": "cdd7d54af31d0001",
+      "units_extracted": 4
+    },
+    {
+      "url": "https://peraturan.bpk.go.id/Details/344196/permendikdasmen-no-1-tahun-2026",
+      "pdf_url": "https://peraturan.bpk.go.id/Download/407441/Permendikdasmen-no-1-tahun-2026.pdf",
+      "status": "skipped_already_in_corpus",
+      "triple": [
+        "UU",
+        "1",
+        2026
+      ]
+    },
+    {
+      "url": "https://peraturan.bpk.go.id/Details/344092/permenkes-no-1-tahun-2026",
+      "pdf_url": "https://peraturan.bpk.go.id/Download/407335/permenkes-no-1-tahun-2026.pdf",
+      "status": "skipped_already_in_corpus",
+      "triple": [
+        "UU",
+        "1",
+        2026
+      ]
+    },
+    {
+      "url": "https://peraturan.bpk.go.id/Details/344208/permendikdasmen-no-4-tahun-2026",
+      "pdf_url": "https://peraturan.bpk.go.id/Download/407453/Permendikdasmen-no-4-tahun-2026.pdf",
+      "status": "skipped_already_in_corpus",
+      "triple": [
+        "UU",
+        "4",
+        2026
+      ]
+    },
+    {
+      "url": "https://peraturan.bpk.go.id/Details/343099/permendag-no-1-tahun-2026",
+      "status": "detail_failed",
+      "error": "HTTP 400: Absolute URLs not allowed inside tunnel\n"
+    },
+    {
+      "url": "https://peraturan.bpk.go.id/Details/357127/permenkum-no-7-tahun-2026-tata-cara-pengharmonisasian-pembulatan-dan-pemantapan",
+      "status": "detail_failed",
+      "error": "HTTP 400: Absolute URLs not allowed inside tunnel\n"
+    },
+    {
+      "url": "https://peraturan.bpk.go.id/Details/349331/pmk-no-35-tahun-2026",
+      "status": "detail_failed",
+      "error": "HTTP 400: Absolute URLs not allowed inside tunnel\n"
+    },
+    {
+      "url": "https://peraturan.bpk.go.id/Details/359678/perda-prov-sulawesi-barat-no-4-tahun-2026-perubahan-anggaran-pendapatan-dan-bela",
+      "status": "detail_failed",
+      "error": "HTTP 400: Absolute URLs not allowed inside tunnel\n"
+    },
+    {
+      "url": "https://peraturan.bpk.go.id/Details/351333/perda-prov-jawa-barat-no-1-tahun-2026",
+      "status": "detail_failed",
+      "error": "HTTP 400: Absolute URLs not allowed inside tunnel\n"
+    },
+    {
+      "url": "https://peraturan.bpk.go.id/Details/356463/perda-prov-dki-jakarta-no-6-tahun-2026-pertanggungjawaban-pelaksanaan-anggaran-p",
+      "status": "detail_failed",
+      "error": "HTTP 400: Absolute URLs not allowed inside tunnel\n"
+    },
+    {
+      "url": "https://peraturan.bpk.go.id/Details/345485/perda-prov-jawa-barat-no-3-tahun-2026",
+      "status": "detail_failed",
+      "error": "HTTP 400: Absolute URLs not allowed inside tunnel\n"
+    },
+    {
+      "url": "https://peraturan.bpk.go.id/Details/345621/perda-prov-dki-jakarta-no-1-tahun-2026",
+      "status": "detail_failed",
+      "error": "HTTP 400: Absolute URLs not allowed inside tunnel\n"
+    },
+    {
+      "url": "https://peraturan.bpk.go.id/Details/353527/perda-prov-diy-no-7-tahun-2026",
+      "pdf_url": "https://peraturan.bpk.go.id/Download/417416/Perda%20DIY%20Nomor%207%20Tahun%202026.pdf",
+      "status": "ok",
+      "type_code": "UU",
+      "number": "7",
+      "year": 2026,
+      "title_id": "UU Nomor 7 Tahun 2026 tentang PERUBAHAN BENTUK HUKUM PERSEROAN TERBATAS TARU MARTANI",
+      "markdown_chars": 18188,
+      "markdown_sha256": "a24bf6f4b8dc450f",
+      "units_extracted": 4
+    },
+    {
+      "url": "https://peraturan.bpk.go.id/Details/348971/perda-prov-jawa-timur-no-1-tahun-2026",
+      "pdf_url": "https://peraturan.bpk.go.id/Download/412648/Perda%20Prov%20Jatim%20no%201%20Tahun%202026.pdf",
+      "status": "skipped_already_in_corpus",
+      "triple": [
+        "UU",
+        "1",
+        2026
+      ]
+    },
+    {
+      "url": "https://peraturan.bpk.go.id/Details/353526/perda-prov-diy-no-8-tahun-2026",
+      "pdf_url": "https://peraturan.bpk.go.id/Download/417415/Perda%20DIY%20Nomor%208%20Tahun%202026.pdf",
+      "status": "skipped_already_in_corpus",
+      "triple": [
+        "UU",
+        "8",
+        2026
+      ]
+    },
+    {
+      "url": "https://peraturan.bpk.go.id/Details/348972/perda-prov-jawa-timur-no-2-tahun-2026",
+      "pdf_url": "https://peraturan.bpk.go.id/Download/412649/Perda%20Prov%20Jatim%20no%202%20Tahun%202026.pdf",
+      "status": "skipped_already_in_corpus",
+      "triple": [
+        "UU",
+        "2",
+        2026
+      ]
+    },
+    {
+      "url": "https://peraturan.bpk.go.id/Details/351615/perda-prov-sulawesi-barat-no-1-tahun-2026",
+      "pdf_url": "https://peraturan.bpk.go.id/Download/415408/Perda%20Sulawesi%20Barat%20Nomor%201%20Tahun%202026.pdf",
+      "status": "skipped_already_in_corpus",
+      "triple": [
+        "UU",
+        "1",
+        2026
+      ]
+    },
+    {
+      "url": "https://peraturan.bpk.go.id/Details/351658/perda-kab-gianyar-no-4-tahun-2026",
+      "status": "detail_failed",
+      "error": "HTTP 400: Absolute URLs not allowed inside tunnel\n"
+    },
+    {
+      "url": "https://peraturan.bpk.go.id/Details/346258/perda-prov-diy-no-4-tahun-2026",
+      "status": "detail_failed",
+      "error": "HTTP 400: Absolute URLs not allowed inside tunnel\n"
+    },
+    {
+      "url": "https://peraturan.bpk.go.id/Details/354436/pergub-prov-maluku-no-4-tahun-2026",
+      "status": "detail_failed",
+      "error": "HTTP 400: Absolute URLs not allowed inside tunnel\n"
+    },
+    {
+      "url": "https://peraturan.bpk.go.id/Details/353766/pergub-prov-diy-no-15-tahun-2026",
+      "status": "detail_failed",
+      "error": "HTTP 400: Absolute URLs not allowed inside tunnel\n"
+    },
+    {
+      "url": "https://peraturan.bpk.go.id/Details/356209/pergub-prov-bengkulu-no-3-tahun-2026-teknis-pemberian-tunjangan-hari-raya-dan-ga",
+      "status": "detail_failed",
+      "error": "HTTP 400: Absolute URLs not allowed inside tunnel\n"
+    },
+    {
+      "url": "https://peraturan.bpk.go.id/Details/348974/pergub-prov-jawa-timur-no-2-tahun-2026",
+      "pdf_url": "https://peraturan.bpk.go.id/Download/412651/Peraturan%20Gubernur%20Jawa%20Timur%20Nomor%202%20Tahun%202026.pdf",
+      "status": "skipped_already_in_corpus",
+      "triple": [
+        "PERMEN",
+        "2",
+        2026
+      ]
+    },
+    {
+      "url": "https://peraturan.bpk.go.id/Details/357493/pergub-prov-sumatera-barat-no-3-tahun-2026-standar-harga-satuan-pemerintah-daera",
+      "pdf_url": "https://peraturan.bpk.go.id/Download/421542/Pergub%203%20tahun%202026.pdf",
+      "status": "skipped_already_in_corpus",
+      "triple": [
+        "UU",
+        "3",
+        2026
+      ]
+    },
+    {
+      "url": "https://peraturan.bpk.go.id/Details/353807/pergub-prov-diy-no-22-tahun-2026",
+      "pdf_url": "https://peraturan.bpk.go.id/Download/417714/Pergub%20DIY%20Nomor%2022%20Tahun%202026.pdf",
+      "status": "skipped_already_in_corpus",
+      "triple": [
+        "PERGUB",
+        "22",
+        2026
+      ]
+    },
+    {
+      "url": "https://peraturan.bpk.go.id/Details/355059/pergub-prov-sulawesi-barat-no-18-tahun-2026",
+      "pdf_url": "https://peraturan.bpk.go.id/Download/419045/Pergub%20Sulbar%20Nomor%2018%20Tahun%202026.pdf",
+      "status": "skipped_already_in_corpus",
+      "triple": [
+        "UU",
+        "18",
+        2026
+      ]
+    },
+    {
+      "url": "https://peraturan.bpk.go.id/Details/340029/pergub-prov-jawa-tengah-no-4-tahun-2026",
+      "pdf_url": "https://peraturan.bpk.go.id/Download/403112/2026pg0033004.pdf",
+      "status": "skipped_already_in_corpus",
+      "triple": [
+        "UU",
+        "4",
+        2026
+      ]
+    },
+    {
+      "url": "https://peraturan.bpk.go.id/Details/352561/pergub-prov-bangka-belitung-no-1-tahun-2026",
+      "pdf_url": "https://peraturan.bpk.go.id/Download/416385/Pergub%20Babel%201-2026.pdf",
+      "status": "skipped_already_in_corpus",
+      "triple": [
+        "UU",
+        "1",
+        2026
+      ]
+    },
+    {
+      "url": "https://peraturan.bpk.go.id/Details/354563/pergub-prov-kepulauan-riau-no-10-tahun-2026",
+      "pdf_url": "https://peraturan.bpk.go.id/Download/418526/Pergub%20Kepri%20No%2010%20Tahun%202026.pdf",
+      "status": "skipped_already_in_corpus",
+      "triple": [
+        "UU",
+        "1",
+        2026
+      ]
+    },
+    {
+      "url": "https://peraturan.bpk.go.id/Details/347495/pergub-prov-nusa-tenggara-timur-no-4-tahun-2026-perubahan-atas-peraturan-gubernu",
+      "pdf_url": "https://peraturan.bpk.go.id/Download/411009/Pergub.%20NTT%20No.%204%20Tahun%202026.pdf",
+      "status": "skipped_already_in_corpus",
+      "triple": [
+        "UU",
+        "4",
+        2026
+      ]
+    },
+    {
+      "url": "https://peraturan.bpk.go.id/Details/352578/pergub-prov-bangka-belitung-no-6-tahun-2026",
+      "pdf_url": "https://peraturan.bpk.go.id/Download/416404/Pergub%20Babel%206-2026.pdf",
+      "status": "ok",
+      "type_code": "UU",
+      "number": "6",
+      "year": 2026,
+      "title_id": "UU Nomor 6 Tahun 2026 tentang PETUNJUK TEKNIS PEMBERIAN TUNJANGAN HARI RAYA DAN",
+      "markdown_chars": 10949,
+      "markdown_sha256": "f3cbf7d2a5cb89f0",
+      "units_extracted": 4
+    },
+    {
+      "url": "https://peraturan.bpk.go.id/Details/346826/perbup-kab-grobogan-no-5-tahun-2026",
+      "pdf_url": "https://peraturan.bpk.go.id/Download/410252/2026pb3315005.pdf",
+      "status": "skipped_already_in_corpus",
+      "triple": [
+        "PERBUP",
+        "5",
+        2026
+      ]
+    },
+    {
+      "url": "https://peraturan.bpk.go.id/Details/350973/perbup-kab-grobogan-no-11-tahun-2026",
+      "pdf_url": "https://peraturan.bpk.go.id/Download/414728/2026pb3315011.pdf",
+      "status": "pdf_failed",
+      "error": "HTTP 400: Absolute URLs not allowed inside tunnel\n"
+    },
+    {
+      "url": "https://peraturan.bpk.go.id/Details/356712/perbup-kab-grobogan-no-22-tahun-2026-perubahan-rencana-kerja-pemerintah-daerah-t",
+      "pdf_url": "https://peraturan.bpk.go.id/Download/420722/2026pb3315022.pdf",
+      "status": "ok",
+      "type_code": "UU",
+      "number": "22",
+      "year": 2026,
+      "title_id": "UU Nomor 22 Tahun 2026 tentang PERUBAHAN RENCANA KERJA PEMERINTAH DAERAH TAHUN 2026",
+      "markdown_chars": 16463,
+      "markdown_sha256": "00722fbd4515abbd",
+      "units_extracted": 3
+    },
+    {
+      "url": "https://peraturan.bpk.go.id/Details/359654/perbup-kab-lima-puluh-kota-no-20-tahun-2026-kebijakan-akuntansi-pemerintah-daera",
+      "pdf_url": "https://peraturan.bpk.go.id/Download/425200/Perbup%202026_20%20Kebijakan%20Akuntansi%20Daerah.pdf",
+      "status": "skipped_already_in_corpus",
+      "triple": [
+        "UU",
+        "20",
+        2026
+      ]
+    },
+    {
+      "url": "https://peraturan.bpk.go.id/Details/352525/perbup-kab-badung-no-6-tahun-2026",
+      "pdf_url": "https://peraturan.bpk.go.id/Download/416350/Perbup.%20No.%20%206%20Tahun%202026%20(1)%20OCR.pdf",
+      "status": "no_clean_units"
+    },
+    {
+      "url": "https://peraturan.bpk.go.id/Details/352706/perbup-kab-pasangkayu-no-15-tahun-2026",
+      "pdf_url": "https://peraturan.bpk.go.id/Download/416544/Perbup%20Pasangkayu%20Nomor%2015%20Tahun%202026.pdf",
+      "status": "skipped_already_in_corpus",
+      "triple": [
+        "UU",
+        "15",
+        2026
+      ]
+    },
+    {
+      "url": "https://peraturan.bpk.go.id/Details/353126/perbup-kab-grobogan-no-12-tahun-2026",
+      "pdf_url": "https://peraturan.bpk.go.id/Download/417002/2026pb3315012.pdf",
+      "status": "ok",
+      "type_code": "UU",
+      "number": "12",
+      "year": 2026,
+      "title_id": "UU Nomor 12 Tahun 2026 tentang PETUNJUK TEKNIS PELAKSANAAN ICEGIATAN YANG DIDANAI DART DANA DESA TAHUN 2026",
+      "markdown_chars": 108963,
+      "markdown_sha256": "b289a951fe106fde",
+      "units_extracted": 4
+    },
+    {
+      "url": "https://peraturan.bpk.go.id/Details/356286/perbup-kab-grobogan-no-13-tahun-2026-indikator-kinerja-utama-pemerintah-daerah-t",
+      "pdf_url": "https://peraturan.bpk.go.id/Download/420276/2026pb3315013.pdf",
+      "status": "ok",
+      "type_code": "UU",
+      "number": "13",
+      "year": 2026,
+      "title_id": "UU Nomor 13 Tahun 2026 tentang INDIKATOR KINERJA UTAMA PEMERINTAH DAERAH TAHUN 2026-2029",
+      "markdown_chars": 59736,
+      "markdown_sha256": "6dccca34163a7eb5",
+      "units_extracted": 4
+    },
+    {
+      "url": "https://peraturan.bpk.go.id/Details/356871/perbup-kab-bungo-no-13-tahun-2026-perubahan-atas-peraturan-bupati-nomor-12-tahun",
+      "pdf_url": "https://peraturan.bpk.go.id/Download/420889/Peraturan%20Bupati%20No%2013%20Tahun%202026%20(1).pdf",
+      "status": "skipped_already_in_corpus",
+      "triple": [
+        "UU",
+        "13",
+        2026
+      ]
+    },
+    {
+      "url": "https://peraturan.bpk.go.id/Details/356288/perbup-kab-grobogan-no-17-tahun-2026-rencana-kerja-pemerintah-daerah-tahun-2027",
+      "pdf_url": "https://peraturan.bpk.go.id/Download/420278/2026pb3315017.pdf",
+      "status": "ok",
+      "type_code": "UU",
+      "number": "17",
+      "year": 2026,
+      "title_id": "UU Nomor 17 Tahun 2026 tentang RENCANA KERJA PEMERINTAH DAERAH",
+      "markdown_chars": 5535,
+      "markdown_sha256": "bd08bc001e6e41eb",
+      "units_extracted": 4
+    },
+    {
+      "url": "https://peraturan.bpk.go.id/Details/353860/perbup-kab-tulang-bawang-barat-no-7-tahun-202",
+      "pdf_url": "https://peraturan.bpk.go.id/Download/422461/Peraturan%20Bupati%20Tulang%20Bawang%20Barat%20Nomor%207%20Tahun%202026%20ocr.pdf",
+      "status": "skipped_already_in_corpus",
+      "triple": [
+        "UU",
+        "7",
+        2026
+      ]
+    },
+    {
+      "url": "https://peraturan.bpk.go.id/Details/351314/perbup-kab-bogor-no-6-tahun-2026",
+      "pdf_url": "https://peraturan.bpk.go.id/Download/415093/Perbup%20Bogor%20Nomor%206%20Tahun%202026.pdf",
+      "status": "skipped_already_in_corpus",
+      "triple": [
+        "UU",
+        "6",
+        2026
+      ]
+    },
+    {
+      "url": "https://peraturan.bpk.go.id/Details/360548/permensos-no-12-tahun-2026-perubahan-atas-peraturan-menteri-sosial-nomor-5-tahun",
+      "pdf_url": "https://peraturan.bpk.go.id/Download/426304/Permensos%2012%20Tahun%202026.pdf",
+      "status": "skipped_already_in_corpus",
+      "triple": [
+        "UU",
+        "12",
+        2026
+      ]
+    },
+    {
+      "url": "https://peraturan.bpk.go.id/Details/353155/perbup-kab-pamekasan-no-13-tahun-2026",
+      "pdf_url": "https://peraturan.bpk.go.id/Download/417032/PERBUP%20NOMOR%2013%20TAHUN%202026.pdf",
+      "status": "skipped_already_in_corpus",
+      "triple": [
+        "UU",
+        "13",
+        2026
+      ]
+    },
+    {
+      "url": "https://peraturan.bpk.go.id/Details/358817/permendagri-no-5-tahun-2026-perubahan-atas-peraturan-menteri-dalam-negeri-nomor",
+      "pdf_url": "https://peraturan.bpk.go.id/Download/423298/permendagri-no-5-tahun-2026.pdf",
+      "status": "skipped_already_in_corpus",
+      "triple": [
+        "UU",
+        "5",
+        2026
+      ]
+    },
+    {
+      "url": "https://peraturan.bpk.go.id/Details/353724/pmk-no-57-tahun-2026",
+      "pdf_url": "https://peraturan.bpk.go.id/Download/417627/2026pmkeuangan057.pdf",
+      "status": "ok",
+      "type_code": "UU",
+      "number": "57",
+      "year": 2026,
+      "title_id": "UU Nomor 57 Tahun 2026 tentang PERUBAHAN ATAS PERATURAN MENTERI KEUANGAN",
+      "markdown_chars": 4762,
+      "markdown_sha256": "294a8fe66d2b700f",
+      "units_extracted": 2
+    },
+    {
+      "url": "https://peraturan.bpk.go.id/Details/358147/peraturan-bps-no-6-tahun-2026-perubahan-atas-peraturan-badan-pusat-statistik-nom",
+      "pdf_url": "https://peraturan.bpk.go.id/Download/422292/no-6-tahun-2026.pdf",
+      "status": "skipped_already_in_corpus",
+      "triple": [
+        "UU",
+        "6",
+        2026
+      ]
+    },
+    {
+      "url": "https://peraturan.bpk.go.id/Details/350932/peraturan-bgn-no-4-tahun-2026",
+      "pdf_url": "https://peraturan.bpk.go.id/Download/414687/2026_04_Peraturan%20BGN_Sistem%20Penjaminan%20Keamanan%20Pangan.pdf",
+      "status": "ok",
+      "type_code": "PP",
+      "number": "4",
+      "year": 2026,
+      "title_id": "PP Nomor 4 Tahun 2026 tentang SISTEM PENJAMINAN KEAMANAN PANGAN DAN MUTU PANGAN",
+      "markdown_chars": 23556,
+      "markdown_sha256": "fa2095416a15915e",
+      "units_extracted": 4
+    },
+    {
+      "url": "https://peraturan.bpk.go.id/Details/350253/peraturan-big-no-1-tahun-2026",
+      "pdf_url": "https://peraturan.bpk.go.id/Download/413965/peraturan-big-no-1-tahun-2026.pdf",
+      "status": "skipped_already_in_corpus",
+      "triple": [
+        "UU",
+        "1",
+        2026
+      ]
+    },
+    {
+      "url": "https://peraturan.bpk.go.id/Details/349127/peraturan-bkn-no-3-tahun-2026",
+      "pdf_url": "https://peraturan.bpk.go.id/Download/412806/peraturan-bkn-no-3-tahun-2026.pdf",
+      "status": "skipped_already_in_corpus",
+      "triple": [
+        "UU",
+        "3",
+        2026
+      ]
+    },
+    {
+      "url": "https://peraturan.bpk.go.id/Details/350934/peraturan-bgn-no-6-tahun-2026",
+      "pdf_url": "https://peraturan.bpk.go.id/Download/414689/2026_06_Peraturan%20BGN_Kerja%20Sama%20Pembangunan%20SPPG.pdf",
+      "status": "ok",
+      "type_code": "PERPRES",
+      "number": "6",
+      "year": 2026,
+      "title_id": "PERPRES Nomor 6 Tahun 2026 tentang KERJA SAMA PEMBANGUNAN SATUAN PELAYANAN PEMENUHAN GIZI",
+      "markdown_chars": 8028,
+      "markdown_sha256": "a674d6083aafa14d",
+      "units_extracted": 4
+    },
+    {
+      "url": "https://peraturan.bpk.go.id/Details/345097/peraturan-bpom-no-1-tahun-2026",
+      "pdf_url": "https://peraturan.bpk.go.id/Download/408377/peraturan-bpom-no-1-tahun-2026.pdf",
+      "status": "skipped_already_in_corpus",
+      "triple": [
+        "PERPRES",
+        "1",
+        2026
+      ]
+    },
+    {
+      "url": "https://peraturan.bpk.go.id/Details/349203/peraturan-bapanas-no-2-tahun-2026",
+      "pdf_url": "https://peraturan.bpk.go.id/Download/412883/Peraturan%20Bapanas%20Nomor%202%20Tahun%202026.pdf",
+      "status": "skipped_already_in_corpus",
+      "triple": [
+        "PERPRES",
+        "2",
+        2026
+      ]
+    },
+    {
+      "url": "https://peraturan.bpk.go.id/Details/353749/peraturan-brin-no-7-tahun-2026",
+      "pdf_url": "https://peraturan.bpk.go.id/Download/417652/peraturan-brin-no-7-tahun-2026.pdf",
+      "status": "skipped_already_in_corpus",
+      "triple": [
+        "UU",
+        "7",
+        2026
+      ]
+    },
+    {
+      "url": "https://peraturan.bpk.go.id/Details/347827/peraturan-bpk-no-2-tahun-2026",
+      "pdf_url": "https://peraturan.bpk.go.id/Download/411384/Salinan%20PBPK%202%20Tahun%202026.pdf",
+      "status": "skipped_already_in_corpus",
+      "triple": [
+        "UU",
+        "2",
+        2026
+      ]
+    },
+    {
+      "url": "https://peraturan.bpk.go.id/Details/350933/peraturan-bgn-no-5-tahun-2026",
+      "status": "detail_failed",
+      "error": "HTTP 400: Absolute URLs not allowed inside tunnel\n"
+    },
+    {
+      "url": "https://peraturan.bpk.go.id/Details/358321/peraturan-bpom-no-13-tahun-2026-standar-cara-pembuatan-yang-baik-untuk-eksipien",
+      "status": "detail_failed",
+      "error": "HTTP 400: Absolute URLs not allowed inside tunnel\n"
+    },
+    {
+      "url": "https://peraturan.bpk.go.id/Details/357837/peraturan-bpom-no-6-tahun-2026-tata-cara-penerbitan-surat-keterangan-ekspor-pang",
+      "status": "detail_failed",
+      "error": "HTTP 400: Absolute URLs not allowed inside tunnel\n"
+    },
+    {
+      "url": "https://peraturan.bpk.go.id/Details/348124/keppres-no-4-tahun-2026-satuan-tugas-percepatan-program-pemerintah-untuk-menduku",
+      "status": "detail_failed",
+      "error": "HTTP 400: Absolute URLs not allowed inside tunnel\n"
+    },
+    {
+      "url": "https://peraturan.bpk.go.id/Details/343433/keppres-no-1-tahun-2026-satuan-tugas-percepatan-rehabilitasi-dan-rekonstruksi-pa",
+      "status": "detail_failed",
+      "error": "HTTP 400: Absolute URLs not allowed inside tunnel\n"
+    },
+    {
+      "url": "https://peraturan.bpk.go.id/Details/343435/keppres-no-37-tahun-2025-program-penyusunan-peraturan-pemerintah-tahun-2026",
+      "status": "detail_failed",
+      "error": "HTTP 400: Absolute URLs not allowed inside tunnel\n"
+    },
+    {
+      "url": "https://peraturan.bpk.go.id/Details/350721/keppres-no-9-tahun-2026-penambahan-wilayah-kerja-perusahaan-umum-perum-jasa-tirt",
+      "status": "detail_failed",
+      "error": "HTTP 400: Absolute URLs not allowed inside tunnel\n"
+    },
+    {
+      "url": "https://peraturan.bpk.go.id/Details/343598/keppres-no-42-tahun-2025-cuti-bersama-pegawai-aparatur-sipil-negara-tahun-2026",
+      "pdf_url": "https://peraturan.bpk.go.id/Download/406816/Keppres%20Nomor%2042%20Tahun%202025.pdf",
+      "status": "not_2026_or_unparsed_meta"
+    },
+    {
+      "url": "https://peraturan.bpk.go.id/Details/350720/keppres-no-8-tahun-2026-satuan-tugas-inovasi-pembiayaan-pengelolaan-taman-nasion",
+      "pdf_url": "https://peraturan.bpk.go.id/Download/414466/Keppres%20Nomor%208%20Tahun%202026.pdf",
+      "status": "skipped_already_in_corpus",
+      "triple": [
+        "UU",
+        "8",
+        2026
+      ]
+    },
+    {
+      "url": "https://peraturan.bpk.go.id/Details/350719/keppres-no-7-tahun-2026-panitia-seleksi-nasional-pengadaan-sumber-daya-manusia-d",
+      "pdf_url": "https://peraturan.bpk.go.id/Download/414465/Keppres%20Nomor%207%20Tahun%202026.pdf",
+      "status": "skipped_already_in_corpus",
+      "triple": [
+        "UU",
+        "7",
+        2026
+      ]
+    },
+    {
+      "url": "https://peraturan.bpk.go.id/Details/351609/keppres-no-14-tahun-2026-penetapan-daerah-hukum-kejaksaan-negeri-pangandaran-kej",
+      "pdf_url": "https://peraturan.bpk.go.id/Download/415399/Keppres%20Nomor%2014%20Tahun%202026.pdf",
+      "status": "ok",
+      "type_code": "UU",
+      "number": "14",
+      "year": 2026,
+      "title_id": "UU Nomor 14 Tahun 2026 tentang PENETAPAN DAERAH HUKUM KEJAKSAAN NEGERI PANGANDARAN,",
+      "markdown_chars": 8758,
+      "markdown_sha256": "431141de8dfab812",
+      "units_extracted": 1
+    },
+    {
+      "url": "https://peraturan.bpk.go.id/Details/359993/inpres-no-5-tahun-2026-pengadaan-dan-pengelolaan-sumber-daya-manusia-dalam-rangk",
+      "pdf_url": "https://peraturan.bpk.go.id/Download/425586/Inpres%20Nomor%205%20Tahun%202026.pdf",
+      "status": "no_clean_units"
+    },
+    {
+      "url": "https://peraturan.bpk.go.id/Details/347929/perpres-no-5-tahun-2026",
+      "pdf_url": "https://peraturan.bpk.go.id/Download/411504/Perpres%20Nomor%205%20Tahun%202026.pdf",
+      "status": "skipped_already_in_corpus",
+      "triple": [
+        "UU",
+        "5",
+        2026
+      ]
+    },
+    {
+      "url": "https://peraturan.bpk.go.id/Details/352102/pmk-no-50-tahun-2026",
+      "pdf_url": "https://peraturan.bpk.go.id/Download/415909/2026pmkeuangan050.pdf",
+      "status": "skipped_already_in_corpus",
+      "triple": [
+        "PERMEN",
+        "50",
+        2026
+      ]
+    },
+    {
+      "url": "https://peraturan.bpk.go.id/Details/354481/peraturan-bph-migas-no-2-tahun-2026",
+      "pdf_url": "https://peraturan.bpk.go.id/Download/418441/peraturan-bphmigas-no-2-tahun-2026.pdf",
+      "status": "skipped_already_in_corpus",
+      "triple": [
+        "UU",
+        "2",
+        2026
+      ]
+    }
+  ],
+  "laws_harvested_raw": 18,
+  "laws_harvested_disjoint": 16,
+  "units_extracted_raw": 58,
+  "units_gold_disjoint": 48,
+  "types_actual_by_work": {
+    "UU": 1,
+    "PP": 3,
+    "PERPRES": 2,
+    "PERMEN": 2,
+    "PERGUB": 1,
+    "PERBUP": 4,
+    "PERBAN": 2,
+    "KEPPRES": 1
+  },
+  "types_actual_by_unit": {
+    "UU": 4,
+    "PP": 6,
+    "PERPRES": 6,
+    "PERMEN": 6,
+    "PERGUB": 4,
+    "PERBUP": 13,
+    "PERBAN": 8,
+    "KEPPRES": 1
+  },
+  "gold_sha256": "97c41bc8383bc34a8783b171b8adcdd37318f5dcb19d51025222f56e1eed030a",
+  "excluded_eval_overlaps": [
+    {
+      "source_url": "https://peraturan.bpk.go.id/Details/351388/pp-no-30-tahun-2026",
+      "actual_type_code": "PP",
+      "number": "30",
+      "year": 2026,
+      "overlap_split": "reserve_gold",
+      "dropped_units": 4
+    },
+    {
+      "source_url": "https://peraturan.bpk.go.id/Details/353527/perda-prov-diy-no-7-tahun-2026",
+      "actual_type_code": "PERDA",
+      "number": "7",
+      "year": 2026,
+      "overlap_split": "test_gold",
+      "dropped_units": 4
+    }
+  ],
+  "metadata_audit_note": "During final adversarial auditing, two issues in the initial harvest script's infer_work_meta() were caught: (1) scanning md[:1800] into Mengingat mis-tagged 13/16 kept regulations' work.type_code as UU/PP before URL-slug-first parsing was fixed in build_firecrawl_live_2026.py; (2) that mis-tagging allowed 2 works (PP 30/2026 in reserve_gold; Perda Prov DIY 7/2026 in test_gold) to bypass deduplication. Both overlapping works (8 items) were removed, leaving 48 items across 16 strictly disjoint 2026 regulations spanning 8 regulatory tiers (0% overlap with train/dev/test/reserve). Original prompt work.type_code fields on the 48 kept items remain frozen for exact prompt/prediction reproducibility (0 gold-label collisions verified); accurate actual_type_code and actual_title_id are recorded alongside.",
+  "disjoint_16_laws": [
+    {
+      "source_url": "https://peraturan.bpk.go.id/Details/349942/uu-no-3-tahun-2026",
+      "pdf_url": "https://peraturan.bpk.go.id/Download/413642/UU%20Nomor%203%20Tahun%202026.pdf",
+      "actual_type_code": "UU",
+      "prompt_type_code_frozen": "UU",
+      "number": "3",
+      "year": 2026,
+      "actual_title_id": "UU Nomor 3 Tahun 2026 tentang UU No. 3 Tahun 2026 tentang Pelindungan Saksi dan Korban",
+      "family_id": "nasional::uu tentang pelindungan saksi dan korban",
+      "gold_units": 4,
+      "item_ids": [
+        "fclive26-0001",
+        "fclive26-0002",
+        "fclive26-0003",
+        "fclive26-0004"
+      ]
+    },
+    {
+      "source_url": "https://peraturan.bpk.go.id/Details/347927/pp-no-8-tahun-2026",
+      "pdf_url": "https://peraturan.bpk.go.id/Download/411502/PP%20Nomor%208%20Tahun%202026.pdf",
+      "actual_type_code": "PP",
+      "prompt_type_code_frozen": "UU",
+      "number": "8",
+      "year": 2026,
+      "actual_title_id": "PP Nomor 8 Tahun 2026 tentang PERUBAHAN ATAS PERATURAN PEMERINTAH NOMOR 23 TAHUN 2021 TENTANG PENYELENGGARAAN KEHUTANAN",
+      "family_id": "nasional::peraturan pemerintah tentang penyelenggaraan kehutanan",
+      "gold_units": 2,
+      "item_ids": [
+        "fclive26-0005",
+        "fclive26-0006"
+      ]
+    },
+    {
+      "source_url": "https://peraturan.bpk.go.id/Details/349944/pp-no-21-tahun-2026",
+      "pdf_url": "https://peraturan.bpk.go.id/Download/413644/PP%20Nomor%2021%20Tahun%202026.pdf",
+      "actual_type_code": "PP",
+      "prompt_type_code_frozen": "PP",
+      "number": "21",
+      "year": 2026,
+      "actual_title_id": "PP Nomor 21 Tahun 2026 tentang PERUBAHAN KETIGA ATAS PERATURAN PEMERINTAH NOMOR 36 TAHUN 2023 TENTANG DEVISA HASIL EKSPOR DARI KEGIATAN PENGUSAHAAN, PENGELOLAAN, DAN/ATAU PENGOLAHAN SUMBER DAYA ALAM",
+      "family_id": "nasional::peraturan pemerintah tentang devisa hasil ekspor dari kegiatan pengusahaan pengelolaan dan",
+      "gold_units": 3,
+      "item_ids": [
+        "fclive26-0011",
+        "fclive26-0012",
+        "fclive26-0013"
+      ]
+    },
+    {
+      "source_url": "https://peraturan.bpk.go.id/Details/349415/pp-no-20-tahun-2026",
+      "pdf_url": "https://peraturan.bpk.go.id/Download/413101/PP%20Nomor%2020%20Tahun%202026.pdf",
+      "actual_type_code": "PP",
+      "prompt_type_code_frozen": "UU",
+      "number": "20",
+      "year": 2026,
+      "actual_title_id": "PP Nomor 20 Tahun 2026 tentang PERUBAHAN ATAS PERATURAN PEMERINTAH NOMOR 55 TAHUN 2022 TENTANG PENYESUAIAN PENGATURAN DI BIDANG PAJAK PENGHASILAN",
+      "family_id": "nasional::peraturan pemerintah tentang penyesuaian pengaturan di bidang pajak penghasilan",
+      "gold_units": 1,
+      "item_ids": [
+        "fclive26-0014"
+      ]
+    },
+    {
+      "source_url": "https://peraturan.bpk.go.id/Details/349419/perpres-no-18-tahun-2026",
+      "pdf_url": "https://peraturan.bpk.go.id/Download/413105/Perpres%20No.%2018%20Tahun%202026.pdf",
+      "actual_type_code": "PERPRES",
+      "prompt_type_code_frozen": "UU",
+      "number": "18",
+      "year": 2026,
+      "actual_title_id": "PERPRES Nomor 18 Tahun 2026 tentang PERUBAHAN ATAS PERATURAN PRESIDEN NOMOR 152 TAHUN 2024 TENTANG KEMENTERIAN AGAMA",
+      "family_id": "nasional::peraturan presiden tentang kementerian agama",
+      "gold_units": 2,
+      "item_ids": [
+        "fclive26-0015",
+        "fclive26-0016"
+      ]
+    },
+    {
+      "source_url": "https://peraturan.bpk.go.id/Details/347928/perpres-no-4-tahun-2026",
+      "pdf_url": "https://peraturan.bpk.go.id/Download/411503/Perpres%20Nomor%204%20Tahun%202026.pdf",
+      "actual_type_code": "PERPRES",
+      "prompt_type_code_frozen": "PERPRES",
+      "number": "4",
+      "year": 2026,
+      "actual_title_id": "PERPRES Nomor 4 Tahun 2026 tentang Perpres No. 4 Tahun 2026 tentang Pengendalian Alih Fungsi Lahan ...",
+      "family_id": "nasional::perpres tentang pengendalian alih fungsi lahan",
+      "gold_units": 4,
+      "item_ids": [
+        "fclive26-0017",
+        "fclive26-0018",
+        "fclive26-0019",
+        "fclive26-0020"
+      ]
+    },
+    {
+      "source_url": "https://peraturan.bpk.go.id/Details/345735/permendikdasmen-no-9-tahun-2026",
+      "pdf_url": "https://peraturan.bpk.go.id/Download/409082/Permendikdasmen-no-9-tahun-2026.pdf",
+      "actual_type_code": "PERMEN",
+      "prompt_type_code_frozen": "UU",
+      "number": "9",
+      "year": 2026,
+      "actual_title_id": "PERMEN Nomor 9 Tahun 2026 tentang Asesmen Nasional, perlu dilakukan penyesuaian agar",
+      "family_id": "nasional::asesmen nasional perlu dilakukan penyesuaian agar",
+      "gold_units": 4,
+      "item_ids": [
+        "fclive26-0021",
+        "fclive26-0022",
+        "fclive26-0023",
+        "fclive26-0024"
+      ]
+    },
+    {
+      "source_url": "https://peraturan.bpk.go.id/Details/352578/pergub-prov-bangka-belitung-no-6-tahun-2026",
+      "pdf_url": "https://peraturan.bpk.go.id/Download/416404/Pergub%20Babel%206-2026.pdf",
+      "actual_type_code": "PERGUB",
+      "prompt_type_code_frozen": "UU",
+      "number": "6",
+      "year": 2026,
+      "actual_title_id": "PERGUB Nomor 6 Tahun 2026 tentang PETUNJUK TEKNIS PEMBERIAN TUNJANGAN HARI RAYA DAN",
+      "family_id": "nasional::petunjuk teknis pemberian tunjangan hari raya dan",
+      "gold_units": 4,
+      "item_ids": [
+        "fclive26-0029",
+        "fclive26-0030",
+        "fclive26-0031",
+        "fclive26-0032"
+      ]
+    },
+    {
+      "source_url": "https://peraturan.bpk.go.id/Details/356712/perbup-kab-grobogan-no-22-tahun-2026-perubahan-rencana-kerja-pemerintah-daerah-t",
+      "pdf_url": "https://peraturan.bpk.go.id/Download/420722/2026pb3315022.pdf",
+      "actual_type_code": "PERBUP",
+      "prompt_type_code_frozen": "UU",
+      "number": "22",
+      "year": 2026,
+      "actual_title_id": "PERBUP Nomor 22 Tahun 2026 tentang PERUBAHAN RENCANA KERJA PEMERINTAH DAERAH TAHUN 2026",
+      "family_id": "nasional::perubahan rencana kerja pemerintah daerah tahun 2026",
+      "gold_units": 2,
+      "item_ids": [
+        "fclive26-0033",
+        "fclive26-0034"
+      ]
+    },
+    {
+      "source_url": "https://peraturan.bpk.go.id/Details/353126/perbup-kab-grobogan-no-12-tahun-2026",
+      "pdf_url": "https://peraturan.bpk.go.id/Download/417002/2026pb3315012.pdf",
+      "actual_type_code": "PERBUP",
+      "prompt_type_code_frozen": "UU",
+      "number": "12",
+      "year": 2026,
+      "actual_title_id": "PERBUP Nomor 12 Tahun 2026 tentang PETUNJUK TEKNIS PELAKSANAAN ICEGIATAN YANG DIDANAI DART DANA DESA TAHUN 2026",
+      "family_id": "nasional::petunjuk teknis pelaksanaan icegiatan yang didanai dart dana desa tahun 2026",
+      "gold_units": 3,
+      "item_ids": [
+        "fclive26-0036",
+        "fclive26-0038",
+        "fclive26-0039"
+      ]
+    },
+    {
+      "source_url": "https://peraturan.bpk.go.id/Details/356286/perbup-kab-grobogan-no-13-tahun-2026-indikator-kinerja-utama-pemerintah-daerah-t",
+      "pdf_url": "https://peraturan.bpk.go.id/Download/420276/2026pb3315013.pdf",
+      "actual_type_code": "PERBUP",
+      "prompt_type_code_frozen": "UU",
+      "number": "13",
+      "year": 2026,
+      "actual_title_id": "PERBUP Nomor 13 Tahun 2026 tentang INDIKATOR KINERJA UTAMA PEMERINTAH DAERAH TAHUN 2026-2029",
+      "family_id": "nasional::indikator kinerja utama pemerintah daerah tahun 2026 2029",
+      "gold_units": 4,
+      "item_ids": [
+        "fclive26-0040",
+        "fclive26-0041",
+        "fclive26-0042",
+        "fclive26-0043"
+      ]
+    },
+    {
+      "source_url": "https://peraturan.bpk.go.id/Details/356288/perbup-kab-grobogan-no-17-tahun-2026-rencana-kerja-pemerintah-daerah-tahun-2027",
+      "pdf_url": "https://peraturan.bpk.go.id/Download/420278/2026pb3315017.pdf",
+      "actual_type_code": "PERBUP",
+      "prompt_type_code_frozen": "UU",
+      "number": "17",
+      "year": 2026,
+      "actual_title_id": "PERBUP Nomor 17 Tahun 2026 tentang RENCANA KERJA PEMERINTAH DAERAH",
+      "family_id": "nasional::rencana kerja pemerintah daerah",
+      "gold_units": 4,
+      "item_ids": [
+        "fclive26-0044",
+        "fclive26-0045",
+        "fclive26-0046",
+        "fclive26-0047"
+      ]
+    },
+    {
+      "source_url": "https://peraturan.bpk.go.id/Details/353724/pmk-no-57-tahun-2026",
+      "pdf_url": "https://peraturan.bpk.go.id/Download/417627/2026pmkeuangan057.pdf",
+      "actual_type_code": "PERMEN",
+      "prompt_type_code_frozen": "UU",
+      "number": "57",
+      "year": 2026,
+      "actual_title_id": "PERMEN Nomor 57 Tahun 2026 tentang PERUBAHAN ATAS PERATURAN MENTERI KEUANGAN",
+      "family_id": "nasional::peraturan menteri keuangan",
+      "gold_units": 2,
+      "item_ids": [
+        "fclive26-0048",
+        "fclive26-0049"
+      ]
+    },
+    {
+      "source_url": "https://peraturan.bpk.go.id/Details/350932/peraturan-bgn-no-4-tahun-2026",
+      "pdf_url": "https://peraturan.bpk.go.id/Download/414687/2026_04_Peraturan%20BGN_Sistem%20Penjaminan%20Keamanan%20Pangan.pdf",
+      "actual_type_code": "PERBAN",
+      "prompt_type_code_frozen": "PP",
+      "number": "4",
+      "year": 2026,
+      "actual_title_id": "PERBAN Nomor 4 Tahun 2026 tentang SISTEM PENJAMINAN KEAMANAN PANGAN DAN MUTU PANGAN",
+      "family_id": "nasional::sistem penjaminan keamanan pangan dan mutu pangan",
+      "gold_units": 4,
+      "item_ids": [
+        "fclive26-0050",
+        "fclive26-0051",
+        "fclive26-0052",
+        "fclive26-0053"
+      ]
+    },
+    {
+      "source_url": "https://peraturan.bpk.go.id/Details/350934/peraturan-bgn-no-6-tahun-2026",
+      "pdf_url": "https://peraturan.bpk.go.id/Download/414689/2026_06_Peraturan%20BGN_Kerja%20Sama%20Pembangunan%20SPPG.pdf",
+      "actual_type_code": "PERBAN",
+      "prompt_type_code_frozen": "PERPRES",
+      "number": "6",
+      "year": 2026,
+      "actual_title_id": "PERBAN Nomor 6 Tahun 2026 tentang KERJA SAMA PEMBANGUNAN SATUAN PELAYANAN PEMENUHAN GIZI",
+      "family_id": "nasional::kerja sama pembangunan satuan pelayanan pemenuhan gizi",
+      "gold_units": 4,
+      "item_ids": [
+        "fclive26-0054",
+        "fclive26-0055",
+        "fclive26-0056",
+        "fclive26-0057"
+      ]
+    },
+    {
+      "source_url": "https://peraturan.bpk.go.id/Details/351609/keppres-no-14-tahun-2026-penetapan-daerah-hukum-kejaksaan-negeri-pangandaran-kej",
+      "pdf_url": "https://peraturan.bpk.go.id/Download/415399/Keppres%20Nomor%2014%20Tahun%202026.pdf",
+      "actual_type_code": "KEPPRES",
+      "prompt_type_code_frozen": "UU",
+      "number": "14",
+      "year": 2026,
+      "actual_title_id": "KEPPRES Nomor 14 Tahun 2026 tentang PENETAPAN DAERAH HUKUM KEJAKSAAN NEGERI PANGANDARAN,",
+      "family_id": "nasional::penetapan daerah hukum kejaksaan negeri pangandaran",
+      "gold_units": 1,
+      "item_ids": [
+        "fclive26-0058"
+      ]
+    }
+  ]
+}

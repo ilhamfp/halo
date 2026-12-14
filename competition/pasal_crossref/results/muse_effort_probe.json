@@ -1,0 +1,158 @@
+{
+  "none": {
+    "meta": {
+      "seeds": [
+        42
+      ],
+      "reasoning_effort": "none",
+      "n_prompts": 12,
+      "n_predictions": 12,
+      "gen_seconds": 113.84,
+      "total_in_tokens": 28644,
+      "total_out_tokens": 6580,
+      "n_reasoned": 12,
+      "n_length_trunc": 0,
+      "temperature": 0.2,
+      "top_p": 0.95,
+      "top_k": 64,
+      "batch_size": 12,
+      "gpu_mem": {
+        "alloc_gib": 55.5,
+        "reserved_gib": 64.15,
+        "max_alloc_gib": 62.7,
+        "total_gib": 139.81
+      }
+    },
+    "json_valid_12": 12,
+    "samples": [
+      {
+        "id": "devv3-00012",
+        "out_tok": 311,
+        "finish": "stop",
+        "had_reasoning": true,
+        "raw_text_head": "{\n  \"references\": [\n    {\n      \"relation\": \"merujuk\",\n      \"scope\": null,\n      \"target_kind\": \"self\",\n      \"instrument_type\": null,\n      \"number\": null,\n      \"year\": null,\n      \"issuer_region\": null,\n      \"pasal\"",
+        "raw_full_head": " to=self<|message|>PERATURAN SUMBER:\n- Jenis: PERDA\n- Nomor: 2\n- Tahun: 2025\n- Penerbit/Daerah: perda-kab-padang-pariaman\n- Judul: ...\n- Bagian: batang_tubuh\n- Pasal Saat Ini: 9\n\nTEKS:\nPerubahan RPJMD sebagaimana dimaksu"
+      },
+      {
+        "id": "devv3-00009",
+        "out_tok": 113,
+        "finish": "stop",
+        "had_reasoning": true,
+        "raw_text_head": "{\"references\": []}",
+        "raw_full_head": " to=self<|message|>PERATURAN SUMBER:\n- Jenis: PERDA\n- Nomor: 9\n- Tahun: 2025\n- Penerbit/Daerah: perda-kota-pasuruan\n- Judul: ...\n- Bagian: ketentuan_penutup\n- Pasal Saat Ini: 29\n\nTEKS:\nPada saat Peraturan Daerah ini mula"
+      },
+      {
+        "id": "devv3-00010",
+        "out_tok": 114,
+        "finish": "stop",
+        "had_reasoning": true,
+        "raw_text_head": "{\"references\": []}",
+        "raw_full_head": " to=self<|message|>PERATURAN SUMBER:\n- Jenis: PERGUB\n- Nomor: 10\n- Tahun: 2025\n- Penerbit/Daerah: pergub-prov-jambi\n- Judul: ...\n- Bagian: ketentuan_penutup\n- Pasal Saat Ini: 36\n\nTEKS:\nPeraturan Gubernur ini mulai dilaks"
+      }
+    ]
+  },
+  "low": {
+    "meta": {
+      "seeds": [
+        42
+      ],
+      "reasoning_effort": "low",
+      "n_prompts": 12,
+      "n_predictions": 12,
+      "gen_seconds": 69.81,
+      "total_in_tokens": 28644,
+      "total_out_tokens": 6101,
+      "n_reasoned": 12,
+      "n_length_trunc": 0,
+      "temperature": 0.2,
+      "top_p": 0.95,
+      "top_k": 64,
+      "batch_size": 12,
+      "gpu_mem": {
+        "alloc_gib": 55.5,
+        "reserved_gib": 64.15,
+        "max_alloc_gib": 62.7,
+        "total_gib": 139.81
+      }
+    },
+    "json_valid_12": 12,
+    "samples": [
+      {
+        "id": "devv3-00012",
+        "out_tok": 253,
+        "finish": "stop",
+        "had_reasoning": true,
+        "raw_text_head": "{\n  \"references\": [\n    {\n      \"relation\": \"merujuk\",\n      \"scope\": null,\n      \"target_kind\": \"self\",\n      \"instrument_type\": null,\n      \"number\": null,\n      \"year\": null,\n      \"issuer_region\": null,\n      \"pasal\"",
+        "raw_full_head": " to=self<|message|>PERATURAN SUMBER...\nTEKS: Perubahan RPJMD sebagaimana dimaksud dalam Pasal 8 ditetapkan dengan Peraturan Daerah.\n\nWe need extract references. Text mentions Pasal 8. That's self reference. target_kind=s"
+      },
+      {
+        "id": "devv3-00009",
+        "out_tok": 116,
+        "finish": "stop",
+        "had_reasoning": true,
+        "raw_text_head": "{\"references\": []}",
+        "raw_full_head": " to=self<|message|>PERATURAN SUMBER:\n- Jenis: PERDA\n- Nomor: 9\n- Tahun: 2025\n- Penerbit/Daerah: perda-kota-pasuruan\n- Judul: ...\n- Bagian: ketentuan_penutup\n- Pasal Saat Ini: 29\n\nTEKS:\nPada saat Peraturan Daerah ini mula"
+      },
+      {
+        "id": "devv3-00010",
+        "out_tok": 59,
+        "finish": "stop",
+        "had_reasoning": true,
+        "raw_text_head": "{\"references\": []}",
+        "raw_full_head": " to=self<|message|>PERATURAN SUMBER...\nTEKS: Peraturan Gubernur ini mulai dilaksanakan pada saat dilakukan pengukuhan/pelantikan Pejabat Administrasi pada RSJD Kolonel. H. Muhammad Syukur.\n\nNo references. Return empty.<|"
+      }
+    ]
+  },
+  "high": {
+    "meta": {
+      "seeds": [
+        42
+      ],
+      "reasoning_effort": "high",
+      "n_prompts": 12,
+      "n_predictions": 12,
+      "gen_seconds": 145.25,
+      "total_in_tokens": 28644,
+      "total_out_tokens": 12134,
+      "n_reasoned": 12,
+      "n_length_trunc": 2,
+      "temperature": 0.2,
+      "top_p": 0.95,
+      "top_k": 64,
+      "batch_size": 12,
+      "gpu_mem": {
+        "alloc_gib": 55.5,
+        "reserved_gib": 64.15,
+        "max_alloc_gib": 62.7,
+        "total_gib": 139.81
+      }
+    },
+    "json_valid_12": 10,
+    "samples": [
+      {
+        "id": "devv3-00012",
+        "out_tok": 795,
+        "finish": "stop",
+        "had_reasoning": true,
+        "raw_text_head": "{\"references\": [\n  {\n    \"relation\": \"merujuk\",\n    \"scope\": null,\n    \"target_kind\": \"self\",\n    \"instrument_type\": null,\n    \"number\": null,\n    \"year\": null,\n    \"issuer_region\": null,\n    \"pasal\": \"8\",\n    \"ayat\": nu",
+        "raw_full_head": " to=self<|message|>PERATURAN SUMBER:\n- Jenis: PERDA\n- Nomor: 2\n- Tahun: 2025\n- Penerbit/Daerah: perda-kab-padang-pariaman\n- Judul: ...\n- Bagian: batang_tubuh\n- Pasal Saat Ini: 9\n\nTEKS:\nPerubahan RPJMD sebagaimana dimaksu"
+      },
+      {
+        "id": "devv3-00009",
+        "out_tok": 235,
+        "finish": "stop",
+        "had_reasoning": true,
+        "raw_text_head": "{\"references\": []}",
+        "raw_full_head": " to=self<|message|>PERATURAN SUMBER:\n- Jenis: PERDA\n- Nomor: 9\n- Tahun: 2025\n- Penerbit/Daerah: perda-kota-pasuruan\n- Judul: ...\n- Bagian: ketentuan_penutup\n- Pasal Saat Ini: 29\n\nTEKS:\nPada saat Peraturan Daerah ini mula"
+      },
+      {
+        "id": "devv3-00010",
+        "out_tok": 243,
+        "finish": "stop",
+        "had_reasoning": true,
+        "raw_text_head": "{\"references\": []}",
+        "raw_full_head": " to=self<|message|>PERATURAN SUMBER:\n- Jenis: PERGUB\n- Nomor: 10\n- Tahun: 2025\n- Penerbit/Daerah: pergub-prov-jambi\n- Judul: ...\n- Bagian: ketentuan_penutup\n- Pasal Saat Ini: 36\n\nTEKS:\nPeraturan Gubernur ini mulai dilaks"
+      }
+    ]
+  }
+}
