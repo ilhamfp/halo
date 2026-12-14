@@ -13,7 +13,7 @@
 
 ## Plain-English Overview (Start Here)
 
-We operate **[Pasal.id](https://pasal.id)**, an Indonesian legal platform indexing **226,798 public regulations**. Every Indonesian statute cites, amends, or repeals other statutes—turning the legal code into an interconnected graph. Our legacy regex extractors missed over half of valid citations, created **165 broken self-links per 1,000 articles**, and detected **zero** repeal or amendment links.
+We operate **[Pasal.id](https://pasal.id)**, a live production Indonesian legal platform serving **tens of thousands of daily visitors** browsing **226,798 public regulations** (with our post-trained 4B model running live today at [`https://pasal.id/rujukan-ai`](https://pasal.id/rujukan-ai)). Every Indonesian statute cites, amends, or repeals other statutes—turning the legal code into an interconnected graph. Our legacy regex extractors missed over half of valid citations, created **165 broken self-links per 1,000 articles**, and detected **zero** repeal or amendment links.
 
 Using **White Circle Halo 1.3.1**, **White Circle's live Policy API**, **Hugging Face Jobs** (1× H200), and **Firecrawl v2** (live 2026 government PDFs), we post-trained a compact 4B open model (`Qwen3-4B-Instruct-2507`) strictly on laws enacted up to 2024 via a 3-stage pipeline (**Stage-1 SFT → Stage-2 Zero-Skew DPO → Stage-3 Verifiable + White Circle Policy Offline GRPO**), then tested it on **487 brand-new 2026 articles** across 416 disjoint law families.
 
