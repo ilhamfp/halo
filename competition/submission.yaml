@@ -1,7 +1,6 @@
 schema: 1
 track: ft-gemma
-partner_tracks:
-- modal
+partner_tracks: []
 title: 'PasalBench Evidence ID: teaching Gemma when a court record is insufficient'
 description: A Halo LoRA adapter for Indonesian court evidence with strict citations and raw JSON tool selection.
 base_commit: b33183caa566f75af85d7d9d71b53f28ac91bd47
@@ -108,7 +107,7 @@ partner:
     inference. Hugging Face Jobs independently replayed the public releases on H200.
   url: https://huggingface.co/spaces/ilhamfp/PasalBench
   video: ''
-final_review: true
+final_review: false
 trajectories:
 - competition/pasal/trajectories.tar.gz
 builds_on:
@@ -127,7 +126,7 @@ agents:
   model: GPT-6 (coding and blind review)
 - name: Antigravity
   model: Gemini 4 Neon
-notes: Paired 95% case-bootstrap confidence interval 1.11 to 12.78 percentage points. Run minutes are estimated
+notes: RETIRED in favor of pasal-gemma-crossref (PasalCrossRef-Gemma, ilhamfp/Pasal-CrossRef-Gemma-4-E4B, track ft-gemma + partner_tracks [modal]). Paired 95% case-bootstrap confidence interval 1.11 to 12.78 percentage points. Run minutes are estimated
   from the three matched H100 allocations and include load times. Historical and supplementary scores are labeled
   separately. The replay accepts positional model and seed arguments or MODEL_ID and SEEDS. It prints and saves
   strict scores. Set OUT_DIR for a custom output directory. The section 2 command uses the public, fingerprinted
