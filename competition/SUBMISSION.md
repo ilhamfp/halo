@@ -29,7 +29,7 @@
 
 ## The Problem & Three Nemotron-3.5-Lightning Engineering Discoveries
 
-We run **[Pasal.id](https://pasal.id)**, an Indonesian legal platform indexing **228,681 public regulations** (try the live extractor at **[pasal.id/rujukan-ai](https://pasal.id/rujukan-ai)**). Every Indonesian statute constantly cites, amends, or repeals other statutes. Pasal.id's legacy regex linker (`crossref.ts`) missed over half of valid citations, emitted **164.7 broken self-links per 1,000 articles** whenever an amending clause quoted an external provision, and detected **zero** amendment or repeal actions.
+We operate **[Pasal.id](https://pasal.id)**, a live production Indonesian legal platform serving **tens of thousands of daily visitors** browsing **228,681 public regulations** (try the live extractor at **[pasal.id/rujukan-ai](https://pasal.id/rujukan-ai)**). Every Indonesian statute constantly cites, amends, or repeals other statutes. Pasal.id's legacy regex linker (`crossref.ts`) missed over half of valid citations, emitted **164.7 broken self-links per 1,000 articles** whenever an amending clause quoted an external provision, and detected **zero** amendment or repeal actions.
 
 ![Why linking Indonesia's 228,681 laws breaks pattern-matching rules](pasal_crossref/assets/fig1_problem_pdf_web.png)
 
