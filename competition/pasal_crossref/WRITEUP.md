@@ -3,11 +3,11 @@
 > *"We operate an Indonesian legal information platform indexing 226,798 laws. We built a strict 2026 post-cutoff benchmark, trained a 4B open model with Halo 1.3.1 SFT + Zero-Skew DPO + Verifiable & White Circle Policy Offline GRPO, and verified both production catalog replay and live White Circle policy-violation reduction."*
 
 **Track:** Hugging Face Post-Training (`ft-hf`) + Best Use of Firecrawl (`firecrawl`) + Best Use of White Circle (`white-circle`)  
-**Team Lead:** `@ilhamfp` · **Platform:** [Pasal.id](https://pasal.id)  
+**Team Lead:** `@ilhamfp` · **Platform:** [Pasal.id](https://pasal.id) · **Live App:** [`https://pasal.id/rujukan-ai`](https://pasal.id/rujukan-ai)  
 **Stage-3 GRPO Model:** [`ilhamfp/Pasal-CrossRef-Qwen3-4B-GRPO`](https://huggingface.co/ilhamfp/Pasal-CrossRef-Qwen3-4B-GRPO) (`Qwen/Qwen3-4B-Instruct-2507`, Apache-2.0)  
 **Stage-2 Reference Model:** [`ilhamfp/Pasal-CrossRef-Qwen3-4B`](https://huggingface.co/ilhamfp/Pasal-CrossRef-Qwen3-4B) (untouched)  
 **Datasets:** [`ilhamfp/PasalCrossRef-Train-ID`](https://huggingface.co/datasets/ilhamfp/PasalCrossRef-Train-ID) (SFT/DPO `<=2024`) · [`ilhamfp/PasalCrossRef-GRPO-Train-ID`](https://huggingface.co/datasets/ilhamfp/PasalCrossRef-GRPO-Train-ID) (Stage-3 zero-noise GRPO `<=2024`) · [`ilhamfp/PasalCrossRef-Bench-2026`](https://huggingface.co/datasets/ilhamfp/PasalCrossRef-Bench-2026) (`487` post-cutoff 2026 items + `100` controls)  
-**Interactive Explorer:** [`https://huggingface.co/spaces/ilhamfp/PasalCrossRef`](https://huggingface.co/spaces/ilhamfp/PasalCrossRef)
+**Interactive Explorer:** [`https://huggingface.co/spaces/ilhamfp/PasalCrossRef`](https://huggingface.co/spaces/ilhamfp/PasalCrossRef) · **Announcement Post:** [`x.com/ilhamfputra/status/2132339178637811716`](https://x.com/ilhamfputra/status/2132339178637811716)
 
 ---
 
@@ -33,7 +33,7 @@ Using **White Circle Halo 1.3.1**, **White Circle's live Policy API**, **Hugging
 
 - **Strict temporal & structural separation:** All training data (Stage-1 SFT `5,455` rows, Stage-2 Zero-Skew DPO `690` pairs, and Stage-3 GRPO `200` K=8 groups = `1,600` completions) come exclusively from `<=2024` statutes; `dev_gold` (`212`) is 2025; `test_gold` (`334`), `reserve_gold` (`105`), and `firecrawl_live_2026_gold` (`48`) are **100% post-cutoff 2026** statutes with **0** shared works, **0** shared law families, **0** `work_relationships` edges, and **0** 5-gram Jaccard >= 0.65 overlaps.
 - **Zero adjudicator circularity:** Training labels come strictly from open-weight 3-family consensus (`Mistral-Small-3.2-24B`, `Gemma-4-26B-A4B`, `GPT-OSS-20B`), deterministic `scorer.py` rules, on-policy `K=8` rollouts, and White Circle's blind 5-policy checklist (`0%` Gemini 4 Neon in SFT, DPO, or GRPO).
-- **Firecrawl v2 (`~762 credits`):** Harvested `16` strictly disjoint live 2026 BPK PDFs across 8 regulatory tiers directly from `peraturan.bpk.go.id` (`firecrawl_live_2026_gold.jsonl`, `n = 48`, `0%` Pasal.id DB text/parser ingestion, `~202` credits) and live-verified `259/413` held-out 2026 regulation URLs (`191` test works / `204` items + `65` reserve works / `66` items, `~560` credits).
+- **Firecrawl v2 (`~762 credits` + live production URL parsing):** Harvested `16` strictly disjoint live 2026 BPK PDFs across 8 regulatory tiers directly from `peraturan.bpk.go.id` (`firecrawl_live_2026_gold.jsonl`, `n = 48`, `0%` Pasal.id DB text/parser ingestion, `~202` credits), live-verified `259/413` held-out 2026 regulation URLs (`191` test works / `204` items + `65` reserve works / `66` items, `~560` credits), and powers live `.go.id` regulation URL parsing in production at [`https://pasal.id/rujukan-ai`](https://pasal.id/rujukan-ai).
 
 ---
 
@@ -79,14 +79,14 @@ All three core arms (`base_zs`, `stage2_dpo`, `stage3_grpo`) were evaluated insi
 
 | System | Test EM (`n=334`) | Test SemEM | Test TgtEM | Test F1 | Test Hard | FC-Verif EM (`204`) | Reserve EM (`n=105`) | FC Live PDF (`n=48`) | Combined 487 | False Self (487) |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Pasal.id prod `extract_citations.py` | 16.17% | 16.17% | 17.07% | 0.88% | 8.21% | 16.18% | 13.33% | 37.50% | 17.66% | 0 |
-| Pasal.id prod `crossref.ts` | 21.86% | 21.86% | 23.95% | 13.17% | 12.31% | 24.51% | 20.00% | 41.67% | 23.41% | 91 |
+| Pasal.id prod `extract_citations.py` | 16.17% | 16.17% | 17.07% | 0.88% | 8.21% | 20.10% | 13.33% | 37.50% | 17.66% | 0 |
+| Pasal.id prod `crossref.ts` | 21.86% | 21.86% | 23.95% | 13.17% | 12.31% | 25.00% | 20.00% | 41.67% | 23.41% | 91 |
 | Untouched `Qwen3-4B` (matched 1.3.1, 3s) | 28.74% | 30.94% | 35.93% | 46.82% | 16.92% | 29.90% | 26.35% | 44.44% | 29.77% | 86 |
-| `Qwen3-32B` (8× larger, zs) | 52.69% | 59.28% | 61.98% | 68.63% | 41.03% | — | 56.19% | 60.42% | 54.21% | 49 |
-| `Mistral-Small-3.2-24B` (6× larger, zs) | 67.37% | 74.25% | 76.35% | 78.73% | 56.92% | — | 71.43% | 77.08% | 69.20% | 61 |
-| `Gemma-4-26B-A4B` (6.5× larger, zs) | 72.16% | 77.84% | 79.94% | 80.89% | 60.51% | — | 80.00% | 81.25% | 74.74% | 17 |
+| `Qwen3-32B` (8× larger, zs) | 52.69% | 59.28% | 61.98% | 68.63% | 41.03% | 50.98% | 56.19% | 60.42% | 54.21% | 49 |
+| `Mistral-Small-3.2-24B` (6× larger, zs) | 67.37% | 74.25% | 76.35% | 78.73% | 56.92% | 65.69% | 71.43% | 77.08% | 69.20% | 61 |
+| `Gemma-4-26B-A4B` (6.5× larger, zs) | 72.16% | 77.84% | 79.94% | 80.89% | 60.51% | 72.06% | 80.00% | 81.25% | 74.74% | 17 |
 | Fixed `upgraded_regex_v3` | 72.46% | 72.46% | 74.85% | 84.96% | 60.00% | 73.04% | 74.29% | 79.17% | 73.51% | 0 |
-| Halo Stage-1 SFT (`r=64`, 3s) | 83.63% | 87.82% | 89.42% | 90.19% | 74.70% | — | 92.38% | 85.42% | 85.69% | 0 |
+| Halo Stage-1 SFT (`r=64`, 3s) | 83.63% | 87.82% | 89.42% | 90.19% | 74.70% | 84.97% | 92.38% | 85.42% | 85.69% | 0 |
 | Stage-2 Zero-Skew DPO (matched 1.3.1, 3s) | 85.03% | 88.02% | 89.52% | **91.93%** | 76.41% | 86.44% | **91.75%** | **85.42%** | 86.52% | **0** |
 | **Stage-3 Verifiable + WC GRPO (matched 1.3.1, 3s)** | **85.73%** | 87.92% | **89.92%** | 90.85% | **77.27%** | **87.91%** | 90.16% | **85.42%** | **86.65%** | **0** |
 | **Stage-3 GRPO (HF Jobs H200 vLLM greedy)** | **86.53%** | **88.92%** | **90.72%** | 91.38% | **78.46%** | **88.73%** | 91.43% | **85.42%** | **87.47%** | **0** |
@@ -94,7 +94,7 @@ All three core arms (`base_zs`, `stage2_dpo`, `stage3_grpo`) were evaluated insi
 ### Statistical Proofs (`B = 5,000` Paired Law-Family Cluster Bootstrap)
 - **`test_gold` (`301` families):** vs matched `base_zs` **+56.99 pp** `[+51.61, +62.13]` (`197W/137T/0L`, `p < 1e-5`); vs `upgraded_regex_v3` **+13.27 pp** `[+8.74, +17.95]` (`59W/263T/12L`); vs matched `stage2_dpo` **+0.70 pp** `[-1.02, +2.49]` (`9W/318T/7L`, `p = 0.2214`; per-seed SD halved from `1.04 pp -> 0.46 pp`).
 - **`reserve_gold` (`99` families):** vs `base_zs` **+63.81 pp** `[+54.43, +72.96]` (`69W/35T/1L`); vs `upgraded_regex_v3` **+15.87 pp** `[+8.74, +23.15]`; vs matched `stage2_dpo` `-1.59 pp` `[-4.36, 0.00]` (`0W/103T/2L`).
-- **`firecrawl_live_2026` (`16` disjoint PDF families):** vs `base_zs` **+40.97 pp** `[+25.93, +54.17]` (`21W/26T/1L`); tied vs `stage2_dpo` (`0W/48T/0L`, vLLM F1 `93.93%` vs DPO `92.37%`).
+- **`firecrawl_live_2026` (`16` disjoint PDF families):** vs `base_zs` **+40.97 pp** `[+25.93, +54.17]` (`21W/26T/1L`); tied vs `stage2_dpo` (`0W/48T/0L`, vLLM F1 `93.93%` vs Stage-2 DPO vLLM `93.17%` / matched 3-seed DPO `92.60%`).
 - **`combined_487` (`416` disjoint families):** vs `base_zs` **+56.88 pp** `[+52.45, +61.24]` (`287W/198T/2L`); vs `upgraded_regex_v3` **+13.14 pp** `[+9.50, +16.87]`; vs matched `stage2_dpo` `+0.14 pp` `[-1.15, +1.44]` (`9W/469T/9L`).
 
 ### Per-Stratum & Seed-42 Error Reduction (`test_gold`, Stage-2 DPO → Stage-3 GRPO)
@@ -141,7 +141,7 @@ Replaying all 334 unseen 2026 `test_gold` articles through Pasal.id's unmodified
 ## 5. General Controls, Candid Trade-Offs & Limitations
 
 - **100 General Controls (0% overlap with preservation rows, 3 seeds):** `general/tools` **100.0%** (base `100.0%`), `fresh/tools` **100.0%** (base `90.0%`, `+10.0 pp`), `general/knowledge` **85.0%** (base `83.33%`, `+1.67 pp`, **0 regression vs DPO**), `general/instructions` **65.0%** (base `40.0%`, `+25.0 pp`; DPO `66.67%`, `-1` prompt across 60 runs), `general/math` **65.0% strict / 70.0% extracted** (base `0.0% / 95.0%`; DPO `66.67% / 71.67%`, `-1` prompt).
-- **Candid Stage-3 vs Stage-2 trade-offs:** While Stage-3 GRPO improves headline `test_gold` GrndEM (`+0.70 pp` 3-seed / `+1.20 pp` vLLM), Firecrawl-verified EM (`+1.47 pp`), `dev_gold` EM (`+1.57 pp`) and F1 (`+1.45 pp`), quote-only misses (`-30.0%`), and live White Circle policy compliance (`-25.0%` violations on `test_gold`, `-42.9%` on `dev_gold`), it exhibits slight secondary trade-offs on `test_gold` 3-seed micro-F1 (`91.93% → 90.85%`, `-1.09 pp` from 2 long `coord_list`/`mengingat` items on seeds 43/44) and `reserve_gold` 3-seed EM (`91.75% → 90.16%`, `0W/103T/2L`; `91.43%` vLLM). On seed-42 replay under `T = 0.2`, `Unsafe/1k` is `161.7` vs `143.7` DPO (while greedy vLLM serving drops `Unsafe/1k` to **137.7**, beating DPO on both volume and safety).
+- **Where Stage-3 GRPO helps vs where Stage-2 DPO already saturates accuracy (candid trade-offs):** Stage-2 Zero-Skew DPO already saturates raw extraction accuracy on 2026 `test_gold` (`85.03% → 85.73%`, `+0.70 pp`, `p = 0.2214` at `n = 334`; `86.53%` vLLM greedy). Stage-3 Verifiable + White Circle GRPO's clearest value-add is **policy compliance, verbatim quote fidelity, and stability**: cutting live White Circle policy violations by **-25.0%** vs DPO on unseen 2026 `test_gold` (`-42.9%` on 2025 `dev_gold`), cutting quote-only misses by **-30.0%**, lifting `hard:amend_chain` by **+10.53 pp**, lifting Firecrawl-verified EM by **+1.47 pp**, lifting `dev_gold` EM (`+1.57 pp`) and F1 (`+1.45 pp`), and halving 3-seed SD (`1.04 → 0.46 pp`). Conversely, it exhibits slight secondary trade-offs on `test_gold` 3-seed micro-F1 (`91.93% → 90.85%`, `-1.09 pp` from 2 long `coord_list`/`mengingat` items on seeds 43/44) and `reserve_gold` 3-seed EM (`91.75% → 90.16%`, `0W/103T/2L`; `91.43%` vLLM). On seed-42 replay under `T = 0.2`, `Unsafe/1k` is `161.7` vs `143.7` DPO (while greedy vLLM serving drops `Unsafe/1k` to **137.7**, beating DPO on both volume and safety).
 - **Evaluation limitation:** Independent human Indonesian lawyer inter-annotator agreement remains future work; all held-out gold labels carry deterministic `check_evidence()` gating and per-`label_source` reporting (`triple_consensus` `99.15%` EM, `blinded_adj:pick_cand` `91.61%` EM, `blinded_adj:custom` `44.81%` EM where all three 20B–26B teachers scored `0%`).
 
 ---
@@ -151,8 +151,8 @@ Replaying all 334 unseen 2026 `test_gold` articles through Pasal.id's unmodified
 Complete verified ledger in [results/ws1_compute_cost_ledger.json](results/ws1_compute_cost_ledger.json) and [results/v3_hf_jobs_cost_ledger.json](results/v3_hf_jobs_cost_ledger.json):
 
 - **White Circle Policy API (`white-circle` partner track, `region=us`):** `5` custom Indonesian legal-grounding checklist policies created via Halo 1.3.1 `create-whitecircle-policies`; `9,120` total events across `3,040` completions (`6` smoke + `3,198` training rollout scoring across `1,066` unique completions + `1,908` dev audits + `4,008` 2026 `test_gold` Before/After audits, `0` dropped). Verified live via `client.billing.usage()` (`3,059` billed assistant responses, `$0.00` billed under the `$499.93` competition promo pool).
-- **Firecrawl v2 (`firecrawl` partner track, `~762` credits):** Native PDF harvesting of `16` strictly disjoint live 2026 BPK regulations across 8 tiers (`202` credits → `48` zero-DB items) + live portal URL verification of `413` held-out 2026 statutes (`560` credits → `259/413` verified = `191` test works + `65` reserve works).
-- **Hugging Face Jobs (`1× H200`):** `28` completed V3 SFT/DPO jobs (`693.5` GPU min, `~$52.02` @ `$4.50/hr`) + `10` completed Stage-3 GRPO jobs (`183.95` GPU min, `~$15.07` incl. 1 canceled job) covering 3-wave vLLM rollouts (`37,704` completions), Halo 1.3.1 Offline GRPO training (`Runs 1–3`), dev gates, and vLLM serving (`17.94 art/s` = `$0.0697/1k`).
+- **Firecrawl v2 (`firecrawl` partner track, `~762` credits + live app):** Native PDF harvesting of `16` strictly disjoint live 2026 BPK regulations across 8 tiers (`202` credits → `48` zero-DB items), live portal URL verification of `413` held-out 2026 statutes (`560` credits → `259/413` verified = `191` test works + `65` reserve works), AND live `.go.id` regulation URL parsing in production on [`https://pasal.id/rujukan-ai`](https://pasal.id/rujukan-ai).
+- **Hugging Face Jobs & Hub (`ft-hf` track, `38` completed `1× H200` runs):** `28` completed V3 SFT/DPO jobs (`693.5` GPU min, `~$52.02` @ `$4.50/hr`) + `10` completed Stage-3 GRPO jobs (`183.95` GPU min, `~$15.07` incl. 1 canceled job) covering 3-wave vLLM rollouts (`37,704` completions), Halo 1.3.1 Offline GRPO training (`Runs 1–3`), dev gates, and batch vLLM serving (`17.94 art/s` = `$0.0697/1k`), plus public Apache-2.0 Hub models, datasets, and the interactive Space [`https://huggingface.co/spaces/ilhamfp/PasalCrossRef`](https://huggingface.co/spaces/ilhamfp/PasalCrossRef).
 - **Modal (`1× H200` — disclosed transparently, NOT claimed in `partner_tracks`):** Completed the final matched 3-seed 2026 evaluation across `base_zs`, `stage2_dpo`, and `stage3_grpo` (`9` per-seed sandboxes inside the exact same `public.ecr.aws/whitecircle/halo:hopper-1.3.1` image, `123.83` GPU min, `~$12.80` est., plus `$2.07` prior interrupted single-sandbox attempt) after HF Jobs pre-paid credits were exhausted across parallel workstreams.
 
 All training, reward-scoring, and evaluation scripts ([train.sh](train.sh), [evaluate.sh](evaluate.sh), [recipe_grpo.yaml](recipe_grpo.yaml), [whitecircle_policies.json](whitecircle_policies.json), [whitecircle_reward_config.yaml](whitecircle_reward_config.yaml), [data_pipeline/prepare_grpo_v2.py](data_pipeline/prepare_grpo_v2.py)) live self-contained inside `competition/pasal_crossref/` and verify dataset SHA-256 digests before running.

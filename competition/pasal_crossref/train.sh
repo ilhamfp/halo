@@ -57,7 +57,7 @@ for repo, fn, exp_sha in expected:
 PY
 
 echo "=== [2/7] Stage-1 Halo 1.3.1 SFT LoRA (r=64, 2 epochs, lr=1e-4, seed=42) ==="
-torchrun --standalone --nproc_per_node=1 "${REPO_ROOT}/scripts/training/sft.py" "${SCRIPT_DIR}/recipe_sft.yaml"
+torchrun --standalone --nproc_per_node=1 "${REPO_ROOT}/scripts/training/sft.py" "${SCRIPT_DIR}/recipe_sft.yaml" --report_to=none
 
 echo "=== [3/7] Merging Stage-1 SFT LoRA for Stage-2 Halo DPO ==="
 python3 - <<'PY' "${STAGE_DIR}" "${OUT_DIR}"
@@ -89,7 +89,7 @@ print(f"Saved Stage-1 merged model to {merged_dir} in {time.time()-t0:.1f}s")
 PY
 
 echo "=== [4/7] Stage-2 Halo 1.3.1 Zero-Skew DPO LoRA (r=32, beta=0.1, lr=4e-6, 1 epoch, seed=42) ==="
-torchrun --standalone --nproc_per_node=1 "${REPO_ROOT}/scripts/training/preference/dpo.py" "${SCRIPT_DIR}/recipe_dpo.yaml"
+torchrun --standalone --nproc_per_node=1 "${REPO_ROOT}/scripts/training/preference/dpo.py" "${SCRIPT_DIR}/recipe_dpo.yaml" --report_to=none
 
 echo "=== [5/7] Merging Stage-2 DPO LoRA for Stage-3 Halo Offline GRPO ==="
 python3 - <<'PY' "${STAGE_DIR}" "${OUT_DIR}"
@@ -121,7 +121,7 @@ print(f"Saved Stage-2 merged model to {dpo_merged} in {time.time()-t0:.1f}s")
 PY
 
 echo "=== [6/7] Stage-3 Halo 1.3.1 Verifiable + White Circle Offline GRPO (r=32, kl_beta=0.05, lr=1.5e-5, 1.5 epochs) ==="
-torchrun --standalone --nproc_per_node=1 "${REPO_ROOT}/scripts/training/grpo/offline.py" "${SCRIPT_DIR}/recipe_grpo.yaml"
+torchrun --standalone --nproc_per_node=1 "${REPO_ROOT}/scripts/training/grpo/offline.py" "${SCRIPT_DIR}/recipe_grpo.yaml" --report_to=none
 
 echo "=== [7/7] Merging final Stage-3 GRPO model and verifying GPU reload ==="
 python3 - <<'PY' "${STAGE_DIR}" "${OUT_DIR}"
