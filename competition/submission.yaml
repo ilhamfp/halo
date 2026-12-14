@@ -123,7 +123,7 @@ partner:
   used: ''
   url: ''
   video: ''
-final_review: true
+final_review: false
 trajectories:
 - competition/pasal-release/review-excerpts.tar.gz
 builds_on:
