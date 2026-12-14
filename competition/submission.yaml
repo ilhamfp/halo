@@ -71,7 +71,7 @@ finetune:
     - "HuggingFace: openai/gpt-oss-20b"
   eval_command: "bash competition/pasal_crossref/evaluate.sh"
   eval_data: "https://huggingface.co/datasets/ilhamfp/PasalCrossRef-Bench-2026"
-  post: ""
+  post: "https://x.com/ilhamfputra/status/2132339178637811716"
 
 # 6. Best-use tracks (unused on this branch; partner tracks live on dedicated branches)
 partner:
