@@ -15,7 +15,7 @@
 
 ## 1. What We Built and Why
 
-We operate **[Pasal.id](https://pasal.id)**, a public legal research platform indexing **228,681 Indonesian regulations** across national statutes (`UU`, `PP`, `Perpres`, `Permen`, `POJK`, `PBI`) and regional ordinances (`Perda`, `Pergub`, `Perbup`, `Perwali`). Every Indonesian legislative unit cross-references other provisions—citing definitions (`merujuk`), stating statutory authority (`dasar_hukum`), partially amending articles (`mengubah`), or repealing older regulations (`mencabut` / `menyatakan_tidak_berlaku`).
+We operate **[Pasal.id](https://pasal.id)**, a live production Indonesian legal platform serving **tens of thousands of daily visitors** browsing **228,681 public regulations** across national statutes (`UU`, `PP`, `Perpres`, `Permen`, `POJK`, `PBI`) and regional ordinances (`Perda`, `Pergub`, `Perbup`, `Perwali`). Every Indonesian legislative unit cross-references other provisions—citing definitions (`merujuk`), stating statutory authority (`dasar_hukum`), partially amending articles (`mengubah`), or repealing older regulations (`mencabut` / `menyatakan_tidak_berlaku`).
 
 Pasal.id's deployed regex extractors fail systematically on real legislative prose:
 - `extract_citations.py` (legacy batch extractor) achieves **16.17%** exact match and **0.88%** grounded micro-F1 on unseen 2026 statutes.
